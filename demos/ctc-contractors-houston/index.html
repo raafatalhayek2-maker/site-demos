@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d36">
+  <meta name="description" content="CTC Contractors LLC is a Houston-based commercial general contractor. Commercial construction in Houston, rated 4.9 by 34 clients.">
+  <title>CTC Contractors LLC | Commercial General Contractor</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172d35;
+      --ink-soft: #42545a;
+      --deep: #142d36;
+      --deep-2: #1d3a43;
+      --paper: #f5f3ed;
+      --paper-light: #fbfaf7;
+      --line: #d8d8d0;
+      --accent: #e6ad68;
+      --accent-dark: #9d5c28;
+      --white: #fff;
+      --content: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent-dark);
+      outline-offset: 4px;
+    }
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      z-index: 20;
+      padding: 10px 14px;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 4px;
+    }
+    .skip-link:focus { top: 12px; }
+    .wrap { width: min(var(--content), calc(100% - 64px)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(251, 250, 247, .96);
+      border-bottom: 1px solid rgba(23, 45, 53, .12);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 5px;
+      background: var(--deep);
+      border-radius: 4px;
+    }
+    .brand-mark span { display: block; background: var(--accent); }
+    .brand-mark span:last-child { grid-column: 2; grid-row: 2; background: var(--white); }
+    .brand-copy { display: grid; line-height: 1.25; }
+    .brand-copy strong { font-size: 15px; letter-spacing: -.02em; }
+    .brand-copy small { margin-top: 4px; color: #59696c; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .header-actions { display: flex; align-items: center; gap: 30px; }
+    .main-nav { display: flex; gap: 28px; }
+    .main-nav a {
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .main-nav a:hover { color: var(--accent-dark); }
+    .header-call {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 17px;
+      border: 1px solid var(--deep);
+      border-radius: 3px;
+      background: var(--deep);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .2s ease, color .2s ease;
+    }
+    .header-call:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+    .hero { padding: 78px 0 74px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, .85fr);
+      align-items: center;
+      gap: clamp(48px, 8vw, 112px);
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 22px;
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 28px; height: 2px; background: var(--accent-dark); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 680px;
+      margin-bottom: 22px;
+      font-size: clamp(46px, 6.3vw, 76px);
+      font-weight: 650;
+      letter-spacing: -.065em;
+      line-height: 1.02;
+    }
+    .hero-promise {
+      max-width: 560px;
+      margin-bottom: 14px;
+      color: var(--deep);
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 600;
+      letter-spacing: -.025em;
+      line-height: 1.45;
+    }
+    .hero-description { max-width: 520px; margin-bottom: 0; color: var(--ink-soft); font-size: 15px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border: 1px solid var(--deep);
+      border-radius: 3px;
+      background: var(--deep);
+      color: var(--white);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 750;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--deep-2); }
+    .button-secondary { background: transparent; color: var(--deep); }
+    .button-secondary:hover { background: var(--deep); color: var(--white); }
+    .button-accent { border-color: var(--accent); background: var(--accent); color: var(--ink); }
+    .button-accent:hover { border-color: #efbd7d; background: #efbd7d; }
+
+    .hero-visual {
+      position: relative;
+      min-height: 450px;
+      overflow: hidden;
+      padding: 30px;
+      background: var(--deep);
+      color: var(--white);
+      isolation: isolate;
+    }
+    .hero-visual::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+      background-size: 36px 36px;
+      content: "";
+    }
+    .hero-visual::after {
+      position: absolute;
+      z-index: -1;
+      right: -95px;
+      top: 15px;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(230,173,104,.55);
+      transform: rotate(45deg);
+      content: "";
+    }
+    .plan-shape {
+      position: absolute;
+      right: 56px;
+      top: 72px;
+      width: 190px;
+      height: 230px;
+      border: 1px solid rgba(230,173,104,.7);
+      transform: skewY(-18deg);
+      pointer-events: none;
+    }
+    .plan-shape::before, .plan-shape::after {
+      position: absolute;
+      display: block;
+      content: "";
+      border: 1px solid rgba(230,173,104,.55);
+    }
+    .plan-shape::before { inset: 25px 26px 70px -26px; }
+    .plan-shape::after { left: 50%; top: -32px; width: 1px; height: 290px; border: 0; background: rgba(230,173,104,.45); transform: rotate(18deg); }
+    .visual-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 17px;
+      border-bottom: 1px solid rgba(255,255,255,.22);
+      color: #e5c294;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .visual-index { color: rgba(255,255,255,.7); font-variant-numeric: tabular-nums; }
+    .visual-content { position: absolute; right: 30px; bottom: 30px; left: 30px; }
+    .visual-content h2 { margin-bottom: 18px; font-size: 13px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .project-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+    .project-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 13px 0;
+      border-top: 1px solid rgba(255,255,255,.2);
+      font-size: 15px;
+      font-weight: 550;
+    }
+    .project-list li::after { width: 7px; height: 7px; flex: 0 0 7px; border: 1px solid var(--accent); content: ""; transform: rotate(45deg); }
+
+    .trust-section { background: var(--deep); color: var(--white); }
+    .trust-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      gap: 34px;
+      min-height: 150px;
+      padding-block: 28px;
+    }
+    .trust-heading { margin: 0; color: #d9e0dd; font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .trust-stat { display: flex; align-items: baseline; gap: 14px; }
+    .trust-number { color: var(--accent); font-size: clamp(36px, 4vw, 48px); font-weight: 650; letter-spacing: -.06em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .trust-label { color: #e5e9e5; font-size: 13px; font-weight: 600; }
+
+    .services-section { padding: 100px 0 108px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 38px; }
+    .section-heading .eyebrow { margin-bottom: 13px; }
+    .section-heading h2, .contact-copy h2 {
+      margin-bottom: 0;
+      font-size: clamp(34px, 4.3vw, 52px);
+      font-weight: 620;
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .service-card {
+      min-height: 214px;
+      padding: 27px 28px 28px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(251,250,247,.48);
+      transition: background .2s ease;
+    }
+    .service-card:hover { background: var(--paper-light); }
+    .service-number { display: block; margin-bottom: 26px; color: var(--accent-dark); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+    .service-card h3 { margin-bottom: 8px; font-size: 19px; font-weight: 650; letter-spacing: -.03em; }
+    .service-card p { max-width: 300px; margin-bottom: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.65; }
+
+    .contact-section { padding: 82px 0 88px; background: #e9e8e0; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(45px, 8vw, 100px); align-items: start; }
+    .contact-copy .eyebrow { margin-bottom: 16px; }
+    .contact-copy h2 { max-width: 470px; margin-bottom: 20px; }
+    .contact-copy > p:not(.eyebrow) { max-width: 430px; margin-bottom: 32px; color: var(--ink-soft); font-size: 15px; }
+    .contact-details { display: grid; gap: 22px; }
+    .detail-label { display: block; margin-bottom: 5px; color: #687579; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .contact-details a, .contact-details address { color: var(--ink); font-size: 16px; font-style: normal; font-weight: 600; text-decoration: none; }
+    .contact-details a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 4px; }
+    .inquiry-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px 14px;
+      padding: 30px;
+      border: 1px solid #d0d1c8;
+      background: var(--paper-light);
+    }
+    .form-field { display: grid; gap: 7px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { color: var(--ink); font-size: 12px; font-weight: 700; }
+    .form-field input, .form-field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 12px;
+      border: 1px solid #c8ccc7;
+      border-radius: 2px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+    }
+    .form-field textarea { min-height: 112px; resize: vertical; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: #727d7d; }
+    .form-submit { grid-column: 1 / -1; justify-self: start; margin-top: 3px; }
+
+    .site-footer { padding: 26px 0; background: var(--deep); color: var(--white); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-inner strong { font-size: 13px; letter-spacing: .01em; }
+    .footer-label { color: #d9e0dd; font-size: 12px; }
+    .mobile-call-bar { display: none; }
+
+    @media (max-width: 900px) {
+      .wrap { width: min(var(--content), calc(100% - 48px)); }
+      .main-nav { display: none; }
+      .hero { padding-top: 58px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr); gap: 38px; }
+      .hero-visual { min-height: 410px; padding: 24px; }
+      .visual-content { right: 24px; bottom: 24px; left: 24px; }
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-grid { gap: 42px; }
+    }
+    @media (max-width: 650px) {
+      html { scroll-padding-top: 78px; }
+      body { padding-bottom: 76px; }
+      .wrap { width: calc(100% - 40px); }
+      .header-inner { min-height: 72px; gap: 12px; }
+      .brand { gap: 10px; }
+      .brand-mark { width: 35px; height: 35px; flex-basis: 35px; }
+      .brand-copy strong { font-size: 13px; }
+      .brand-copy small { font-size: 9px; letter-spacing: .075em; }
+      .header-call { min-height: 40px; padding-inline: 13px; font-size: 12px; }
+      .header-number { display: none; }
+      .hero { padding: 48px 0 54px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+      .eyebrow { margin-bottom: 18px; font-size: 10px; }
+      h1 { max-width: 500px; margin-bottom: 18px; font-size: clamp(43px, 12vw, 63px); }
+      .hero-promise { font-size: 18px; }
+      .hero-description { font-size: 14px; }
+      .hero-ctas { display: grid; grid-template-columns: 1fr; margin-top: 25px; }
+      .hero-ctas .button { width: 100%; }
+      .hero-visual { min-height: 370px; padding: 21px; }
+      .visual-content { right: 21px; bottom: 21px; left: 21px; }
+      .plan-shape { right: 42px; top: 58px; transform: scale(.82) skewY(-18deg); transform-origin: top right; }
+      .trust-inner { grid-template-columns: 1fr 1fr; gap: 24px 14px; min-height: 0; padding-block: 30px; }
+      .trust-heading { grid-column: 1 / -1; }
+      .trust-stat { display: grid; gap: 7px; }
+      .trust-number { font-size: 39px; }
+      .trust-label { font-size: 12px; }
+      .services-section { padding: 68px 0 72px; }
+      .section-heading { margin-bottom: 26px; }
+      .section-heading h2, .contact-copy h2 { font-size: 38px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 0; padding: 22px 23px 24px; }
+      .service-number { margin-bottom: 18px; }
+      .service-card h3 { font-size: 18px; }
+      .contact-section { padding: 64px 0 68px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .contact-copy > p:not(.eyebrow) { margin-bottom: 25px; }
+      .inquiry-form { padding: 21px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .mobile-call-bar {
+        position: fixed;
+        z-index: 15;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+        background: var(--deep);
+        color: var(--white);
+        text-decoration: none;
+        box-shadow: 0 -8px 24px rgba(15, 37, 44, .13);
+      }
+      .mobile-call-label { color: #d9e0dd; font-size: 12px; font-weight: 650; }
+      .mobile-call-number { color: var(--accent); font-size: 14px; font-weight: 800; white-space: nowrap; }
+    }
+    @media (max-width: 370px) {
+      .wrap { width: calc(100% - 32px); }
+      .brand-copy strong { font-size: 12px; }
+      .brand-copy small { font-size: 8px; }
+      .header-call { padding-inline: 10px; }
+      .mobile-call-bar { padding-inline: 16px; }
+      .mobile-call-number { font-size: 13px; }
+      .inquiry-form { grid-template-columns: 1fr; }
+      .form-field.full, .form-submit { grid-column: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="CTC Contractors LLC home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy">
+          <strong>CTC Contractors LLC</strong>
+          <small>Commercial general contractor</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="header-call" href="tel:+17139361970"><span>Call</span><span class="header-number">+1 713-936-1970</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Commercial general contractor · Houston</p>
+          <h1 id="hero-title">Commercial construction in Houston.</h1>
+          <p class="hero-promise">Commercial construction in Houston, rated 4.9 by 34 clients.</p>
+          <p class="hero-description">Houston-based general contractor specialising in commercial construction.</p>
+          <div class="hero-ctas">
+            <a class="button button-accent" href="tel:+17139361970">Call +1 713-936-1970</a>
+            <a class="button button-secondary" href="#contact">Request a quote</a>
+          </div>
+        </div>
+        <aside class="hero-visual" aria-labelledby="highlights-title">
+          <div class="plan-shape" aria-hidden="true"></div>
+          <div class="visual-topline"><span>CTC Contractors LLC</span><span class="visual-index">Houston</span></div>
+          <div class="visual-content">
+            <h2 id="highlights-title">Project highlights</h2>
+            <ul class="project-list">
+              <li>Katz’s Deli Galleria</li>
+              <li>West 22</li>
+              <li>Texas Bay Credit Union</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="trust-section" aria-label="Google rating and review count">
+      <div class="wrap trust-inner">
+        <p class="trust-heading">Google feedback</p>
+        <div class="trust-stat"><span class="trust-number">4.9</span><span class="trust-label">Google rating</span></div>
+        <div class="trust-stat"><span class="trust-number">34</span><span class="trust-label">Google reviews</span></div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Services</p>
+            <h2 id="services-title">Commercial construction services</h2>
+          </div>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <h3>Commercial construction</h3>
+            <p>Commercial construction for business spaces and facilities.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <h3>Ground-up builds</h3>
+            <p>New commercial builds developed from the ground up.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span>
+            <h3>Interior build-outs</h3>
+            <p>Interior spaces shaped for commercial use.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">04</span>
+            <h3>Project management</h3>
+            <p>Project scope, schedules, and coordination brought into focus.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">05</span>
+            <h3>Site work coordination</h3>
+            <p>Site-related work coordinated as part of the project.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Discuss a commercial project.</h2>
+          <p>Reach CTC Contractors LLC by phone or at the Houston address below.</p>
+          <div class="contact-details">
+            <div>
+              <span class="detail-label">Phone</span>
+              <a href="tel:+17139361970">+1 713-936-1970</a>
+            </div>
+            <div>
+              <span class="detail-label">Address</span>
+              <address>3200 North Fwy, Houston, TX 77009</address>
+            </div>
+          </div>
+        </div>
+        <form class="inquiry-form" aria-label="Request a quote form">
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name">
+          </div>
+          <div class="form-field">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" autocomplete="organization">
+          </div>
+          <div class="form-field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="form-field full">
+            <label for="details">Project details</label>
+            <textarea id="details" name="details"></textarea>
+          </div>
+          <button class="button form-submit" type="button">Request a quote</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <strong>CTC Contractors LLC</strong>
+      <span class="footer-label">Concept preview — not the live site</span>
+    </div>
+  </footer>
+
+  <a class="mobile-call-bar" href="tel:+17139361970" aria-label="Call CTC Contractors LLC at +1 713-936-1970">
+    <span class="mobile-call-label">Call CTC Contractors LLC</span>
+    <span class="mobile-call-number">+1 713-936-1970</span>
+  </a>
+</body>
+</html>
