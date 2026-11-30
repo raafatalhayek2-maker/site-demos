@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='theme-color' content='#101b2b'>
+  <title>North Point Auto Repair</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #101b2b;
+      --navy-soft: #19283a;
+      --ink: #182433;
+      --muted: #66717c;
+      --amber: #f0b34c;
+      --amber-light: #f8e6c6;
+      --paper: #f7f6f2;
+      --white: #fff;
+      --line: #e5e4df;
+      --shadow: 0 18px 48px rgba(16, 27, 43, .09);
+      --radius: 20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      padding-bottom: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+    .container { width: calc(100% - 40px); max-width: 1180px; margin-inline: auto; }
+
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(16, 27, 43, .08);
+      background: rgba(247, 246, 242, .94);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); text-decoration: none; font-weight: 760; letter-spacing: -.035em; line-height: 1.1; }
+    .brand-mark {
+      position: relative;
+      display: grid;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--navy);
+      color: var(--amber);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.08em;
+    }
+    .brand-mark::after { position: absolute; right: 7px; bottom: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--amber); content: ''; }
+    .brand-name { font-size: 15px; }
+    .brand-nowrap { display: block; }
+    .header-nav { display: none; align-items: center; gap: 30px; }
+    .header-nav a { color: #53606d; font-size: 13px; font-weight: 650; text-decoration: none; transition: color .2s ease; }
+    .header-nav a:hover { color: var(--navy); }
+    .header-call {
+      display: inline-flex;
+      flex: 0 0 auto;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 13px;
+      border: 1px solid rgba(16, 27, 43, .14);
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 720;
+      text-decoration: none;
+      box-shadow: 0 5px 12px rgba(16, 27, 43, .12);
+      transition: background .2s ease, transform .2s ease;
+    }
+    .header-call:hover, .button-dark:hover { background: #26384c; transform: translateY(-1px); }
+    .header-call .call-label { color: var(--amber); }
+
+    .hero { position: relative; overflow: hidden; padding: 62px 0 74px; }
+    .hero::before { position: absolute; top: -150px; left: -200px; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(240, 179, 76, .12), transparent 69%); content: ''; pointer-events: none; }
+    .hero-inner { position: relative; display: grid; align-items: center; gap: 44px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 20px; color: #92703c; font-size: 11px; font-weight: 780; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { width: 25px; height: 2px; background: var(--amber); content: ''; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 680px; margin-bottom: 18px; color: var(--navy); font-size: clamp(2.65rem, 8vw, 5rem); font-weight: 760; letter-spacing: -.075em; line-height: .99; }
+    .hero-copy { max-width: 470px; margin-bottom: 28px; color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 730;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+    .button-dark { background: var(--navy); color: var(--white); box-shadow: 0 8px 18px rgba(16, 27, 43, .14); }
+    .button-dark .button-arrow { color: var(--amber); font-size: 18px; line-height: 1; }
+    .button-light { border-color: #d7d8d5; background: transparent; color: var(--navy); }
+    .button-light:hover { border-color: var(--navy); background: var(--white); }
+
+    .hero-art {
+      position: relative;
+      min-height: 300px;
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: 26px;
+      background: radial-gradient(ellipse at 71% 18%, rgba(240, 179, 76, .27), transparent 35%), linear-gradient(145deg, #1b2a3b 0%, #101b2b 65%, #0c1420 100%);
+      box-shadow: 0 25px 55px rgba(16, 27, 43, .2);
+    }
+    .art-grid { position: absolute; z-index: -1; inset: 0; opacity: .2; background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 36px 36px; mask-image: linear-gradient(135deg, black, transparent 86%); }
+    .orbit { position: absolute; z-index: -1; border: 1px solid rgba(255, 255, 255, .15); border-radius: 50%; }
+    .orbit-one { top: -92px; right: -56px; width: 330px; height: 330px; }
+    .orbit-two { top: -50px; right: -15px; width: 245px; height: 245px; border-color: rgba(240, 179, 76, .3); }
+    .orbit-three { top: -5px; right: 29px; width: 158px; height: 158px; border-color: rgba(255, 255, 255, .2); }
+    .art-content { position: absolute; right: 24px; bottom: 28px; left: 25px; color: var(--white); }
+    .art-kicker { display: block; margin-bottom: 8px; color: var(--amber); font-size: 10px; font-weight: 760; letter-spacing: .2em; }
+    .art-title { display: block; font-size: clamp(2.8rem, 12vw, 5rem); font-weight: 780; letter-spacing: -.08em; line-height: .84; }
+    .art-rule { display: flex; align-items: center; gap: 10px; margin-top: 19px; color: rgba(255,255,255,.76); font-size: 9px; font-weight: 700; letter-spacing: .17em; }
+    .art-rule i { width: 34px; height: 2px; background: var(--amber); }
+    .art-stamp { position: absolute; top: 24px; left: 25px; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(255,255,255,.27); border-radius: 50%; color: var(--amber); font-size: 13px; font-weight: 800; letter-spacing: -.08em; }
+
+    .services-section { padding: 78px 0 88px; background: var(--white); }
+    .section-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 30px; }
+    .section-kicker { margin-bottom: 8px; color: #92703c; font-size: 10px; font-weight: 780; letter-spacing: .17em; text-transform: uppercase; }
+    .section-heading h2 { margin-bottom: 0; color: var(--navy); font-size: clamp(2rem, 5vw, 3rem); font-weight: 740; letter-spacing: -.06em; line-height: 1.05; }
+    .section-heading p { max-width: 380px; margin-bottom: 0; color: var(--muted); font-size: 14px; }
+    .service-grid { display: grid; grid-template-columns: 1fr; gap: 13px; }
+    .service-card {
+      position: relative;
+      min-height: 172px;
+      padding: 23px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 5px 15px rgba(16, 27, 43, .025);
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .service-card:hover { transform: translateY(-3px); border-color: #d6c19d; box-shadow: var(--shadow); }
+    .service-mark { position: relative; display: block; width: 34px; height: 34px; margin-bottom: 17px; border: 1px solid #ead9ba; border-radius: 11px; background: #fbf6ed; }
+    .service-mark::before { position: absolute; top: 9px; left: 9px; width: 14px; height: 14px; border: 2px solid #b88b46; border-radius: 50%; content: ''; }
+    .service-mark::after { position: absolute; top: 15px; left: 15px; width: 12px; height: 2px; background: #b88b46; content: ''; transform: rotate(-45deg); transform-origin: left center; }
+    .service-card h3 { margin-bottom: 7px; color: var(--navy); font-size: 17px; font-weight: 720; letter-spacing: -.025em; }
+    .service-card p { max-width: 300px; margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+    .rating-section { padding: 66px 0; background: var(--paper); }
+    .rating-panel { display: grid; gap: 22px; align-items: center; padding: 28px 24px; border-radius: 24px; background: var(--navy); color: var(--white); box-shadow: var(--shadow); }
+    .rating-label { margin-bottom: 8px; color: var(--amber); font-size: 10px; font-weight: 760; letter-spacing: .17em; text-transform: uppercase; }
+    .rating-panel h2 { margin-bottom: 0; color: var(--white); font-size: 24px; font-weight: 680; letter-spacing: -.04em; }
+    .rating-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+    .rating-score { display: flex; align-items: center; gap: 11px; }
+    .stars { color: var(--amber); font-size: 20px; letter-spacing: .08em; line-height: 1; white-space: nowrap; }
+    .score-text { color: var(--white); font-size: 16px; font-weight: 750; white-space: nowrap; }
+    .rating-divider { width: 1px; height: 33px; background: rgba(255,255,255,.2); }
+    .review-count { color: rgba(255,255,255,.82); font-size: 14px; font-weight: 620; }
+
+    .contact-section { padding: 80px 0 84px; background: var(--white); }
+    .contact-layout { display: grid; gap: 30px; align-items: stretch; }
+    .contact-copy { padding: 4px 0; }
+    .contact-copy h2 { max-width: 520px; margin-bottom: 14px; color: var(--navy); font-size: clamp(2.1rem, 5vw, 3.3rem); font-weight: 740; letter-spacing: -.065em; line-height: 1.02; }
+    .contact-copy p { max-width: 420px; margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .contact-card { display: grid; gap: 20px; padding: 25px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); }
+    .contact-item { display: grid; grid-template-columns: 42px 1fr; align-items: start; gap: 13px; }
+    .contact-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: var(--navy); color: var(--amber); font-size: 14px; font-weight: 800; }
+    .contact-item h3 { margin: 1px 0 4px; color: #67717c; font-size: 10px; font-weight: 760; letter-spacing: .13em; text-transform: uppercase; }
+    .contact-item p, .contact-item a { margin: 0; color: var(--navy); font-size: 15px; font-weight: 660; line-height: 1.55; text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .site-footer { padding: 25px 0 28px; border-top: 1px solid rgba(16, 27, 43, .1); background: var(--paper); }
+    .footer-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .footer-brand { color: var(--navy); font-size: 13px; font-weight: 740; letter-spacing: -.02em; }
+    .footer-note { color: #7b8289; font-size: 11px; }
+
+    .mobile-callbar { display: none; }
+    @media (min-width: 600px) {
+      .container { width: calc(100% - 64px); }
+      .brand-name { font-size: 16px; }
+      .brand-nowrap { display: inline; }
+      .header-call { padding-inline: 17px; font-size: 13px; }
+      .hero { padding: 78px 0 90px; }
+      .hero-inner { gap: 54px; }
+      .hero-art { min-height: 360px; }
+      .art-content { right: 35px; bottom: 34px; left: 35px; }
+      .art-stamp { top: 30px; left: 35px; }
+      .services-section { padding: 90px 0 100px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .rating-panel { grid-template-columns: 1fr auto; padding: 34px 38px; }
+      .contact-card { padding: 31px; }
+      .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    @media (min-width: 880px) {
+      .header-nav { display: flex; }
+      .hero { padding: 94px 0 105px; }
+      .hero-inner { grid-template-columns: 1.03fr .97fr; gap: 60px; }
+      .hero-art { min-height: 430px; }
+      .art-content { right: 38px; bottom: 38px; left: 38px; }
+      .services-section { padding: 100px 0 112px; }
+      .section-heading { flex-direction: row; align-items: end; justify-content: space-between; margin-bottom: 38px; }
+      .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+      .service-card { min-height: 190px; padding: 25px; }
+      .rating-section { padding: 72px 0; }
+      .contact-section { padding: 105px 0; }
+      .contact-layout { grid-template-columns: 1fr .9fr; gap: 70px; }
+      .contact-card { padding: 34px; }
+    }
+    @media (max-width: 720px) {
+      body { padding-bottom: 82px; }
+      .mobile-callbar { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: block; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.12); background: var(--navy); box-shadow: 0 -10px 28px rgba(16, 27, 43, .16); }
+      .mobile-callbar a { display: flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; border-radius: 14px; background: var(--amber); color: var(--navy); font-size: 15px; font-weight: 780; text-decoration: none; }
+      .mobile-callbar a:hover { background: #f5c46d; }
+      .mobile-callbar .bar-label { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+      .mobile-callbar .bar-number { font-size: 15px; }
+      .header-nav { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class='site-header'>
+    <div class='container header-inner'>
+      <a class='brand' href='#top' aria-label='North Point Auto Repair home'>
+        <span class='brand-mark' aria-hidden='true'>N</span>
+        <span class='brand-name'>North Point <span class='brand-nowrap'>Auto Repair</span></span>
+      </a>
+      <nav class='header-nav' aria-label='Main navigation'>
+        <a href='#services'>Services</a>
+        <a href='#rating'>Google rating</a>
+        <a href='#contact'>Contact</a>
+      </nav>
+      <a class='header-call' href='tel:+17704759316'><span class='call-label'>Call</span><span>(770) 475-9316</span></a>
+    </div>
+  </header>
+
+  <main id='top'>
+    <section class='hero' aria-labelledby='hero-title'>
+      <div class='container hero-inner'>
+        <div class='hero-text'>
+          <p class='eyebrow'>Auto repair &amp; maintenance</p>
+          <h1 id='hero-title'>Auto care for the road ahead.</h1>
+          <p class='hero-copy'>Maintenance and repair for the needs of your vehicle.</p>
+          <div class='hero-actions'>
+            <a class='button button-dark' href='tel:+17704759316'>Call now <span class='button-arrow' aria-hidden='true'>→</span></a>
+            <a class='button button-light' href='#contact'>Get in touch</a>
+          </div>
+        </div>
+        <div class='hero-art' aria-hidden='true'>
+          <div class='art-grid'></div>
+          <div class='orbit orbit-one'></div>
+          <div class='orbit orbit-two'></div>
+          <div class='orbit orbit-three'></div>
+          <div class='art-stamp'>NP</div>
+          <div class='art-content'>
+            <span class='art-kicker'>NORTH POINT</span>
+            <span class='art-title'>AUTO<br>REPAIR</span>
+            <span class='art-rule'><i></i><span>REPAIR + MAINTENANCE</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='services-section' id='services' aria-labelledby='services-title'>
+      <div class='container'>
+        <div class='section-heading'>
+          <div>
+            <p class='section-kicker'>Service overview</p>
+            <h2 id='services-title'>Care for your vehicle.</h2>
+          </div>
+          <p>Auto repair and maintenance services for common vehicle needs.</p>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Brakes</h3>
+            <p>Brake inspections and repairs for everyday stopping concerns.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Diagnostics</h3>
+            <p>A closer look at warning lights and drivability concerns.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Oil &amp; fluid service</h3>
+            <p>Oil changes and fluid checks for your vehicle.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Air conditioning</h3>
+            <p>Service for cabin cooling and climate-control concerns.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Suspension &amp; steering</h3>
+            <p>Attention to ride, handling, and steering concerns.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Engine repair</h3>
+            <p>Assessment and repair for engine performance issues.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='rating-section' id='rating' aria-labelledby='rating-title'>
+      <div class='container'>
+        <div class='rating-panel'>
+          <div>
+            <p class='rating-label'>Google rating</p>
+            <h2 id='rating-title'>Customer reviews</h2>
+          </div>
+          <div class='rating-proof'>
+            <div class='rating-score'>
+              <span class='stars' aria-label='5 out of 5 stars'>★★★★★</span>
+              <span class='score-text'>5.0 / 5</span>
+            </div>
+            <span class='rating-divider' aria-hidden='true'></span>
+            <span class='review-count'>190 Google reviews</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='contact-section' id='contact' aria-labelledby='contact-title'>
+      <div class='container contact-layout'>
+        <div class='contact-copy'>
+          <p class='section-kicker'>Contact</p>
+          <h2 id='contact-title'>Talk with North Point Auto Repair.</h2>
+          <p>Call or visit at the address below.</p>
+        </div>
+        <div class='contact-card'>
+          <div class='contact-item'>
+            <span class='contact-icon' aria-hidden='true'>01</span>
+            <div>
+              <h3>Phone</h3>
+              <a href='tel:+17704759316'>(770) 475-9316</a>
+            </div>
+          </div>
+          <div class='contact-item'>
+            <span class='contact-icon' aria-hidden='true'>02</span>
+            <div>
+              <h3>Address</h3>
+              <p>11505 N Fulton Industrial Blvd Ste A,<br>Alpharetta, GA 30009</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class='site-footer'>
+    <div class='container footer-inner'>
+      <span class='footer-brand'>North Point Auto Repair</span>
+      <span class='footer-note'>Concept preview — not the live site</span>
+    </div>
+  </footer>
+
+  <div class='mobile-callbar'>
+    <a href='tel:+17704759316'><span class='bar-label'>Call now</span><span class='bar-number'>(770) 475-9316</span></a>
+  </div>
+</body>
+</html>
