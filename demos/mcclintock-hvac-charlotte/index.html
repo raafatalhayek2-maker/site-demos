@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='theme-color' content='#152126'>
+  <title>McClintock | Heating, Cooling, Plumbing &amp; Electrical</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --slate: #152126;
+      --slate-soft: #1d2c31;
+      --cream: #f5f1e8;
+      --paper: #fffdf8;
+      --ink: #1b292d;
+      --muted: #657176;
+      --muted-light: #b7c1bd;
+      --accent: #e9a878;
+      --accent-deep: #b96d3e;
+      --line: rgba(27, 41, 45, .13);
+      --line-light: rgba(255, 255, 255, .16);
+      --radius: 15px;
+      --container: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent-deep);
+      outline-offset: 4px;
+    }
+    .container {
+      width: calc(100% - 48px);
+      max-width: var(--container);
+      margin-inline: auto;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(21, 33, 38, .97);
+      border-bottom: 1px solid var(--line-light);
+      color: var(--paper);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      width: calc(100% - 48px);
+      max-width: 1320px;
+      min-height: 78px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--paper);
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -.035em;
+    }
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(233, 168, 120, .75);
+      border-radius: 9px;
+      color: var(--accent);
+    }
+    .brand-mark svg { width: 17px; height: 17px; }
+    .header-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 15px;
+      border: 1px solid rgba(233, 168, 120, .75);
+      border-radius: 999px;
+      color: var(--paper);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.2;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .header-call:hover { background: rgba(233, 168, 120, .12); border-color: var(--accent); }
+    .header-call svg { width: 16px; height: 16px; color: var(--accent); flex: 0 0 auto; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 79% 47%, rgba(58, 79, 80, .38), transparent 38%),
+        var(--slate);
+      color: var(--paper);
+    }
+    .hero-inner {
+      min-height: 590px;
+      padding-block: 98px 105px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(280px, .72fr);
+      align-items: center;
+      gap: 46px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 24px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .16em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 25px; height: 1px; background: currentColor; content: ''; }
+    h1 {
+      max-width: 790px;
+      margin: 0;
+      font-size: clamp(3.15rem, 6.3vw, 5.7rem);
+      font-weight: 560;
+      letter-spacing: -.067em;
+      line-height: .99;
+    }
+    h1 span { color: var(--accent); }
+    .hero-copy {
+      max-width: 610px;
+      margin: 25px 0 0;
+      color: #d1d8d3;
+      font-size: 19px;
+      line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 34px;
+    }
+    .button {
+      min-height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-decoration: none;
+      transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent); color: #1c292c; }
+    .button-primary:hover { background: #f1bd94; }
+    .button-secondary { border-color: rgba(255, 255, 255, .35); color: var(--paper); }
+    .button-secondary:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .65); }
+    .button svg { width: 17px; height: 17px; flex: 0 0 auto; }
+    .hero-art {
+      position: relative;
+      width: min(100%, 420px);
+      aspect-ratio: 1;
+      justify-self: end;
+      display: grid;
+      place-items: center;
+    }
+    .hero-art::before, .hero-art::after {
+      position: absolute;
+      border: 1px solid rgba(233, 168, 120, .19);
+      border-radius: 50%;
+      content: '';
+    }
+    .hero-art::before { inset: 7%; }
+    .hero-art::after { inset: 19%; border-color: rgba(255, 255, 255, .12); }
+    .hero-art svg { position: relative; z-index: 1; width: 100%; height: 100%; overflow: visible; }
+    .services-section { padding-block: 98px 108px; background: var(--cream); }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 38px;
+    }
+    .section-kicker {
+      margin: 0 0 12px;
+      color: var(--accent-deep);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .15em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 3.6vw, 3.15rem);
+      font-weight: 570;
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      min-height: 220px;
+      padding: 25px 25px 23px;
+      border: 1px solid rgba(27, 41, 45, .1);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: 0 8px 26px rgba(30, 42, 43, .045);
+    }
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 21px;
+      border-radius: 12px;
+      background: #f4e8da;
+      color: var(--accent-deep);
+    }
+    .service-icon svg { width: 25px; height: 25px; }
+    .service-card h3 {
+      margin: 0 0 7px;
+      font-size: 20px;
+      font-weight: 680;
+      letter-spacing: -.025em;
+      line-height: 1.3;
+    }
+    .service-card p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.5; }
+    .trust-section {
+      padding-block: 83px 88px;
+      background: var(--slate-soft);
+      color: var(--paper);
+    }
+    .trust-inner {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      align-items: center;
+      gap: 50px;
+    }
+    .trust-section .section-kicker { color: var(--accent); }
+    .trust-section h2 { max-width: 360px; }
+    .rating-panel {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      padding: 29px 34px;
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .035);
+    }
+    .rating-score {
+      flex: 0 0 auto;
+      color: var(--accent);
+      font-size: clamp(3.1rem, 6vw, 4.7rem);
+      font-weight: 560;
+      letter-spacing: -.075em;
+      line-height: 1;
+    }
+    .rating-score small {
+      display: block;
+      margin-top: 9px;
+      color: var(--muted-light);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-align: center;
+    }
+    .rating-details { padding-left: 26px; border-left: 1px solid var(--line-light); }
+    .stars {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--accent);
+      font-size: 25px;
+      letter-spacing: .12em;
+      line-height: 1;
+    }
+    .review-count { margin: 0; font-size: 20px; font-weight: 650; line-height: 1.4; }
+    .review-source { margin: 5px 0 0; color: var(--muted-light); font-size: 15px; }
+    .contact-section { padding-block: 96px 100px; background: #ebe4d8; }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(350px, 1.05fr);
+      align-items: start;
+      gap: 70px;
+    }
+    .contact-info h2 { max-width: 430px; }
+    .contact-label {
+      margin: 34px 0 8px;
+      color: var(--accent-deep);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .contact-phone {
+      display: inline-block;
+      color: var(--ink);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 650;
+      letter-spacing: -.055em;
+      line-height: 1.2;
+      text-decoration-color: rgba(185, 109, 62, .48);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 7px;
+    }
+    .contact-phone:hover { color: var(--accent-deep); }
+    address {
+      max-width: 350px;
+      margin-top: 30px;
+      color: #455257;
+      font-size: 18px;
+      font-style: normal;
+      line-height: 1.65;
+    }
+    .quote-form {
+      padding: 31px;
+      border: 1px solid rgba(27, 41, 45, .12);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: 0 12px 34px rgba(30, 42, 43, .07);
+    }
+    .quote-form h3 {
+      margin: 0 0 21px;
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -.04em;
+      line-height: 1.2;
+    }
+    .form-field { margin-bottom: 16px; }
+    .form-field label {
+      display: block;
+      margin-bottom: 7px;
+      color: #39484c;
+      font-size: 15px;
+      font-weight: 650;
+    }
+    .form-field input, .form-field textarea {
+      width: 100%;
+      min-height: 49px;
+      padding: 12px 14px;
+      border: 1px solid #c8cbc5;
+      border-radius: 9px;
+      background: #fffefa;
+      color: var(--ink);
+      font: inherit;
+      font-size: 16px;
+    }
+    .form-field textarea { min-height: 112px; resize: vertical; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: #808a89; }
+    .preview-button {
+      width: 100%;
+      min-height: 51px;
+      border: 0;
+      border-radius: 999px;
+      background: #d9d6cf;
+      color: #475256;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: not-allowed;
+    }
+    .form-note { margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .site-footer {
+      padding-block: 25px;
+      background: var(--slate);
+      color: var(--muted-light);
+      font-size: 14px;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-name { color: var(--paper); font-weight: 700; letter-spacing: -.02em; }
+    .footer-note { margin: 0; }
+    .mobile-call-bar { display: none; }
+    @media (max-width: 900px) {
+      .hero-inner { min-height: 540px; grid-template-columns: minmax(0, 1.15fr) minmax(210px, .65fr); gap: 20px; }
+      .hero-art { width: 100%; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-layout { gap: 38px; }
+    }
+    @media (max-width: 720px) {
+      body { padding-bottom: 77px; }
+      .container { width: calc(100% - 40px); }
+      .header-inner { width: calc(100% - 36px); min-height: 69px; gap: 10px; }
+      .brand { gap: 9px; font-size: 18px; }
+      .brand-mark { width: 28px; height: 28px; }
+      .header-call { gap: 6px; padding: 9px 10px; font-size: 12px; }
+      .header-call svg { width: 14px; height: 14px; }
+      .hero-inner { min-height: unset; display: block; padding-block: 75px 80px; }
+      .hero-art { display: none; }
+      .eyebrow { margin-bottom: 20px; font-size: 11px; }
+      h1 { max-width: 640px; font-size: clamp(2.75rem, 10.5vw, 4.45rem); }
+      .hero-copy { margin-top: 21px; font-size: 18px; }
+      .hero-actions { margin-top: 29px; }
+      .button { min-height: 51px; padding: 12px 17px; font-size: 15px; }
+      .services-section { padding-block: 70px 75px; }
+      .section-heading { margin-bottom: 27px; }
+      .service-grid { gap: 12px; }
+      .service-card { min-height: 205px; padding: 21px; }
+      .service-card h3 { font-size: 19px; }
+      .service-card p { font-size: 16px; }
+      .trust-section { padding-block: 67px; }
+      .trust-inner { grid-template-columns: 1fr; gap: 27px; }
+      .trust-section h2 { max-width: 500px; }
+      .rating-panel { padding: 24px; }
+      .contact-section { padding-block: 70px 76px; }
+      .contact-layout { grid-template-columns: 1fr; gap: 35px; }
+      .contact-label { margin-top: 27px; }
+      .quote-form { padding: 25px; }
+      .mobile-call-bar {
+        position: fixed;
+        z-index: 30;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: block;
+        padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(255, 255, 255, .13);
+        background: rgba(21, 33, 38, .98);
+        box-shadow: 0 -8px 24px rgba(14, 23, 26, .18);
+      }
+      .mobile-call-bar a {
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 0 17px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #1c292c;
+        font-size: 16px;
+        font-weight: 750;
+        line-height: 1.2;
+        text-decoration: none;
+      }
+      .mobile-call-bar a span:last-child { font-size: 14px; font-weight: 650; }
+    }
+    @media (max-width: 520px) {
+      .container { width: calc(100% - 36px); }
+      .header-inner { width: calc(100% - 28px); }
+      .header-call { padding-inline: 9px; font-size: 11px; }
+      .header-call svg { display: none; }
+      .hero-inner { padding-block: 65px 68px; }
+      h1 { font-size: clamp(2.6rem, 11.7vw, 3.5rem); }
+      .hero-actions { align-items: stretch; flex-direction: column; max-width: 340px; }
+      .button { width: 100%; }
+      .section-heading { display: block; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: unset; padding: 21px; }
+      .service-icon { margin-bottom: 15px; }
+      .rating-panel { gap: 18px; padding: 20px 17px; }
+      .rating-score { font-size: 3.3rem; }
+      .rating-details { padding-left: 17px; }
+      .review-count { font-size: 18px; }
+      .stars { font-size: 22px; }
+      .contact-phone { font-size: clamp(1.7rem, 8vw, 2.3rem); }
+      .quote-form { padding: 21px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class='site-header'>
+    <div class='header-inner'>
+      <a class='brand' href='#top' aria-label='McClintock home'>
+        <span class='brand-mark' aria-hidden='true'>
+          <svg viewBox='0 0 20 20' fill='none'><path d='M3 14.5 10 5l7 9.5M6.5 14.5h7M10 5v9.5' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>
+        </span>
+        <span>McClintock</span>
+      </a>
+      <a class='header-call' href='tel:+17043215207' aria-label='Call McClintock at +1 704-321-5207'>
+        <svg viewBox='0 0 20 20' fill='none' aria-hidden='true'><path d='M6.1 3.2 8.3 6.6 6.8 8.1c.8 1.7 2.2 3.1 3.9 3.9l1.5-1.5 3.4 2.2-.6 2.5c-.2.7-.9 1.1-1.6 1A13 13 0 0 1 3.8 6.1c-.1-.7.3-1.4 1-1.6l1.3-1.3Z' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>
+        <span>Call +1 704-321-5207</span>
+      </a>
+    </div>
+  </header>
+
+  <main id='top'>
+    <section class='hero' aria-labelledby='hero-title'>
+      <div class='container hero-inner'>
+        <div class='hero-content'>
+          <p class='eyebrow'>Heating · Cooling · Plumbing · Electrical</p>
+          <h1 id='hero-title'>Heating, cooling, plumbing and electrical work for Charlotte-area homes, <span>from one team.</span></h1>
+          <p class='hero-copy'>Serving Indian Trail and the Charlotte metro with heating, cooling, plumbing and electrical services.</p>
+          <div class='hero-actions'>
+            <a class='button button-primary' href='tel:+17043215207'>
+              <svg viewBox='0 0 20 20' fill='none' aria-hidden='true'><path d='M6.1 3.2 8.3 6.6 6.8 8.1c.8 1.7 2.2 3.1 3.9 3.9l1.5-1.5 3.4 2.2-.6 2.5c-.2.7-.9 1.1-1.6 1A13 13 0 0 1 3.8 6.1c-.1-.7.3-1.4 1-1.6l1.3-1.3Z' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>
+              <span>Call +1 704-321-5207</span>
+            </a>
+            <a class='button button-secondary' href='#contact'>Request a quote</a>
+          </div>
+        </div>
+        <div class='hero-art' aria-hidden='true'>
+          <svg viewBox='0 0 440 440' fill='none' focusable='false'>
+            <circle cx='220' cy='220' r='174' stroke='#E9A878' stroke-opacity='.35' stroke-dasharray='2 10'/>
+            <circle cx='220' cy='220' r='129' stroke='#F5F1E8' stroke-opacity='.2'/>
+            <path d='M220 36v42M220 362v42M36 220h42M362 220h42' stroke='#E9A878' stroke-opacity='.7' stroke-width='1.5'/>
+            <path d='M220 126v48m0 92v48m-94-94h48m92 0h48' stroke='#F5F1E8' stroke-opacity='.45' stroke-width='1.5'/>
+            <rect x='162' y='162' width='116' height='116' rx='25' fill='#23363A' stroke='#E9A878' stroke-opacity='.8'/>
+            <path d='m190 229 30-43 30 43m-47 0h34m-17-43v43' stroke='#E9A878' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/>
+            <circle cx='220' cy='45' r='5' fill='#E9A878'/><circle cx='395' cy='220' r='5' fill='#E9A878'/>
+            <circle cx='220' cy='395' r='5' fill='#E9A878'/><circle cx='45' cy='220' r='5' fill='#E9A878'/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class='services-section' id='services' aria-labelledby='services-title'>
+      <div class='container'>
+        <div class='section-heading'>
+          <div>
+            <p class='section-kicker'>Services</p>
+            <h2 id='services-title'>Heating, cooling, plumbing &amp; electrical services</h2>
+          </div>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 28 28' fill='none'><path d='M14 3v22M4.5 8.5l19 11M4.5 19.5l19-11M10.5 5l3.5 3 3.5-3M10.5 23l3.5-3 3.5 3M5 12l4.5-1 1-4.5M23 16l-4.5 1-1 4.5M5 16l4.5 1 1 4.5M23 12l-4.5-1-1-4.5' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+            <h3>Air conditioning repair</h3>
+            <p>Repair service for air conditioning systems.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 28 28' fill='none'><path d='M15.5 3.5c1.2 5-4.8 6.2-4.8 11.6a4.3 4.3 0 0 0 8.6 0c0-2.2-1.1-3.5-2.1-4.8.2 2.3-1 3.3-1.8 3.8.4-4.8-1.8-7.9.1-10.6Z' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/><path d='M7.5 18.7a6.5 6.5 0 0 0 13 0' stroke='currentColor' stroke-width='1.6' stroke-linecap='round'/></svg></span>
+            <h3>Heating system repair</h3>
+            <p>Repair service for heating systems.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 28 28' fill='none'><path d='M6 9.5h13.5a4 4 0 0 1 0 8H8.5a4 4 0 0 1 0-8h2' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/><path d='m9 6.5 3 3-3 3M19 21.5l-3-3 3-3' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+            <h3>System replacement</h3>
+            <p>Replacement service for heating and cooling systems.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 28 28' fill='none'><path d='M5 6v7a4 4 0 0 0 4 4h5a4 4 0 0 1 4 4v1M5 6h5M5 6v5M18 22h5M23 22v-5M14 17v-5a4 4 0 0 1 4-4h5' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+            <h3>Plumbing repairs</h3>
+            <p>Repair service for plumbing systems.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 28 28' fill='none'><rect x='7' y='4' width='14' height='20' rx='3' stroke='currentColor' stroke-width='1.7'/><path d='M10 9h8M10 13h8M14 18.5v.1' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/></svg></span>
+            <h3>Water heater service</h3>
+            <p>Service for water heaters.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 28 28' fill='none'><path d='m16.5 3.5-9 12h6l-2 9 9-13h-6l2-8Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+            <h3>Electrical repairs</h3>
+            <p>Repair service for electrical systems.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='trust-section' aria-labelledby='trust-title'>
+      <div class='container trust-inner'>
+        <div>
+          <p class='section-kicker'>Customer rating</p>
+          <h2 id='trust-title'>Google rating</h2>
+        </div>
+        <div class='rating-panel' aria-label='5.0 out of 5, from 3,678 Google reviews'>
+          <div class='rating-score'>5.0<small>out of 5</small></div>
+          <div class='rating-details'>
+            <span class='stars' aria-hidden='true'>★★★★★</span>
+            <p class='review-count'>3,678 Google reviews</p>
+            <p class='review-source'>Google</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='contact-section' id='contact' aria-labelledby='contact-title'>
+      <div class='container contact-layout'>
+        <div class='contact-info'>
+          <p class='section-kicker'>Contact</p>
+          <h2 id='contact-title'>Get in touch</h2>
+          <p class='contact-label'>Call McClintock</p>
+          <a class='contact-phone' href='tel:+17043215207'>+1 704-321-5207</a>
+          <address>3032 Eaton Avenue Ste 103, Indian Trail, NC 28079</address>
+        </div>
+        <form class='quote-form' aria-labelledby='form-title' aria-describedby='form-note' onsubmit='return false;'>
+          <h3 id='form-title'>Request a quote</h3>
+          <div class='form-field'>
+            <label for='quote-name'>Name</label>
+            <input id='quote-name' name='name' type='text' autocomplete='name' aria-label='Name'>
+          </div>
+          <div class='form-field'>
+            <label for='quote-phone'>Phone</label>
+            <input id='quote-phone' name='phone' type='tel' autocomplete='tel' aria-label='Phone'>
+          </div>
+          <div class='form-field'>
+            <label for='quote-message'>Message</label>
+            <textarea id='quote-message' name='message' aria-label='Message'></textarea>
+          </div>
+          <button class='preview-button' type='button' disabled>Preview only</button>
+          <p class='form-note' id='form-note'>This form is a preview and does not submit anywhere.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class='site-footer'>
+    <div class='container footer-inner'>
+      <span class='footer-name'>McClintock</span>
+      <p class='footer-note'>Concept preview — not the live site</p>
+    </div>
+  </footer>
+
+  <aside class='mobile-call-bar' aria-label='Call McClintock'>
+    <a href='tel:+17043215207'><span>Call now</span><span>+1 704-321-5207</span></a>
+  </aside>
+</body>
+</html>
