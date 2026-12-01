@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='theme-color' content='#17262e'>
+  <meta name='description' content='Roofing in Charlotte, North Carolina.'>
+  <title>Charlotte Roofing Specialists</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17262e;
+      --ink-soft: #243740;
+      --paper: #f2efe8;
+      --surface: #fbfaf7;
+      --text: #1b2a31;
+      --muted: #5c686d;
+      --line: #dcd8ce;
+      --accent: #d39a5b;
+      --accent-light: #f0d2aa;
+      --white: #fffefa;
+      --shadow: 0 16px 40px rgba(23, 38, 46, .08);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+    .wrap { width: calc(100% - 64px); max-width: 1280px; margin-inline: auto; }
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: 10px;
+      left: 10px;
+      padding: 10px 14px;
+      transform: translateY(-150%);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      background: rgba(23, 38, 46, .97);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(240,210,170,.5);
+      border-radius: 10px;
+      color: var(--accent-light);
+    }
+    .brand-mark svg { width: 23px; height: 23px; }
+    .brand-name {
+      max-width: 230px;
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: .015em;
+      line-height: 1.2;
+    }
+    .header-call {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 17px;
+      border: 1px solid rgba(240,210,170,.55);
+      border-radius: 8px;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: .015em;
+      text-decoration: none;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .header-call:hover { background: rgba(211,154,91,.14); border-color: var(--accent-light); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 77% 43%, rgba(76,101,103,.32), transparent 38%),
+        linear-gradient(120deg, var(--ink) 0%, #1c3038 100%);
+      color: var(--white);
+    }
+    .hero::after {
+      position: absolute;
+      right: -130px;
+      bottom: -210px;
+      width: 460px;
+      height: 460px;
+      border: 1px solid rgba(240,210,170,.12);
+      border-radius: 50%;
+      content: '';
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      min-height: 600px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      align-items: center;
+      gap: 48px;
+      padding-block: 76px 82px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 25px;
+      color: var(--accent-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 28px; height: 1px; background: var(--accent); content: ''; }
+    h1 {
+      max-width: 740px;
+      margin: 0;
+      font-size: clamp(3.35rem, 6.4vw, 6.15rem);
+      font-weight: 570;
+      letter-spacing: -.075em;
+      line-height: .99;
+      text-wrap: balance;
+    }
+    .hero-copy {
+      margin: 25px 0 0;
+      color: #d3d9d7;
+      font-size: 19px;
+      letter-spacing: .005em;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button {
+      min-height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { background: var(--accent); color: #17262e; }
+    .button-primary:hover { background: var(--accent-light); }
+    .button-secondary { border-color: rgba(255,255,255,.32); color: var(--white); }
+    .button-secondary:hover { border-color: var(--accent-light); background: rgba(255,255,255,.06); }
+    .button-arrow { font-size: 20px; line-height: 1; }
+
+    .hero-art {
+      position: relative;
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(240,210,170,.22);
+      border-radius: 2px;
+      background:
+        linear-gradient(rgba(240,210,170,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240,210,170,.045) 1px, transparent 1px),
+        rgba(255,255,255,.018);
+      background-size: 34px 34px;
+      box-shadow: inset 0 0 80px rgba(9,18,22,.12);
+    }
+    .hero-art::before, .hero-art::after {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-color: var(--accent);
+      border-style: solid;
+      content: '';
+      opacity: .8;
+    }
+    .hero-art::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+    .hero-art::after { right: -1px; bottom: -1px; border-width: 0 1px 1px 0; }
+    .hero-art svg { width: min(100% - 44px, 570px); height: auto; overflow: visible; }
+    .hero-art .roofline { stroke: var(--accent-light); stroke-width: 2.2; }
+    .hero-art .structure { stroke: rgba(235,239,233,.75); stroke-width: 1.3; }
+    .hero-art .detail { stroke: rgba(211,154,91,.64); stroke-width: 1.2; }
+    .hero-art .faint { stroke: rgba(235,239,233,.22); stroke-width: 1; }
+
+    .section-pad { padding-block: 108px; }
+    .section-heading { max-width: 700px; margin-bottom: 43px; }
+    .section-kicker {
+      margin: 0 0 13px;
+      color: #8a633d;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(2.25rem, 4.4vw, 3.7rem);
+      font-weight: 570;
+      letter-spacing: -.055em;
+      line-height: 1.07;
+      text-wrap: balance;
+    }
+    .section-lede { margin: 16px 0 0; color: var(--muted); }
+
+    .services { background: var(--paper); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .service-card {
+      position: relative;
+      min-height: 232px;
+      padding: 25px 25px 27px;
+      overflow: hidden;
+      border: 1px solid rgba(23,38,46,.09);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 8px 24px rgba(23,38,46,.035);
+      transition: box-shadow .2s ease, transform .2s ease;
+    }
+    .service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .service-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: #f1e8da;
+      color: #825d38;
+    }
+    .service-icon svg { width: 26px; height: 26px; }
+    .service-index { color: #a9a59b; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+    .service-card h3 { margin: 22px 0 6px; font-size: 20px; font-weight: 650; letter-spacing: -.025em; line-height: 1.25; }
+    .service-card p { max-width: 340px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+
+    .trust {
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--white);
+    }
+    .trust::before {
+      position: absolute;
+      top: -190px;
+      left: -100px;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(240,210,170,.12);
+      border-radius: 50%;
+      content: '';
+    }
+    .trust-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 70px;
+    }
+    .trust .section-kicker { color: var(--accent-light); }
+    .trust .section-lede { color: #c3cdca; }
+    .rating-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 22px;
+      padding: 34px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.035);
+    }
+    .rating-label { margin: 0 0 7px; color: #c3cdca; font-size: 14px; }
+    .rating-value { margin: 0; color: var(--white); font-size: clamp(3.3rem, 6vw, 5rem); font-weight: 570; letter-spacing: -.075em; line-height: 1; }
+    .rating-out-of { color: #c3cdca; font-size: 18px; letter-spacing: 0; }
+    .stars { margin-top: 10px; color: var(--accent-light); font-size: 23px; letter-spacing: .12em; line-height: 1; white-space: nowrap; }
+    .review-count { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.19); }
+    .review-count strong { display: block; color: var(--accent-light); font-size: clamp(2.4rem, 4.4vw, 3.4rem); font-weight: 570; letter-spacing: -.06em; line-height: 1.05; }
+    .review-count span { display: block; margin-top: 8px; color: #d7dcda; font-size: 15px; }
+
+    .contact { background: #eae6dc; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(380px, 1.1fr); align-items: start; gap: clamp(36px, 7vw, 100px); }
+    .contact-details { margin-top: 35px; }
+    .detail-item + .detail-item { margin-top: 25px; }
+    .detail-label { display: block; margin-bottom: 4px; color: #80603e; font-size: 12px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    .phone-large {
+      display: inline-block;
+      color: var(--ink);
+      font-size: clamp(1.7rem, 3.6vw, 2.55rem);
+      font-weight: 650;
+      letter-spacing: -.055em;
+      line-height: 1.25;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+    }
+    .address { margin: 0; font-size: 18px; line-height: 1.55; }
+    .form-card {
+      padding: clamp(23px, 4vw, 38px);
+      border: 1px solid rgba(23,38,46,.08);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .form-card h3 { margin: 0; font-size: 25px; font-weight: 650; letter-spacing: -.04em; }
+    .form-intro { margin: 7px 0 24px; color: var(--muted); font-size: 15px; }
+    .field { margin-top: 17px; }
+    .field label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 650; }
+    .field input, .field textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 13px;
+      border: 1px solid #cfcfc8;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 16px;
+    }
+    .field textarea { min-height: 112px; resize: vertical; }
+    .preview-note { margin: 16px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .preview-button {
+      width: 100%;
+      margin-top: 19px;
+      border: 0;
+      background: #e6e2d9;
+      color: #49545a;
+      cursor: default;
+    }
+
+    .site-footer { background: #111e25; color: #e8ecea; }
+    .footer-inner {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 20px;
+      font-size: 14px;
+    }
+    .footer-name { font-weight: 650; letter-spacing: .01em; }
+    .footer-note { color: #c2cbc8; }
+    .mobile-call { display: none; }
+    section[id] { scroll-margin-top: 95px; }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); gap: 30px; }
+      .hero-art { min-height: 330px; }
+      .trust-inner { gap: 38px; }
+      .contact-grid { grid-template-columns: minmax(0, .85fr) minmax(340px, 1.15fr); gap: 36px; }
+    }
+    @media (max-width: 720px) {
+      body { padding-bottom: 76px; }
+      .wrap { width: calc(100% - 40px); }
+      .header-inner { min-height: 70px; gap: 10px; }
+      .brand { gap: 9px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 9px; }
+      .brand-name { max-width: 145px; font-size: 13px; }
+      .header-call { min-height: 42px; padding-inline: 11px; font-size: 12px; white-space: nowrap; }
+      .hero-inner { min-height: auto; grid-template-columns: 1fr; gap: 42px; padding-block: 69px 61px; }
+      h1 { max-width: 680px; font-size: clamp(3.25rem, 10.7vw, 5rem); }
+      .hero-art { min-height: 300px; }
+      .hero-art svg { width: min(100% - 34px, 500px); }
+      .section-pad { padding-block: 78px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .service-card { min-height: 220px; padding: 22px; }
+      .trust-inner { grid-template-columns: 1fr; gap: 34px; }
+      .rating-panel { max-width: 550px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .contact-details { margin-top: 27px; }
+      .form-card { max-width: none; }
+      .footer-inner { min-height: 88px; }
+      .mobile-call {
+        position: fixed;
+        z-index: 15;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        justify-content: center;
+        padding: 10px 20px max(10px, env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(255,255,255,.14);
+        background: rgba(17,30,37,.98);
+        box-shadow: 0 -8px 25px rgba(0,0,0,.12);
+      }
+      .mobile-call-link {
+        width: 100%;
+        max-width: 560px;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 17px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 750;
+        text-decoration: none;
+      }
+      .mobile-call-link span:last-child { font-size: 14px; font-weight: 650; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 36px); }
+      .brand-name { max-width: 112px; font-size: 12px; }
+      .header-call { padding-inline: 9px; font-size: 11px; }
+      .hero-inner { padding-top: 58px; }
+      h1 { font-size: clamp(3rem, 12.5vw, 4.2rem); letter-spacing: -.07em; }
+      .hero-copy { font-size: 18px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .button { width: 100%; }
+      .hero-art { min-height: 245px; }
+      .section-pad { padding-block: 68px; }
+      .section-heading { margin-bottom: 30px; }
+      .service-grid { grid-template-columns: 1fr; gap: 12px; }
+      .service-card { min-height: 0; padding: 21px; }
+      .service-card h3 { margin-top: 18px; }
+      .rating-panel { gap: 14px; padding: 24px 20px; }
+      .review-count { padding-left: 17px; }
+      .review-count span { font-size: 13px; }
+      .contact-grid { gap: 30px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; padding-block: 19px; }
+      .mobile-call-link span:last-child { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class='skip-link' href='#main'>Skip to content</a>
+  <header class='site-header'>
+    <div class='wrap header-inner'>
+      <a class='brand' href='#top' aria-label='Charlotte Roofing Specialists — home'>
+        <span class='brand-mark' aria-hidden='true'>
+          <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' focusable='false'>
+            <path d='M3 11.5 12 4l9 7.5'></path>
+            <path d='M6.5 10.5V20h11v-9.5'></path>
+            <path d='M10 20v-5h4v5'></path>
+          </svg>
+        </span>
+        <span class='brand-name'>Charlotte Roofing Specialists</span>
+      </a>
+      <a class='header-call' href='tel:+17046106616' aria-label='Call +1 704-610-6616'>+1 704-610-6616</a>
+    </div>
+  </header>
+
+  <main id='main'>
+    <section class='hero' id='top' aria-labelledby='hero-title'>
+      <div class='wrap hero-inner'>
+        <div class='hero-content'>
+          <p class='eyebrow'>Roofing <span aria-hidden='true'>/</span> Charlotte, North Carolina</p>
+          <h1 id='hero-title'>A roof over your home should be the last thing you worry about.</h1>
+          <p class='hero-copy'>Roofing in Charlotte, North Carolina.</p>
+          <div class='hero-actions'>
+            <a class='button button-primary' href='tel:+17046106616'>Call +1 704-610-6616 <span class='button-arrow' aria-hidden='true'>↗</span></a>
+            <a class='button button-secondary' href='#contact'>Request a quote <span class='button-arrow' aria-hidden='true'>↓</span></a>
+          </div>
+        </div>
+        <div class='hero-art' aria-hidden='true'>
+          <svg viewBox='0 0 600 430' fill='none' xmlns='http://www.w3.org/2000/svg' focusable='false'>
+            <path class='faint' d='M36 356H564M70 383H530M88 55H512'></path>
+            <path class='roofline' d='M67 203 300 50l233 153'></path>
+            <path class='detail' d='m97 203 203-133 203 133'></path>
+            <path class='structure' d='M121 195v185h358V195M121 380h358'></path>
+            <path class='structure' d='M163 232h87v90h-87zM351 232h87v90h-87z'></path>
+            <path class='detail' d='M206 232v90M394 232v90M163 277h87M351 277h87'></path>
+            <path class='structure' d='M265 380v-98h70v98'></path>
+            <path class='detail' d='M280 300h40M300 300v80'></path>
+            <path class='faint' d='M91 380v19M509 380v19M113 399h374'></path>
+            <path class='roofline' d='M55 203h31M514 203h31'></path>
+            <path class='detail' d='M300 50V27M292 27h16'></path>
+            <circle class='detail' cx='300' cy='27' r='3'></circle>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class='services section-pad' aria-labelledby='services-title'>
+      <div class='wrap'>
+        <div class='section-heading'>
+          <p class='section-kicker'>Roofing services</p>
+          <h2 id='services-title'>Care for the whole roof.</h2>
+          <p class='section-lede'>Roofing services in Charlotte, North Carolina.</p>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'>
+            <div class='service-top'>
+              <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 28 28' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' focusable='false'><path d='m3 13 11-9 11 9'></path><path d='M6.5 12v12h15V12M11 24v-7h6v7'></path><path d='M9 9.5 14 5.4l5 4.1'></path></svg></span>
+              <span class='service-index' aria-hidden='true'>01</span>
+            </div>
+            <h3>Roof replacement</h3>
+            <p>A full roofing renewal for an existing roof.</p>
+          </article>
+          <article class='service-card'>
+            <div class='service-top'>
+              <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 28 28' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' focusable='false'><path d='m3 13 11-9 11 9'></path><path d='M6.5 12v12h15V12'></path><path d='m15.5 9-3 5 3 1-3 5'></path></svg></span>
+              <span class='service-index' aria-hidden='true'>02</span>
+            </div>
+            <h3>Roof repair</h3>
+            <p>Targeted work to address a damaged roof area.</p>
+          </article>
+          <article class='service-card'>
+            <div class='service-top'>
+              <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 28 28' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' focusable='false'><path d='M7 17.5a5 5 0 0 1 .7-9.95 7 7 0 0 1 13.2 2.05A4.1 4.1 0 0 1 21 17.5'></path><path d='m15.5 13-3 4h3l-2 4'></path><path d='M5 22h18'></path></svg></span>
+              <span class='service-index' aria-hidden='true'>03</span>
+            </div>
+            <h3>Storm damage repair</h3>
+            <p>Repair work following storm-related roof damage.</p>
+          </article>
+          <article class='service-card'>
+            <div class='service-top'>
+              <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 28 28' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' focusable='false'><path d='m3 13 11-9 6 5'></path><path d='M6.5 12v8h6'></path><circle cx='18.5' cy='17.5' r='5.5'></circle><path d='m22.5 21.5 3 3'></path></svg></span>
+              <span class='service-index' aria-hidden='true'>04</span>
+            </div>
+            <h3>Roof inspections</h3>
+            <p>A closer look at the roof’s visible condition.</p>
+          </article>
+          <article class='service-card'>
+            <div class='service-top'>
+              <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 28 28' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' focusable='false'><path d='m3 8 11-5 11 5'></path><path d='M5 9h18v4H5z'></path><path d='M8 16c0 1.4-1.5 2.2-1.5 3.5a1.5 1.5 0 0 0 3 0C9.5 18.2 8 17.4 8 16ZM18.5 15c0 1.5-1.8 2.6-1.8 4.1a1.8 1.8 0 0 0 3.6 0c0-1.5-1.8-2.6-1.8-4.1Z'></path><path d='M11 13v2M15 13v2'></path></svg></span>
+              <span class='service-index' aria-hidden='true'>05</span>
+            </div>
+            <h3>Gutter service</h3>
+            <p>Service for gutters that move water away from the roof.</p>
+          </article>
+          <article class='service-card'>
+            <div class='service-top'>
+              <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 28 28' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' focusable='false'><path d='m3 13 11-9 11 9'></path><path d='M6.5 12v12h15V12'></path><circle cx='14' cy='16' r='3.3'></circle><path d='M14 10.5v2M14 19.5v2M8.5 16h2M17.5 16h2M10.1 12.1l1.4 1.4M16.5 18.5l1.4 1.4M17.9 12.1l-1.4 1.4M11.5 18.5l-1.4 1.4'></path></svg></span>
+              <span class='service-index' aria-hidden='true'>06</span>
+            </div>
+            <h3>Roof maintenance</h3>
+            <p>Routine care for roofing components.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='trust section-pad' aria-labelledby='trust-title'>
+      <div class='wrap trust-inner'>
+        <div class='section-heading'>
+          <p class='section-kicker'>Google rating</p>
+          <h2 id='trust-title'>The numbers, at a glance.</h2>
+        </div>
+        <div class='rating-panel'>
+          <div>
+            <p class='rating-label'>Google rating</p>
+            <p class='rating-value'>5.0 <span class='rating-out-of'>/ 5</span></p>
+            <div class='stars' role='img' aria-label='Five stars' aria-hidden='false'>★★★★★</div>
+          </div>
+          <div class='review-count'>
+            <strong>247</strong>
+            <span>Google reviews</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='contact section-pad' id='contact' aria-labelledby='contact-title'>
+      <div class='wrap contact-grid'>
+        <div>
+          <div class='section-heading'>
+            <p class='section-kicker'>Contact</p>
+            <h2 id='contact-title'>Get in touch.</h2>
+            <p class='section-lede'>Roofing in Charlotte, North Carolina.</p>
+          </div>
+          <div class='contact-details'>
+            <div class='detail-item'>
+              <span class='detail-label'>Phone</span>
+              <a class='phone-large' href='tel:+17046106616'>+1 704-610-6616</a>
+            </div>
+            <div class='detail-item'>
+              <span class='detail-label'>Address</span>
+              <p class='address'>3605-B Latrobe Dr, Charlotte, NC 28211</p>
+            </div>
+          </div>
+        </div>
+        <div class='form-card'>
+          <h3>Request a quote</h3>
+          <p class='form-intro'>Share your contact details and a message.</p>
+          <form aria-label='Quote request preview'>
+            <div class='field'>
+              <label for='name'>Name</label>
+              <input id='name' name='name' type='text' autocomplete='name' aria-label='Name'>
+            </div>
+            <div class='field'>
+              <label for='phone'>Phone</label>
+              <input id='phone' name='phone' type='tel' autocomplete='tel' aria-label='Phone'>
+            </div>
+            <div class='field'>
+              <label for='message'>Message</label>
+              <textarea id='message' name='message' aria-label='Message'></textarea>
+            </div>
+            <p class='preview-note' id='preview-note'>Preview only. This form does not send a request.</p>
+            <button class='button preview-button' type='button' disabled aria-describedby='preview-note'>Preview only</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class='site-footer'>
+    <div class='wrap footer-inner'>
+      <span class='footer-name'>Charlotte Roofing Specialists</span>
+      <span class='footer-note'>Concept preview — not the live site</span>
+    </div>
+  </footer>
+
+  <div class='mobile-call'>
+    <a class='mobile-call-link' href='tel:+17046106616' aria-label='Call now at +1 704-610-6616'>
+      <span>Call now</span>
+      <span>+1 704-610-6616</span>
+    </a>
+  </div>
+</body>
+</html>
