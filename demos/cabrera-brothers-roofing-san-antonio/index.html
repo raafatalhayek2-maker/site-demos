@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabrera Brothers Roofing LLC — Roofing in San Antonio, TX</title>
+<meta name="description" content="Roof replacement, repair and storm damage work for San Antonio homeowners.">
+<style>
+  :root{--ink:#12171c;--muted:#5a6672;--line:#e4e8ec;--bg:#fff;--soft:#f6f8fa;--accent:#9c3b1e;--accent2:#7a2c15;--gold:#f5a623;--radius:16px;--max:1120px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.015em;font-size:1.04rem}
+  .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-size:1.05rem;box-shadow:0 6px 16px rgba(0,0,0,.16)}
+  .nav{display:flex;gap:26px;font-size:.94rem;color:var(--muted)}
+  .nav a:hover{color:var(--ink)}
+  .callbtn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;font-weight:650;padding:12px 20px;border-radius:999px;font-size:.94rem;box-shadow:0 8px 20px rgba(0,0,0,.14);transition:transform .15s ease,box-shadow .15s ease}
+  .callbtn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(0,0,0,.2)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#0d1216 0%,#1b242c 55%,var(--accent2) 100%);color:#fff}
+  .hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 18% 20%,rgba(255,255,255,.14),transparent 42%),radial-gradient(circle at 82% 78%,rgba(255,255,255,.10),transparent 45%),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:auto,auto,64px 64px,64px 64px;opacity:.9}
+  .hero-in{position:relative;padding:76px 0 84px;max-width:780px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#cfe3ee;border:1px solid rgba(255,255,255,.28);padding:7px 13px;border-radius:999px;margin-bottom:22px}
+  h1{font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
+  .hero p.lead{font-size:clamp(1.02rem,1.6vw,1.2rem);color:#d7e2ea;margin:0 0 30px;max-width:610px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:680;font-size:1rem;transition:transform .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:#fff;color:var(--accent2)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:26px;margin-top:38px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18);font-size:.92rem;color:#cbd8e1}
+  .hero-facts b{color:#fff;font-weight:650}
+  .trust{background:var(--soft);border-bottom:1px solid var(--line)}
+  .trust-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 26px;padding:22px 0;text-align:center}
+  .stars{color:var(--gold);letter-spacing:2px;font-size:1.05rem}
+  .trust p{margin:0;color:var(--muted);font-size:.97rem}
+  .trust strong{color:var(--ink)}
+  section{padding:78px 0}
+  .sec-head{max-width:680px;margin-bottom:40px}
+  h2{font-size:clamp(1.6rem,2.8vw,2.2rem);letter-spacing:-.025em;margin:0 0 12px;font-weight:780}
+  .sec-head p{color:var(--muted);margin:0;font-size:1.03rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+  .card:hover{border-color:#cfd7de;box-shadow:0 14px 34px rgba(16,24,32,.08);transform:translateY(-2px)}
+  .card h3{margin:0 0 8px;font-size:1.06rem;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+  .split p{color:var(--muted);font-size:1.02rem}
+  .panel{background:linear-gradient(150deg,var(--accent),var(--accent2));border-radius:22px;color:#fff;padding:38px 34px;box-shadow:0 24px 60px rgba(16,24,32,.18)}
+  .panel .big{font-size:3.2rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+  .panel .lbl{font-size:.9rem;color:#e6eef4;margin-top:6px}
+  .panel hr{border:0;border-top:1px solid rgba(255,255,255,.24);margin:22px 0}
+  .panel ul{margin:0;padding-left:18px;color:#eef4f8;font-size:.95rem}
+  .panel li{margin:6px 0}
+  .contact{background:#0e1317;color:#fff}
+  .contact h2{color:#fff}
+  .contact .sec-head p{color:#a9b6c1}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .cbox{border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:28px 26px;background:rgba(255,255,255,.04)}
+  .cbox h3{margin:0 0 8px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#9fb0bd;font-weight:700}
+  .cbox a,.cbox p{font-size:1.22rem;font-weight:650;margin:0;letter-spacing:-.01em;color:#fff}
+  .cbox small{display:block;color:#9fb0bd;font-size:.88rem;margin-top:8px;font-weight:400}
+  .contact .btn-primary{margin-top:26px}
+  footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+  .foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+  .badge{display:inline-block;background:#fff4e0;color:#8a5a00;border:1px solid #f0d9ab;padding:6px 12px;border-radius:999px;font-weight:650;font-size:.8rem}
+  .callbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--accent);color:#fff;padding:14px 18px calc(14px + env(safe-area-inset-bottom));align-items:center;justify-content:center;gap:10px;font-weight:700;box-shadow:0 -8px 26px rgba(0,0,0,.22)}
+  @media (max-width:860px){.nav{display:none}.split{grid-template-columns:1fr;gap:30px}.contact-grid{grid-template-columns:1fr}.hero-in{padding:56px 0 64px}.callbar{display:flex}body{padding-bottom:74px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <div class="brand"><span class="mark">⌂</span>Cabrera Brothers Roofing LLC</div>
+    <nav class="nav"><a href="#services">Services</a><a href="#why">Why us</a><a href="#contact">Contact</a></nav>
+    <a class="callbtn" href="tel:7262010500">Call 726-201-0500</a>
+  </div>
+</header>
+<div class="hero">
+  <div class="wrap hero-in">
+    <div class="eyebrow">Roofing · San Antonio, TX</div>
+    <h1>A roof that holds through Texas hail season.</h1>
+    <p class="lead">Roof replacement, repair and storm damage work for San Antonio homeowners.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="tel:7262010500">Call for a roof look — 726-201-0500</a>
+      <a class="btn btn-ghost" href="#contact">Request an inspection</a>
+    </div>
+    <div class="hero-facts">
+      <div><b>4.9 ★</b> Google rating</div>
+      <div><b>125</b> Google reviews</div>
+      <div><b>San Antonio</b> and surrounding areas</div>
+    </div>
+  </div>
+</div>
+<div class="trust">
+  <div class="wrap trust-in">
+    <span class="stars">★★★★★</span>
+    <p><strong>4.9 out of 5</strong> from 125 Google reviews</p>
+  </div>
+</div>
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What we do</h2>
+      <p>Roofing work for homes and small businesses across San Antonio. Call and speak to someone who can tell you what the job actually needs.</p>
+    </div>
+    <div class="grid">
+        <article class="card">
+          <h3>Roof replacement</h3>
+          <p>Full tear-off and installation with a clean job site.</p>
+        </article>
+        <article class="card">
+          <h3>Roof repair</h3>
+          <p>Leaks, missing shingles and flashing fixed properly.</p>
+        </article>
+        <article class="card">
+          <h3>Storm & hail damage</h3>
+          <p>Damage assessment and insurance documentation.</p>
+        </article>
+        <article class="card">
+          <h3>Inspections</h3>
+          <p>A straight answer on whether the roof needs work.</p>
+        </article>
+        <article class="card">
+          <h3>Gutters</h3>
+          <p>Water moved away from the foundation.</p>
+        </article>
+        <article class="card">
+          <h3>Commercial roofing</h3>
+          <p>Flat and low-slope systems for small buildings.</p>
+        </article>
+    </div>
+  </div>
+</section>
+<section id="why" style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap split">
+    <div>
+      <h2>Straight answers before the work starts</h2>
+      <p>When something fails, you want to know what is wrong, what it takes to fix it, and who is showing up. Cabrera Brothers Roofing LLC works across San Antonio and the surrounding communities.</p>
+      <p>Call or send a request and we will tell you the next available visit.</p>
+      <div class="cta-row" style="margin-top:22px">
+        <a class="btn" style="background:var(--accent);color:#fff" href="tel:7262010500">Call 726-201-0500</a>
+        <a class="btn" style="border:1.5px solid var(--line);color:var(--ink)" href="#contact">Request an inspection</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="big">4.9</div>
+      <div class="lbl">Average Google rating</div>
+      <hr>
+      <div class="big">125</div>
+      <div class="lbl">Google reviews</div>
+      <hr>
+      <ul>
+        <li>Local roofing work in San Antonio</li>
+        <li>Call the team directly on the number above</li>
+        <li>Clear scope before any work begins</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Get in touch</h2>
+      <p>Call for the fastest answer, or send a request and we will come back to you with a time.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="cbox">
+        <h3>Phone</h3>
+        <a href="tel:7262010500">726-201-0500</a>
+        <small>Tap to call from your phone</small>
+      </div>
+      <div class="cbox">
+        <h3>Service area</h3>
+        <p>4335 Thousand Oaks Dr, San Antonio, TX</p>
+        <small>Serving San Antonio and surrounding areas</small>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="tel:7262010500">Call for a roof look</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap foot">
+    <div><strong>Cabrera Brothers Roofing LLC</strong> · Roofing · San Antonio, TX</div>
+    <div><span class="badge">Concept preview — not the live site</span></div>
+  </div>
+</footer>
+<a class="callbar" href="tel:7262010500">Call now · 726-201-0500</a>
+</body>
+</html>
