@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <title>White Builder, Inc. | Residential Construction &amp; Renovation</title>
+  <meta name="description" content="Residential construction and renovation with White Builder, Inc. Call (480) 447-2492.">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2ec;
+      --white: #fffefa;
+      --ink: #20211f;
+      --muted: #65645f;
+      --line: #dedbd3;
+      --accent: #bb6845;
+      --dark: #242522;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --page-width: 1240px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(var(--page-width), calc(100% - 64px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      background: rgba(245, 242, 236, .94);
+      border-bottom: 1px solid rgba(32, 33, 31, .1);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 680; letter-spacing: -.035em; font-size: 1.02rem; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--accent); color: var(--accent); font-size: .78rem; font-weight: 750; letter-spacing: -.07em; }
+    .header-call, .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid var(--ink);
+      padding: 0 20px;
+      background: var(--ink);
+      color: var(--white);
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 650;
+      transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    .header-call:hover, .button:hover { transform: translateY(-2px); background: var(--accent); border-color: var(--accent); }
+    .header-call svg, .button svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    .hero { padding: clamp(64px, 9vw, 122px) 0 88px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr); align-items: center; gap: clamp(40px, 8vw, 112px); }
+    .eyebrow { margin: 0 0 22px; display: flex; align-items: center; gap: 12px; color: var(--accent); font-size: .72rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 27px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 690px; margin-bottom: 24px; font-family: var(--serif); font-size: clamp(3.2rem, 6.6vw, 6.35rem); font-weight: 400; line-height: .99; letter-spacing: -.065em; }
+    h1 em { color: var(--accent); font-weight: 400; }
+    .hero-copy { max-width: 500px; margin-bottom: 30px; color: var(--muted); font-size: clamp(1.05rem, 1.55vw, 1.2rem); line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button--outline { background: transparent; color: var(--ink); }
+    .button--outline:hover { color: var(--white); }
+    .hero-art {
+      position: relative;
+      min-height: 510px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #e9e5dc;
+      isolation: isolate;
+    }
+    .hero-art::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.48), transparent 52%), repeating-linear-gradient(0deg, transparent 0 43px, rgba(32,33,31,.055) 44px), repeating-linear-gradient(90deg, transparent 0 43px, rgba(32,33,31,.055) 44px); }
+    .art-index { position: absolute; top: 24px; left: 26px; color: var(--muted); font-size: .67rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .art-note { position: absolute; right: 24px; bottom: 22px; color: var(--muted); font-size: .65rem; letter-spacing: .13em; text-transform: uppercase; }
+    .house-drawing { width: min(88%, 500px); height: auto; overflow: visible; }
+    .house-drawing .line { fill: none; stroke: #343530; stroke-width: 1.35; vector-effect: non-scaling-stroke; }
+    .house-drawing .light-line { fill: none; stroke: rgba(52,53,48,.4); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .house-drawing .highlight { fill: var(--accent); stroke: none; }
+    .hero-art::after { content: ''; position: absolute; z-index: -1; right: -85px; bottom: -106px; width: 270px; height: 270px; border: 1px solid rgba(187,104,69,.45); border-radius: 50%; box-shadow: 0 0 0 25px rgba(187,104,69,.06), 0 0 0 50px rgba(187,104,69,.045); }
+    .section { padding: clamp(76px, 10vw, 130px) 0; }
+    .section-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, .55fr); align-items: end; gap: 35px; margin-bottom: 48px; }
+    .section-heading h2 { max-width: 620px; margin: 0; font-family: var(--serif); font-size: clamp(2.5rem, 4.5vw, 4.2rem); font-weight: 400; line-height: 1.06; letter-spacing: -.055em; }
+    .section-heading > p { max-width: 370px; margin: 0 0 4px; color: var(--muted); }
+    .services { background: var(--white); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .service-card { min-height: 230px; padding: 28px 28px 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background-color .2s ease, transform .2s ease; }
+    .service-card:hover { position: relative; z-index: 1; background: #f8f5ef; transform: translateY(-3px); }
+    .service-number { display: block; margin-bottom: 35px; color: var(--accent); font-size: .7rem; font-weight: 750; letter-spacing: .16em; }
+    .service-card h3 { margin-bottom: 10px; font-size: 1.16rem; font-weight: 640; letter-spacing: -.025em; }
+    .service-card p { max-width: 310px; margin-bottom: 0; color: var(--muted); font-size: .91rem; line-height: 1.65; }
+    .trust { position: relative; overflow: hidden; background: var(--dark); color: var(--white); }
+    .trust::before { content: ''; position: absolute; top: -225px; right: -90px; width: 530px; height: 530px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; box-shadow: 0 0 0 40px rgba(255,255,255,.025), 0 0 0 80px rgba(255,255,255,.02); pointer-events: none; }
+    .trust-inner { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 48px; }
+    .trust h2 { max-width: 600px; margin: 0; font-family: var(--serif); font-size: clamp(2.3rem, 4.5vw, 4.1rem); font-weight: 400; line-height: 1.08; letter-spacing: -.05em; }
+    .trust .eyebrow { color: #e7a07d; }
+    .rating { min-width: 260px; padding: 26px 30px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.035); }
+    .rating-score { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+    .rating-score strong { font-size: 3.5rem; line-height: 1; letter-spacing: -.07em; font-weight: 500; }
+    .rating-score span { color: #ddd9d1; font-size: .95rem; }
+    .rating-stars { margin-bottom: 7px; color: #e7a07d; font-size: 1.1rem; letter-spacing: .12em; }
+    .rating-caption { margin: 0; color: #d0cec8; font-size: .88rem; }
+    .contact { background: #e9e5dc; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .75fr); align-items: start; gap: clamp(45px, 9vw, 130px); }
+    .contact h2 { max-width: 600px; margin: 0 0 24px; font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.8rem); font-weight: 400; line-height: 1.02; letter-spacing: -.06em; }
+    .contact-intro { max-width: 460px; margin-bottom: 30px; color: var(--muted); }
+    .contact-details { border-top: 1px solid rgba(32,33,31,.2); }
+    .detail-row { display: grid; grid-template-columns: 125px 1fr; gap: 15px; padding: 22px 0; border-bottom: 1px solid rgba(32,33,31,.2); }
+    .detail-label { color: var(--muted); font-size: .72rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .detail-value { font-size: 1.02rem; font-weight: 550; text-decoration: none; }
+    .detail-value:hover { color: var(--accent); }
+    .contact-side { padding: 34px; background: var(--white); }
+    .contact-side p { margin-bottom: 20px; color: var(--muted); }
+    .contact-side .button { width: 100%; }
+    .site-footer { padding: 27px 0 34px; background: var(--dark); color: var(--white); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-name { margin: 0; font-size: .91rem; font-weight: 650; }
+    .footer-note { margin: 0; color: #cfcdc7; font-size: .82rem; }
+    .mobile-call { display: none; }
+    @media (max-width: 820px) {
+      .wrap { width: min(100% - 44px, var(--page-width)); }
+      .hero { padding-top: 70px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+      .hero-art { min-height: 430px; }
+      .section-heading { grid-template-columns: 1fr; gap: 18px; }
+      .section-heading > p { max-width: 520px; }
+      .trust-inner { grid-template-columns: 1fr; gap: 32px; }
+      .rating { width: fit-content; min-width: 270px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 38px; }
+      .contact-side { max-width: 520px; }
+    }
+    @media (max-width: 600px) {
+      html { scroll-padding-top: 78px; }
+      body { padding-bottom: 70px; }
+      .wrap { width: calc(100% - 40px); }
+      .header-inner { min-height: 68px; }
+      .brand { gap: 9px; font-size: .95rem; }
+      .brand-mark { width: 31px; height: 31px; }
+      .header-call { min-height: 42px; padding: 0 13px; font-size: .8rem; }
+      .header-call svg { display: none; }
+      .hero { padding: 61px 0 70px; }
+      .hero-grid { gap: 36px; }
+      .eyebrow { margin-bottom: 17px; font-size: .66rem; }
+      h1 { font-size: clamp(3.15rem, 14vw, 4.75rem); margin-bottom: 19px; }
+      .hero-copy { font-size: 1rem; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .button { width: 100%; }
+      .hero-art { min-height: 330px; }
+      .art-index { top: 17px; left: 17px; font-size: .6rem; }
+      .art-note { right: 16px; bottom: 15px; font-size: .58rem; }
+      .section { padding: 76px 0; }
+      .section-heading { margin-bottom: 32px; }
+      .section-heading h2 { font-size: 2.75rem; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 0; padding: 22px 22px 25px; }
+      .service-number { margin-bottom: 20px; }
+      .trust h2 { font-size: 2.75rem; }
+      .rating { width: 100%; min-width: 0; }
+      .contact h2 { font-size: 3.15rem; }
+      .contact-side { padding: 25px; }
+      .detail-row { grid-template-columns: 94px 1fr; gap: 10px; }
+      .detail-value { font-size: .94rem; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .mobile-call { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: flex; min-height: 66px; align-items: center; justify-content: center; gap: 11px; background: var(--accent); color: #fff; text-decoration: none; font-size: .95rem; font-weight: 700; box-shadow: 0 -8px 24px rgba(32,33,31,.12); transition: background-color .2s ease; }
+      .mobile-call:hover { background: #9f5436; }
+      .mobile-call svg { width: 19px; height: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="White Builder, Inc. home">
+        <span class="brand-mark" aria-hidden="true">WB</span>
+        <span>White Builder, Inc.</span>
+      </a>
+      <a class="header-call" href="tel:+14804472492" aria-label="Call White Builder, Inc. at (480) 447-2492">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.3 3.7 9.8 7l-1.5 2.2a14.5 14.5 0 0 0 6.5 6.5l2.2-1.5 3.3 2.5-.7 3a1.8 1.8 0 0 1-2 1.3C9.9 19.8 4.2 14.1 3 6.4a1.8 1.8 0 0 1 1.3-2l3-.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span>Call (480) 447-2492</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Residential construction &amp; renovation</p>
+          <h1 id="hero-title">Build well.<br><em>Renovate</em> with care.</h1>
+          <p class="hero-copy">Build and renovate your home with one accountable general contractor—one point of contact for the work ahead.</p>
+          <div class="hero-actions">
+            <a class="button" href="tel:+14804472492">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.3 3.7 9.8 7l-1.5 2.2a14.5 14.5 0 0 0 6.5 6.5l2.2-1.5 3.3 2.5-.7 3a1.8 1.8 0 0 1-2 1.3C9.9 19.8 4.2 14.1 3 6.4a1.8 1.8 0 0 1 1.3-2l3-.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              Call now
+            </a>
+            <a class="button button--outline" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Minimal architectural line drawing of a home">
+          <span class="art-index">Residential / 01</span>
+          <svg class="house-drawing" viewBox="0 0 520 410" aria-hidden="true" focusable="false">
+            <path class="light-line" d="M45 326 257 205l214 120M77 343l180-103 184 105M112 363l145-83 147 84M156 383l101-58 109 62"/>
+            <path class="line" d="M91 206 257 91l170 116v132H91V206Z"/>
+            <path class="line" d="m91 206 166 113 170-112M257 91v228M139 175V113l47-32v62M321 137l51-35 50 35"/>
+            <path class="line" d="M128 232h71v107h-71zM217 231h82v108h-82zM322 231h74v107h-74z"/>
+            <path class="light-line" d="M128 259h71M217 267h82M322 259h74M164 232v107M257 231v108M359 231v107M108 356l149-17 151 18M82 372l175-16 180 18"/>
+            <path class="highlight" d="m250 86 7-5 8 6-8 5-7-6Z"/>
+            <path class="line" d="m71 206 186-129 190 129M257 77v-20M247 57h20"/>
+          </svg>
+          <span class="art-note">Build · Renovate · Manage</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">What we do</p>
+            <h2 id="services-title">A home project, thoughtfully brought together.</h2>
+          </div>
+          <p>From a focused renovation to a new build, explore general contracting services for your home.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number">01 / SPACE</span>
+            <h3>Home additions</h3>
+            <p>Add living space with a construction scope shaped around your home.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02 / INTERIORS</span>
+            <h3>Kitchen &amp; bath remodels</h3>
+            <p>Refresh the rooms you use every day through coordinated renovation.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03 / NEW HOMES</span>
+            <h3>Custom home builds</h3>
+            <p>Bring a new home build together with one general contracting partner.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">04 / STRUCTURE</span>
+            <h3>Structural repairs</h3>
+            <p>Address structural needs with a focused construction scope.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">05 / OUTDOORS</span>
+            <h3>Outdoor living spaces</h3>
+            <p>Extend your home's usable space into the outdoors.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">06 / COORDINATION</span>
+            <h3>Project management</h3>
+            <p>Keep project scope, trades, and next steps organized.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section trust" aria-labelledby="trust-title">
+      <div class="wrap trust-inner">
+        <div>
+          <p class="eyebrow">A real-world measure</p>
+          <h2 id="trust-title">A clear signal from Google reviewers.</h2>
+        </div>
+        <div class="rating" aria-label="Google rating: 5.0 out of 5 from 24 reviews">
+          <div class="rating-score"><strong>5.0</strong><span>out of 5</span></div>
+          <div class="rating-stars" aria-hidden="true">★★★★★</div>
+          <p class="rating-caption">24 Google reviews</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Get in touch</p>
+          <h2 id="contact-title">Let's talk about your project.</h2>
+          <p class="contact-intro">Call White Builder, Inc. to start a conversation about residential construction or renovation.</p>
+          <div class="contact-details">
+            <div class="detail-row">
+              <span class="detail-label">Phone</span>
+              <a class="detail-value" href="tel:+14804472492">(480) 447-2492</a>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Address</span>
+              <address class="detail-value" style="font-style: normal;">7150 E Camelback Rd UNIT 444<br>Scottsdale, AZ 85251</address>
+            </div>
+          </div>
+        </div>
+        <aside class="contact-side" aria-label="Contact White Builder, Inc.">
+          <p>Have a project in mind? Reach out by phone.</p>
+          <a class="button" href="tel:+14804472492">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.3 3.7 9.8 7l-1.5 2.2a14.5 14.5 0 0 0 6.5 6.5l2.2-1.5 3.3 2.5-.7 3a1.8 1.8 0 0 1-2 1.3C9.9 19.8 4.2 14.1 3 6.4a1.8 1.8 0 0 1 1.3-2l3-.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Call (480) 447-2492
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-name">White Builder, Inc.</p>
+      <p class="footer-note">Concept preview — not the live site</p>
+    </div>
+  </footer>
+
+  <a class="mobile-call" href="tel:+14804472492" aria-label="Call White Builder, Inc. at (480) 447-2492">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.3 3.7 9.8 7l-1.5 2.2a14.5 14.5 0 0 0 6.5 6.5l2.2-1.5 3.3 2.5-.7 3a1.8 1.8 0 0 1-2 1.3C9.9 19.8 4.2 14.1 3 6.4a1.8 1.8 0 0 1 1.3-2l3-.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    Call White Builder · (480) 447-2492
+  </a>
+</body>
+</html>
