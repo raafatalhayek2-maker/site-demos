@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17252a">
+  <meta name="description" content="Green J A Plumbing & Mechanical Inc provides residential and commercial plumbing and mechanical contracting. Call (813) 251-3233.">
+  <title>Green J A Plumbing &amp; Mechanical Inc | Plumbing &amp; Mechanical</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --slate-950: #111d21;
+      --slate-900: #17252a;
+      --slate-800: #25363a;
+      --slate-700: #405052;
+      --muted: #657170;
+      --paper: #f6f4ee;
+      --white: #fffefa;
+      --line: #deded5;
+      --brass: #c69c58;
+      --brass-light: #e2c388;
+      --brass-dark: #765b31;
+      --shadow: 0 18px 48px rgba(23, 37, 42, .08);
+      --radius: 20px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--slate-900);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
+    .skip-link {
+      position: absolute; z-index: 20; top: 8px; left: 8px;
+      padding: .7rem 1rem; border-radius: 8px; background: var(--white); color: var(--slate-900);
+      transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255, 254, 250, .94);
+      border-bottom: 1px solid rgba(23, 37, 42, .09);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 13px;
+      color: var(--slate-900); text-decoration: none;
+    }
+    .brand-mark {
+      width: 35px; height: 35px; display: grid; place-items: center;
+      border: 1px solid rgba(198, 156, 88, .72); border-radius: 11px;
+      color: var(--brass-dark); font-size: .79rem; font-weight: 800; letter-spacing: -.04em;
+    }
+    .brand-name { max-width: 310px; font-size: .94rem; line-height: 1.25; font-weight: 720; letter-spacing: -.025em; }
+    .header-call {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 44px; padding: 0 17px; border-radius: 999px;
+      background: var(--slate-900); color: var(--white); text-decoration: none;
+      font-size: .88rem; font-weight: 700; transition: background .2s ease, transform .2s ease;
+    }
+    .header-call:hover { background: var(--slate-700); transform: translateY(-1px); }
+    .phone-glyph { font-size: 1rem; line-height: 1; color: var(--brass-light); }
+
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--slate-900); color: var(--white);
+      padding: clamp(68px, 9vw, 122px) 0 clamp(76px, 10vw, 132px);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0 0 auto auto; width: 48%; height: 100%;
+      background: radial-gradient(ellipse at 72% 45%, rgba(198, 156, 88, .13), transparent 62%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative; display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(300px, .84fr);
+      align-items: center; gap: clamp(36px, 8vw, 105px);
+    }
+    .eyebrow {
+      margin: 0 0 22px; color: var(--brass-light); font-size: .72rem; font-weight: 800;
+      letter-spacing: .18em; line-height: 1.4; text-transform: uppercase;
+    }
+    h1 {
+      max-width: 760px; margin: 0;
+      font-size: clamp(2.65rem, 6.3vw, 5.15rem); font-weight: 650;
+      letter-spacing: -.065em; line-height: .99;
+    }
+    .hero-copy {
+      max-width: 620px; margin: 25px 0 0; color: #d1d9d6;
+      font-size: clamp(1rem, 1.5vw, 1.14rem); line-height: 1.75;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button {
+      min-height: 52px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 22px; border: 1px solid transparent; border-radius: 999px;
+      text-decoration: none; font-size: .93rem; font-weight: 750; transition: .2s ease;
+    }
+    .button-primary { background: var(--brass-light); color: var(--slate-950); }
+    .button-primary:hover { background: #f0d59f; transform: translateY(-2px); }
+    .button-secondary { border-color: rgba(255, 255, 255, .42); color: var(--white); }
+    .button-secondary:hover { border-color: var(--brass-light); color: var(--brass-light); }
+
+    .hero-art {
+      position: relative; min-height: 350px; display: grid; place-items: center;
+      border: 1px solid rgba(255, 255, 255, .13); border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.012));
+      box-shadow: inset 0 1px rgba(255,255,255,.06);
+    }
+    .art-caption {
+      position: absolute; top: 22px; left: 24px; color: #b4c0bd;
+      font-size: .66rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .pipe-graphic { position: relative; width: 230px; height: 230px; }
+    .orbit {
+      position: absolute; inset: 11px; border: 1px solid rgba(226, 195, 136, .28); border-radius: 50%;
+    }
+    .orbit-two { inset: 39px; border-color: rgba(255,255,255,.12); }
+    .pipe-line {
+      position: absolute; height: 10px; border-radius: 8px; background: var(--brass);
+      box-shadow: 0 0 24px rgba(198,156,88,.12);
+    }
+    .pipe-line.horizontal { top: 107px; left: 17px; width: 196px; }
+    .pipe-line.vertical { top: 42px; left: 110px; width: 10px; height: 146px; }
+    .pipe-elbow {
+      position: absolute; top: 92px; left: 94px; width: 42px; height: 42px;
+      border: 10px solid var(--brass-light); border-radius: 50%; background: var(--slate-900);
+    }
+    .pipe-node {
+      position: absolute; width: 18px; height: 18px; border: 4px solid var(--slate-900);
+      border-radius: 50%; background: var(--brass-light); box-shadow: 0 0 0 1px var(--brass-light);
+    }
+    .node-left { left: 22px; top: 103px; }
+    .node-right { right: 20px; top: 103px; }
+    .node-top { left: 106px; top: 43px; }
+    .node-bottom { left: 106px; bottom: 39px; }
+    .art-note {
+      position: absolute; right: 23px; bottom: 20px; color: #b4c0bd;
+      font-size: .72rem; letter-spacing: .04em;
+    }
+
+    .section { padding: clamp(70px, 9vw, 112px) 0; }
+    .section-heading { max-width: 650px; margin-bottom: 38px; }
+    .section-kicker {
+      margin: 0 0 13px; color: var(--brass-dark); font-size: .72rem; font-weight: 800;
+      letter-spacing: .17em; text-transform: uppercase;
+    }
+    h2 {
+      margin: 0; color: var(--slate-900); font-size: clamp(2rem, 4.4vw, 3.45rem);
+      font-weight: 640; letter-spacing: -.055em; line-height: 1.05;
+    }
+    .section-intro { max-width: 590px; margin: 17px 0 0; color: var(--muted); font-size: 1rem; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .service-card {
+      min-height: 218px; padding: 25px 25px 27px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--white); box-shadow: var(--shadow); transition: transform .2s ease, border-color .2s ease;
+    }
+    .service-card:hover { transform: translateY(-3px); border-color: rgba(198,156,88,.7); }
+    .service-icon {
+      width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 25px;
+      border-radius: 12px; background: #f1eadc; color: var(--brass-dark);
+    }
+    .service-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .service-card h3 { margin: 0 0 8px; color: var(--slate-900); font-size: 1.14rem; letter-spacing: -.025em; line-height: 1.3; }
+    .service-card p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.65; }
+
+    .trust-section { padding: clamp(66px, 8vw, 96px) 0; background: var(--slate-950); color: var(--white); }
+    .trust-section .section-kicker { color: var(--brass-light); }
+    .trust-section h2 { max-width: 650px; color: var(--white); }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 43px; }
+    .trust-item { padding: 0 28px; border-left: 1px solid rgba(255,255,255,.17); }
+    .trust-item:first-child { padding-left: 0; border-left: 0; }
+    .trust-item:last-child { padding-right: 0; }
+    .trust-item h3 { margin: 0 0 9px; color: var(--brass-light); font-size: 1.02rem; letter-spacing: -.015em; }
+    .trust-item p { max-width: 295px; margin: 0; color: #c4cecb; font-size: .93rem; line-height: 1.7; }
+
+    .contact-section { padding: clamp(70px, 9vw, 108px) 0; }
+    .contact-panel {
+      position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto;
+      align-items: center; gap: 35px; padding: clamp(30px, 6vw, 65px);
+      border-radius: 28px; background: #e8dfce; box-shadow: var(--shadow);
+    }
+    .contact-panel::after {
+      content: ""; position: absolute; width: 310px; height: 310px; right: -100px; top: -160px;
+      border: 1px solid rgba(118,91,49,.2); border-radius: 50%; box-shadow: 0 0 0 28px rgba(118,91,49,.04), 0 0 0 58px rgba(118,91,49,.035);
+      pointer-events: none;
+    }
+    .contact-copy, .contact-action { position: relative; z-index: 1; }
+    .contact-copy h2 { max-width: 540px; }
+    .contact-copy p { max-width: 520px; margin: 16px 0 0; color: #4f5a57; }
+    .contact-action { text-align: right; }
+    .contact-phone {
+      display: inline-block; color: var(--slate-900); text-decoration: none;
+      font-size: clamp(1.65rem, 3.5vw, 2.5rem); font-weight: 750; letter-spacing: -.055em; white-space: nowrap;
+    }
+    .contact-phone:hover { color: var(--brass-dark); }
+    .address-note { margin: 8px 0 0; color: #56615e; font-size: .86rem; }
+
+    .site-footer { padding: 27px 0 32px; border-top: 1px solid var(--line); background: var(--white); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-name { margin: 0; color: var(--slate-900); font-size: .86rem; font-weight: 700; }
+    .concept-note { margin: 0; color: var(--muted); font-size: .79rem; }
+
+    .mobile-call {
+      position: fixed; z-index: 15; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px;
+      display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px;
+      padding: 0 20px; border: 1px solid rgba(255,255,255,.15); border-radius: 999px;
+      background: var(--slate-900); color: var(--white); text-decoration: none;
+      box-shadow: 0 10px 32px rgba(17,29,33,.28); font-size: .98rem; font-weight: 750;
+    }
+    .mobile-call .phone-glyph { color: var(--brass-light); }
+
+    @media (min-width: 760px) {
+      .mobile-call { display: none; }
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(250px, .9fr); gap: 35px; }
+      .hero-art { min-height: 310px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      body { padding-bottom: 78px; }
+      .wrap { width: min(100% - 36px, 540px); }
+      .header-inner { min-height: 70px; gap: 10px; }
+      .brand { gap: 9px; }
+      .brand-mark { width: 31px; height: 31px; border-radius: 9px; font-size: .7rem; }
+      .brand-name { max-width: 195px; font-size: .78rem; }
+      .header-call { min-height: 40px; padding: 0 13px; font-size: .78rem; }
+      .header-call .phone-glyph { display: none; }
+      .hero { padding: 69px 0 65px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .eyebrow { margin-bottom: 17px; }
+      .hero-copy { margin-top: 20px; }
+      .hero-actions { gap: 10px; margin-top: 27px; }
+      .button { min-height: 49px; padding: 0 17px; font-size: .86rem; }
+      .hero-art { min-height: 260px; }
+      .pipe-graphic { transform: scale(.82); }
+      .section-heading { margin-bottom: 27px; }
+      .service-grid { grid-template-columns: 1fr; gap: 12px; }
+      .service-card { min-height: 0; padding: 21px; }
+      .service-icon { margin-bottom: 19px; }
+      .trust-grid { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; }
+      .trust-item, .trust-item:first-child, .trust-item:last-child { padding: 0 0 0 17px; border: 0; border-left: 1px solid rgba(255,255,255,.2); }
+      .contact-panel { grid-template-columns: 1fr; gap: 24px; padding: 30px 24px; border-radius: 22px; }
+      .contact-action { text-align: left; }
+      .contact-phone { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Green J A Plumbing & Mechanical Inc home">
+        <span class="brand-mark" aria-hidden="true">GJ</span>
+        <span class="brand-name">Green J A Plumbing &amp; Mechanical Inc</span>
+      </a>
+      <a class="header-call" href="tel:+18132513233"><span class="phone-glyph" aria-hidden="true">↗</span> Call (813) 251-3233</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Plumbing &amp; mechanical contracting</p>
+          <h1 id="hero-title">A clear next step for plumbing &amp; mechanical needs.</h1>
+          <p class="hero-copy">Residential and commercial plumbing—from urgent leaks and drains to water heaters, repiping, fixtures and pumps.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="tel:+18132513233">Call (813) 251-3233</a>
+            <a class="button button-secondary" href="#contact">Request a callback</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-caption">Plumbing / Mechanical</span>
+          <div class="pipe-graphic">
+            <span class="orbit"></span>
+            <span class="orbit orbit-two"></span>
+            <span class="pipe-line horizontal"></span>
+            <span class="pipe-line vertical"></span>
+            <span class="pipe-elbow"></span>
+            <span class="pipe-node node-left"></span>
+            <span class="pipe-node node-right"></span>
+            <span class="pipe-node node-top"></span>
+            <span class="pipe-node node-bottom"></span>
+          </div>
+          <span class="art-note">A direct conversation starts here</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">Areas of work</p>
+          <h2 id="services-title">Plumbing needs, considered from every angle.</h2>
+          <p class="section-intro">A look at common residential and commercial plumbing and mechanical work.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5c2.8 3.5 5.1 6.4 5.1 9.2a5.1 5.1 0 0 1-10.2 0C6.9 9.9 9.2 7 12 3.5Z"/><path d="M9.4 13.5a2.7 2.7 0 0 0 2.7 2.7"/></svg></span>
+            <h3>Emergency leaks</h3>
+            <p>Plumbing work for active leaks around supply lines, fixtures and connected piping.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M7 5v5l5 3 5-3V5M12 13v6M8.5 19h7"/><path d="M9 8h6"/></svg></span>
+            <h3>Drain &amp; sewer cleaning</h3>
+            <p>Drain and sewer line cleaning for clogs, buildup and flow concerns.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v16H7zM9.5 7h5M10 16h4M12 11v2"/><path d="M10 2h4"/></svg></span>
+            <h3>Water heaters</h3>
+            <p>Water-heater installation, repair or replacement work for residential and commercial settings.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h7v5H4zM13 12h7v5h-7zM11 9h3v6h-3"/><path d="M7.5 7V4M16.5 20v-3"/></svg></span>
+            <h3>Repiping</h3>
+            <p>Pipe replacement and repiping work for residential or commercial plumbing systems.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-4 8 4v12M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01"/><path d="M3 20h18"/></svg></span>
+            <h3>Commercial plumbing &amp; pumps</h3>
+            <p>Commercial plumbing and pump-related work for building systems and equipment.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14M8 5v4a4 4 0 0 0 8 0V5M12 13v6M9 19h6"/><path d="M10 9h4"/></svg></span>
+            <h3>Fixture repair</h3>
+            <p>Repair work for faucets, toilets, valves and other plumbing fixtures.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-section" aria-labelledby="trust-title">
+      <div class="wrap">
+        <p class="section-kicker">A straightforward point of contact</p>
+        <h2 id="trust-title">The essentials, plainly stated.</h2>
+        <div class="trust-grid">
+          <div class="trust-item">
+            <h3>Residential &amp; commercial</h3>
+            <p>Plumbing contracting for residential and commercial needs.</p>
+          </div>
+          <div class="trust-item">
+            <h3>Plumbing &amp; mechanical</h3>
+            <p>One business focused on plumbing and mechanical contracting.</p>
+          </div>
+          <div class="trust-item">
+            <h3>Reachable by phone</h3>
+            <p>Call (813) 251-3233 to discuss the plumbing or mechanical work you need.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <p class="section-kicker">Get in touch</p>
+            <h2 id="contact-title">Talk through the work.</h2>
+            <p>For residential or commercial plumbing and mechanical contracting inquiries, call Green J A Plumbing &amp; Mechanical Inc.</p>
+          </div>
+          <div class="contact-action">
+            <a class="contact-phone" href="tel:+18132513233">(813) 251-3233</a>
+            <p class="address-note">Address details are available on request.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-name">Green J A Plumbing &amp; Mechanical Inc</p>
+      <p class="concept-note">Concept preview — not the live site</p>
+    </div>
+  </footer>
+
+  <a class="mobile-call" href="tel:+18132513233"><span class="phone-glyph" aria-hidden="true">↗</span> Call (813) 251-3233</a>
+</body>
+</html>
