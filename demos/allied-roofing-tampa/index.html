@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='theme-color' content='#242522'>
+  <meta name='description' content='Commercial and residential roofing with Allied Roofing Inc. Call (813) 875-2727.'>
+  <title>Allied Roofing Inc | Commercial &amp; Residential Roofing</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #242522;
+      --ink-soft: #363733;
+      --paper: #f5f1ea;
+      --white: #fffdf9;
+      --muted: #686960;
+      --line: #ded8ce;
+      --terra: #a94f35;
+      --terra-light: #e0a087;
+      --sand: #e9e1d5;
+      --content: 74rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--terra-light); outline-offset: 4px; }
+    .container { width: min(100% - 3rem, var(--content)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 1rem;
+      color: var(--terra);
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .17em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      color: var(--white);
+      background: rgba(36, 37, 34, .97);
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+    }
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .brand {
+      color: var(--white);
+      font-size: 1.08rem;
+      font-weight: 740;
+      letter-spacing: -.035em;
+      text-decoration: none;
+    }
+    .header-call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: .68rem 1.05rem;
+      border-radius: 999px;
+      color: #211f1c;
+      background: var(--terra-light);
+      font-size: .88rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .header-call:hover { background: #efb49c; transform: translateY(-1px); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--ink);
+    }
+    .hero::before {
+      position: absolute;
+      inset: 0 0 auto auto;
+      width: min(56vw, 54rem);
+      height: 100%;
+      background: radial-gradient(ellipse at 65% 40%, rgba(185, 102, 75, .2), transparent 65%);
+      content: '';
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(19rem, .92fr);
+      align-items: center;
+      gap: clamp(2.5rem, 7vw, 6rem);
+      min-height: 590px;
+      padding-block: 5.5rem;
+    }
+    .hero-copy { max-width: 43rem; }
+    .hero .eyebrow { color: #e6a087; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 13ch;
+      margin-bottom: 1.4rem;
+      font-size: clamp(2.8rem, 6.1vw, 5.35rem);
+      font-weight: 650;
+      letter-spacing: -.065em;
+      line-height: 1.02;
+    }
+    .hero-lede {
+      max-width: 34rem;
+      margin-bottom: 2rem;
+      color: #d1d0c9;
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      line-height: 1.65;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      padding: .82rem 1.25rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: .95rem;
+      font-weight: 750;
+      text-align: center;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #211f1c; background: var(--terra-light); }
+    .button-primary:hover { background: #efb49c; }
+    .button-secondary { color: var(--white); border-color: rgba(255, 255, 255, .45); background: transparent; }
+    .button-secondary:hover { border-color: var(--white); background: rgba(255, 255, 255, .08); }
+
+    .hero-art {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 1.7rem;
+      background: linear-gradient(145deg, #c98266 0%, #a85b43 48%, #724132 100%);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, .24);
+      isolation: isolate;
+    }
+    .hero-art::before {
+      position: absolute;
+      inset: 10% 9% 8%;
+      border: 1px solid rgba(255, 255, 255, .3);
+      clip-path: polygon(0 43%, 50% 0, 100% 43%, 100% 100%, 0 100%);
+      background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(35, 31, 27, .36));
+      content: '';
+    }
+    .hero-art::after {
+      position: absolute;
+      right: -16%;
+      bottom: -35%;
+      width: 85%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(255, 255, 255, .035), 0 0 0 58px rgba(255, 255, 255, .035);
+      content: '';
+    }
+    .roof-ridge {
+      position: absolute;
+      z-index: 1;
+      top: 21%;
+      left: 18%;
+      width: 64%;
+      height: 48%;
+      border-top: 2px solid rgba(255, 255, 255, .8);
+      border-left: 2px solid rgba(255, 255, 255, .8);
+      transform: rotate(45deg) skew(-7deg, -7deg);
+    }
+    .roof-panel {
+      position: absolute;
+      z-index: 2;
+      right: 18%;
+      bottom: 15%;
+      width: 26%;
+      height: 28%;
+      border: 1px solid rgba(255, 255, 255, .65);
+      background: linear-gradient(135deg, rgba(36, 37, 34, .04), rgba(36, 37, 34, .28));
+    }
+    .roof-panel::before, .roof-panel::after {
+      position: absolute;
+      background: rgba(255, 255, 255, .55);
+      content: '';
+    }
+    .roof-panel::before { top: 50%; left: 0; width: 100%; height: 1px; }
+    .roof-panel::after { top: 0; left: 50%; width: 1px; height: 100%; }
+    .art-glint {
+      position: absolute;
+      z-index: 2;
+      top: 19%;
+      right: 19%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f0c3ad;
+      box-shadow: 0 0 0 10px rgba(240, 195, 173, .12);
+    }
+
+    .services { padding-block: clamp(5rem, 9vw, 8rem); }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .section-heading h2, .trust-heading h2, .contact-copy h2 {
+      margin-bottom: 0;
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      font-weight: 640;
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+    .section-heading h2 { max-width: 15ch; }
+    .section-intro {
+      max-width: 27rem;
+      margin: 0 0 .2rem;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .service-card {
+      position: relative;
+      min-height: 218px;
+      padding: 1.65rem;
+      border: 1px solid rgba(36, 37, 34, .07);
+      border-radius: 1.1rem;
+      background: var(--white);
+      box-shadow: 0 10px 30px rgba(47, 40, 31, .045);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .service-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(47, 40, 31, .09); }
+    .service-mark {
+      display: block;
+      width: 2.15rem;
+      height: 3px;
+      margin-bottom: 1.35rem;
+      border-radius: 5px;
+      background: var(--terra);
+    }
+    .service-card h3 {
+      margin-bottom: .6rem;
+      font-size: 1.16rem;
+      font-weight: 710;
+      letter-spacing: -.025em;
+      line-height: 1.3;
+    }
+    .service-card p { margin-bottom: 0; color: var(--muted); font-size: .94rem; line-height: 1.65; }
+
+    .trust {
+      padding-block: clamp(4.5rem, 8vw, 7rem);
+      background: var(--sand);
+    }
+    .trust-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: clamp(2.5rem, 7vw, 6rem);
+      align-items: start;
+    }
+    .trust-heading h2 { max-width: 11ch; }
+    .trust-intro { max-width: 31rem; margin: 1.2rem 0 0; color: #575850; }
+    .trust-facts { display: grid; gap: .8rem; }
+    .trust-fact {
+      padding: 1.2rem 1.35rem;
+      border: 1px solid rgba(36, 37, 34, .12);
+      border-radius: .9rem;
+      background: rgba(255, 253, 249, .58);
+    }
+    .trust-fact h3 { margin: 0 0 .25rem; font-size: 1rem; font-weight: 740; }
+    .trust-fact p { margin: 0; color: #5d5e56; font-size: .92rem; }
+
+    .contact {
+      padding-block: clamp(4.5rem, 8vw, 7rem);
+      color: var(--white);
+      background: var(--ink);
+      scroll-margin-top: 6rem;
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, .72fr);
+      gap: 3rem;
+      align-items: center;
+    }
+    .contact .eyebrow { color: #e6a087; }
+    .contact-copy h2 { max-width: 12ch; }
+    .contact-copy p:last-child { max-width: 32rem; margin: 1.1rem 0 0; color: #d1d0c9; }
+    .contact-details {
+      padding: 1.8rem;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 1.2rem;
+      background: rgba(255, 255, 255, .045);
+    }
+    .contact-label {
+      display: block;
+      margin-bottom: .45rem;
+      color: #d1d0c9;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .contact-phone {
+      display: inline-block;
+      margin-bottom: 1.55rem;
+      color: var(--white);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 690;
+      letter-spacing: -.045em;
+      line-height: 1.2;
+      text-decoration-color: rgba(224, 160, 135, .7);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
+    .contact-phone:hover { color: #f2c2ad; }
+    address { color: #f0eee8; font-size: 1rem; font-style: normal; line-height: 1.65; }
+
+    .site-footer {
+      padding-block: 1.4rem;
+      color: #d1d0c9;
+      background: #1d1e1c;
+      font-size: .85rem;
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .footer-name { color: var(--white); font-weight: 700; }
+    .footer-note { margin: 0; }
+    .mobile-call-bar { display: none; }
+
+    @media (max-width: 850px) {
+      .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(15rem, .8fr); gap: 2.5rem; min-height: 520px; }
+      .hero-art { min-height: 330px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 1rem; }
+      .trust-layout { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 2rem, var(--content)); }
+      .header-inner { min-height: 68px; }
+      .brand { font-size: 1rem; }
+      .header-call { min-height: 42px; padding: .58rem .85rem; font-size: .82rem; }
+      .hero-inner { grid-template-columns: 1fr; gap: 2.6rem; min-height: 0; padding-block: 4.5rem 3.5rem; }
+      h1 { max-width: 12ch; font-size: clamp(2.7rem, 12vw, 4.25rem); }
+      .hero-art { min-height: 275px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .service-card { min-height: 0; padding: 1.35rem; }
+      .trust-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .trust-heading h2 { max-width: 13ch; }
+      .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: .35rem; }
+      body { padding-bottom: 4.65rem; }
+      .mobile-call-bar {
+        position: fixed;
+        z-index: 30;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        min-height: 4.45rem;
+        align-items: center;
+        justify-content: center;
+        padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom));
+        color: #211f1c;
+        background: var(--terra-light);
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, .16);
+        font-weight: 780;
+        text-decoration: none;
+      }
+      .mobile-call-bar:hover { background: #efb49c; }
+    }
+    @media (max-width: 430px) {
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { padding: 1.45rem; }
+    }
+    @media (min-width: 681px) {
+      .mobile-call-bar { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body id='top'>
+  <header class='site-header'>
+    <div class='container header-inner'>
+      <a class='brand' href='#top'>Allied Roofing Inc</a>
+      <a class='header-call' href='tel:+18138752727'>Call (813) 875-2727</a>
+    </div>
+  </header>
+
+  <main>
+    <section class='hero' aria-labelledby='hero-title'>
+      <div class='container hero-inner'>
+        <div class='hero-copy'>
+          <p class='eyebrow'>Commercial + residential roofing</p>
+          <h1 id='hero-title'>Repairs, replacements and storm-damage roofing—for commercial and residential properties.</h1>
+          <p class='hero-lede'>Commercial and residential roofing, with a direct line to Allied Roofing Inc.</p>
+          <div class='hero-actions'>
+            <a class='button button-primary' href='tel:+18138752727'>Call (813) 875-2727</a>
+            <a class='button button-secondary' href='#contact'>Request an estimate</a>
+          </div>
+        </div>
+        <div class='hero-art' aria-hidden='true'>
+          <div class='roof-ridge'></div>
+          <div class='roof-panel'></div>
+          <span class='art-glint'></span>
+        </div>
+      </div>
+    </section>
+
+    <section class='services' aria-labelledby='services-title'>
+      <div class='container'>
+        <div class='section-heading'>
+          <div>
+            <p class='eyebrow'>Roofing services</p>
+            <h2 id='services-title'>A practical starting point for every roof.</h2>
+          </div>
+          <p class='section-intro'>Explore common roofing needs, from repairs to full replacements.</p>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Roof repair</h3>
+            <p>Localized work to address damaged roof areas, worn components, or leaks.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Roof replacement</h3>
+            <p>Removal of an existing roof system and installation of a new roof assembly.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Storm and leak response</h3>
+            <p>Assessment and repair considerations for storm-related damage and active leaks.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Commercial roofing</h3>
+            <p>Roofing needs for commercial buildings, including repair and replacement considerations.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Flat and low-slope systems</h3>
+            <p>Roofing for flat and low-slope surfaces, where drainage and material selection matter.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Inspections</h3>
+            <p>A roof condition review to help identify visible concerns and inform next steps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='trust' aria-labelledby='trust-title'>
+      <div class='container trust-layout'>
+        <div class='trust-heading'>
+          <p class='eyebrow'>The essentials</p>
+          <h2 id='trust-title'>Clear details. Direct contact.</h2>
+          <p class='trust-intro'>The basics about Allied Roofing Inc, in one place.</p>
+        </div>
+        <div class='trust-facts'>
+          <article class='trust-fact'>
+            <h3>Commercial + residential</h3>
+            <p>Allied Roofing Inc is a commercial and residential roofing contractor.</p>
+          </article>
+          <article class='trust-fact'>
+            <h3>Published Tampa address</h3>
+            <p>4105 W. Cayuga Street, Tampa, FL 33614</p>
+          </article>
+          <article class='trust-fact'>
+            <h3>Direct phone contact</h3>
+            <p>Call Allied Roofing Inc at (813) 875-2727.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='contact' id='contact' aria-labelledby='contact-title'>
+      <div class='container contact-layout'>
+        <div class='contact-copy'>
+          <p class='eyebrow'>Contact</p>
+          <h2 id='contact-title'>Talk through your roofing needs.</h2>
+          <p>For commercial or residential roofing, contact Allied Roofing Inc directly.</p>
+        </div>
+        <div class='contact-details'>
+          <span class='contact-label'>Call Allied Roofing Inc</span>
+          <a class='contact-phone' href='tel:+18138752727'>(813) 875-2727</a>
+          <span class='contact-label'>Address</span>
+          <address>4105 W. Cayuga Street<br>Tampa, FL 33614</address>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class='site-footer'>
+    <div class='container footer-inner'>
+      <span class='footer-name'>Allied Roofing Inc</span>
+      <p class='footer-note'>Concept preview — not the live site</p>
+    </div>
+  </footer>
+
+  <a class='mobile-call-bar' href='tel:+18138752727' aria-label='Call Allied Roofing Inc at (813) 875-2727'>Call (813) 875-2727</a>
+</body>
+</html>
