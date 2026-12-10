@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Auto repair services including diagnostics, brakes, maintenance, AC and heating, engine and transmission work, tires and alignment.">
+  <title>North Roswell Automotive Repair | Auto Repair</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --graphite: #111416;
+      --graphite-soft: #191e20;
+      --graphite-card: #202628;
+      --paper: #eee9df;
+      --paper-card: #f8f5ef;
+      --ink: #181b1c;
+      --white: #f5f4f0;
+      --muted: #b9c0bf;
+      --orange: #ff7946;
+      --orange-dark: #d94f20;
+      --line: rgba(255, 255, 255, .13);
+      --max-width: 1220px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      padding-bottom: 72px;
+      background: var(--graphite);
+      color: var(--white);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 100;
+      padding: 12px 16px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(17, 20, 22, .96);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+      width: min(100% - 40px, var(--max-width));
+      margin: 0 auto;
+      padding: 13px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex: 1 1 160px;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: flex;
+      flex: 0 0 30px;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      height: 30px;
+      padding: 6px;
+      border: 1px solid rgba(255, 121, 70, .55);
+      border-radius: 8px;
+    }
+
+    .brand-mark i {
+      display: block;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--orange);
+    }
+
+    .brand-mark i:nth-child(1) { height: 8px; }
+    .brand-mark i:nth-child(2) { height: 14px; }
+    .brand-mark i:nth-child(3) { height: 10px; }
+
+    .brand-name {
+      max-width: 210px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .01em;
+      line-height: 1.25;
+    }
+
+    .main-nav {
+      order: 3;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      padding-top: 4px;
+    }
+
+    .main-nav a {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--white);
+    }
+
+    .header-call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid rgba(255, 121, 70, .75);
+      border-radius: 999px;
+      background: var(--orange);
+      color: #17191a;
+      font-size: 13px;
+      font-weight: 750;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .header-call:hover,
+    .button-primary:hover {
+      background: #ff9167;
+      transform: translateY(-1px);
+    }
+
+    .header-call .call-number {
+      display: none;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 76% 20%, rgba(255, 121, 70, .12), transparent 34%),
+        linear-gradient(135deg, #171c1e 0%, #111416 58%, #171a1b 100%);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      width: min(100% - 40px, var(--max-width));
+      margin: 0 auto;
+      padding: 62px 0 64px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .17em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 5px rgba(255, 121, 70, .12);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 13ch;
+      margin-bottom: 22px;
+      font-size: clamp(2.75rem, 10.5vw, 5.3rem);
+      font-weight: 680;
+      letter-spacing: -.065em;
+      line-height: .99;
+    }
+
+    h1 span {
+      color: var(--orange);
+    }
+
+    .hero-copy {
+      max-width: 540px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .button-primary {
+      background: var(--orange);
+      color: #17191a;
+    }
+
+    .button-secondary {
+      border-color: rgba(255, 255, 255, .26);
+      background: transparent;
+      color: var(--white);
+    }
+
+    .button-secondary:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 270px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 6px;
+      background:
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(145deg, #202628, #15191b 70%);
+      background-size: 32px 32px, 32px 32px, auto;
+    }
+
+    .hero-art::before,
+    .hero-art::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(255, 121, 70, .22);
+      border-radius: 50%;
+    }
+
+    .hero-art::before {
+      width: min(66vw, 280px);
+      aspect-ratio: 1;
+    }
+
+    .hero-art::after {
+      width: min(48vw, 205px);
+      aspect-ratio: 1;
+      border-color: rgba(255, 255, 255, .16);
+    }
+
+    .art-ring {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: min(31vw, 132px);
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgba(255, 121, 70, .72);
+      border-radius: 50%;
+      box-shadow: 0 0 60px rgba(255, 121, 70, .12), inset 0 0 30px rgba(255, 121, 70, .08);
+    }
+
+    .art-core {
+      width: 17px;
+      height: 17px;
+      border: 4px solid #2b201b;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 28px rgba(255, 121, 70, .85);
+    }
+
+    .art-tick {
+      position: absolute;
+      z-index: 2;
+      width: 9px;
+      height: 9px;
+      border: 1px solid var(--orange);
+      background: var(--graphite-soft);
+      transform: rotate(45deg);
+    }
+
+    .art-tick-one { top: 22%; left: 29%; }
+    .art-tick-two { right: 24%; bottom: 25%; }
+
+    .services-section {
+      padding: 78px 0 84px;
+      background: var(--graphite-soft);
+    }
+
+    .section-inner {
+      width: min(100% - 40px, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      max-width: 640px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 13px;
+    }
+
+    .section-heading h2,
+    .trust-heading h2,
+    .contact-heading h2 {
+      margin-bottom: 0;
+      font-size: clamp(2rem, 6vw, 3.3rem);
+      font-weight: 650;
+      letter-spacing: -.055em;
+      line-height: 1.06;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .service-card {
+      position: relative;
+      min-height: 174px;
+      padding: 24px 22px;
+      border: 1px solid rgba(255, 255, 255, .11);
+      border-radius: 4px;
+      background: var(--graphite-card);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .service-card:hover {
+      border-color: rgba(255, 121, 70, .65);
+      transform: translateY(-2px);
+    }
+
+    .service-index {
+      display: block;
+      margin-bottom: 21px;
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .12em;
+    }
+
+    .service-card h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -.02em;
+      line-height: 1.25;
+    }
+
+    .service-card p {
+      max-width: 36ch;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .trust-section {
+      padding: 70px 0;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .trust-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      width: min(100% - 40px, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .trust-heading .eyebrow {
+      color: var(--orange-dark);
+    }
+
+    .trust-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric-card {
+      display: flex;
+      min-height: 148px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 16px;
+      border: 1px solid #d5cec2;
+      border-radius: 4px;
+      background: var(--paper-card);
+    }
+
+    .metric-value {
+      color: var(--ink);
+      font-size: clamp(2rem, 8vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -.07em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .metric-value small {
+      color: #626360;
+      font-size: .43em;
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+
+    .metric-label {
+      margin: 14px 0 0;
+      color: #4b4e4c;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .contact-section {
+      padding: 76px 0 84px;
+      background:
+        radial-gradient(ellipse at 100% 50%, rgba(255, 121, 70, .1), transparent 40%),
+        var(--graphite);
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 34px;
+      width: min(100% - 40px, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .contact-heading .eyebrow {
+      margin-bottom: 14px;
+    }
+
+    .contact-details {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-detail {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      padding: 19px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .contact-value {
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-value:hover {
+      color: var(--orange);
+    }
+
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      width: min(100% - 40px, var(--max-width));
+      margin: 0 auto;
+      padding: 22px 0 26px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-name {
+      color: var(--white);
+      font-weight: 650;
+    }
+
+    .mobile-call-bar {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 30;
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      background: var(--orange);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, .24);
+      color: #17191a;
+      text-decoration: none;
+    }
+
+    .mobile-call-bar span {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+
+    @media (min-width: 700px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .header-inner {
+        flex-wrap: nowrap;
+        gap: 28px;
+        padding: 15px 0;
+      }
+
+      .brand {
+        flex: 1 1 auto;
+      }
+
+      .brand-name {
+        font-size: 14px;
+      }
+
+      .main-nav {
+        order: 0;
+        display: flex;
+        width: auto;
+        justify-content: flex-end;
+        gap: 28px;
+        padding: 0;
+      }
+
+      .header-call {
+        gap: 10px;
+      }
+
+      .header-call .call-number {
+        display: inline;
+      }
+
+      .hero-inner {
+        grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+        align-items: center;
+        gap: 48px;
+        padding: 82px 0 88px;
+      }
+
+      h1 {
+        font-size: clamp(3.4rem, 6vw, 5.3rem);
+      }
+
+      .hero-art {
+        min-height: 390px;
+      }
+
+      .section-inner {
+        width: min(100% - 64px, var(--max-width));
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .service-card {
+        min-height: 190px;
+        padding: 26px;
+      }
+
+      .trust-inner {
+        grid-template-columns: .8fr 1.2fr;
+        align-items: center;
+        gap: 50px;
+        width: min(100% - 64px, var(--max-width));
+      }
+
+      .trust-metrics {
+        gap: 16px;
+      }
+
+      .metric-card {
+        min-height: 178px;
+        padding: 24px;
+      }
+
+      .contact-inner {
+        grid-template-columns: .8fr 1.2fr;
+        align-items: start;
+        gap: 50px;
+        width: min(100% - 64px, var(--max-width));
+      }
+
+      .site-footer {
+        width: min(100% - 64px, var(--max-width));
+      }
+
+      .mobile-call-bar {
+        display: none;
+      }
+    }
+
+    @media (min-width: 1020px) {
+      .service-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="North Roswell Automotive Repair home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">North Roswell Automotive Repair</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="header-call" href="tel:+17703735829" aria-label="Call North Roswell Automotive Repair at +1 770-373-5829">
+        <span>Call</span>
+        <span class="call-number">+1 770-373-5829</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Auto repair</p>
+          <h1 id="hero-title">Auto repair for <span>diagnostics, brakes, maintenance, AC, and engine work.</span></h1>
+          <p class="hero-copy">Explore services for check-engine diagnostics, brake service, scheduled maintenance, AC, and engine work.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="tel:+17703735829">Call +1 770-373-5829</a>
+            <a class="button button-secondary" href="#contact">Book a service</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-ring"><span class="art-core"></span></span>
+          <span class="art-tick art-tick-one"></span>
+          <span class="art-tick art-tick-two"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services" aria-labelledby="services-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">Auto repair services.</h2>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-index">01</span>
+            <h3>Brake service</h3>
+            <p>Brake service for brake system concerns and repair needs.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-index">02</span>
+            <h3>Diagnostics and check-engine light</h3>
+            <p>Diagnostics to investigate check-engine light and other vehicle concerns.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-index">03</span>
+            <h3>Oil and scheduled maintenance</h3>
+            <p>Oil service and scheduled maintenance for routine vehicle care.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-index">04</span>
+            <h3>AC and heating repair</h3>
+            <p>Repair for air conditioning and heating system concerns.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-index">05</span>
+            <h3>Engine and transmission work</h3>
+            <p>Engine and transmission work for repair needs.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-index">06</span>
+            <h3>Tires and alignment</h3>
+            <p>Tire service and alignment for tire and steering concerns.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-section" id="why-us" aria-labelledby="trust-title">
+      <div class="trust-inner">
+        <div class="trust-heading">
+          <p class="eyebrow">Google</p>
+          <h2 id="trust-title">Google rating<br>and reviews.</h2>
+        </div>
+        <div class="trust-metrics" aria-label="Google rating and review count">
+          <div class="metric-card">
+            <div class="metric-value">4.8<small> / 5</small></div>
+            <p class="metric-label">Google rating</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">1,047</div>
+            <p class="metric-label">Google reviews</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-inner">
+        <div class="contact-heading">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Get in touch.</h2>
+        </div>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <span class="contact-label">Phone</span>
+            <a class="contact-value" href="tel:+17703735829">+1 770-373-5829</a>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-label">Address</span>
+            <span class="contact-value">10999 Crabapple Rd, Roswell, GA 30075</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-name">North Roswell Automotive Repair</span>
+    <span>Concept preview - not the live site</span>
+  </footer>
+
+  <a class="mobile-call-bar" href="tel:+17703735829" aria-label="Call North Roswell Automotive Repair at +1 770-373-5829">
+    <span>Call +1 770-373-5829</span>
+  </a>
+</body>
+</html>
