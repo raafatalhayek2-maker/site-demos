@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='theme-color' content='#101a27'>
+  <title>MS Roofing | Charlotte, NC</title>
+  <style>
+    :root{--navy:#101a27;--navy-2:#172536;--ink:#172331;--muted:#596879;--cream:#f5f2eb;--paper:#fffdf8;--gold:#e5ae65;--gold-light:#f2c88f;--line:rgba(23,35,49,.13);--white:#fff;--max:1160px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+    .site-header{position:sticky;top:0;z-index:20;background:rgba(16,26,39,.97);color:var(--white);border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}
+    .header-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-size:1.18rem;font-weight:750;letter-spacing:-.045em;white-space:nowrap}
+    .brand span{color:var(--gold)}
+    .header-right{display:flex;align-items:center;gap:30px}
+    .nav-link{color:#cbd2db;font-size:.9rem;transition:color .2s}
+    .nav-link:hover{color:var(--gold-light)}
+    .call-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:6px;background:var(--gold);color:#1c2631;font-size:.9rem;font-weight:750;transition:background .2s,transform .2s}
+    .call-button:hover,.button-primary:hover{background:var(--gold-light);transform:translateY(-1px)}
+    .phone-icon{width:17px;height:17px;display:inline-grid;place-items:center}
+    .phone-icon svg{width:17px;height:17px;fill:currentColor}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 30%,rgba(229,174,101,.13),transparent 28%),linear-gradient(125deg,#101a27 0%,#142236 60%,#19293a 100%);color:var(--white);min-height:560px;display:flex;align-items:center}
+    .hero:before{content:'';position:absolute;width:560px;height:560px;border:1px solid rgba(242,200,143,.13);border-radius:50%;right:-145px;top:-176px;box-shadow:0 0 0 42px rgba(242,200,143,.025),0 0 0 90px rgba(242,200,143,.02)}
+    .hero:after{content:'';position:absolute;right:8%;bottom:9%;width:150px;height:84px;border-top:2px solid rgba(242,200,143,.34);border-left:2px solid rgba(242,200,143,.34);transform:skewY(-28deg) rotate(45deg);opacity:.65}
+    .hero-content{position:relative;z-index:1;max-width:780px;padding:92px 0 105px}
+    .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 22px;color:var(--gold-light);font-size:.75rem;letter-spacing:.19em;text-transform:uppercase;font-weight:750}
+    .eyebrow:before{content:'';width:30px;height:1px;background:var(--gold)}
+    h1{max-width:790px;margin:0;font-size:clamp(2.75rem,6.4vw,5.45rem);line-height:1.035;letter-spacing:-.065em;font-weight:720}
+    .hero-copy{max-width:570px;margin:25px 0 0;color:#c6cfda;font-size:1.08rem;line-height:1.75}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px}
+    .button{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border:1px solid transparent;border-radius:5px;font-weight:750;font-size:.93rem;transition:background .2s,border-color .2s,transform .2s}
+    .button-primary{background:var(--gold);color:#1c2631}
+    .button-outline{border-color:rgba(255,255,255,.34);color:var(--white)}
+    .button-outline:hover{border-color:var(--gold);color:var(--gold-light)}
+    .section{padding:92px 0}
+    .section-heading{max-width:650px;margin-bottom:39px}
+    .section-kicker{margin:0 0 12px;color:#9b6b32;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+    h2{margin:0;font-size:clamp(2rem,4vw,3.25rem);line-height:1.12;letter-spacing:-.05em;font-weight:720}
+    .section-intro{margin:15px 0 0;color:var(--muted);font-size:1rem;max-width:570px}
+    .services{background:var(--paper)}
+    .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .service-card{min-height:180px;padding:25px 25px 23px;background:var(--cream);border:1px solid rgba(23,35,49,.07);border-radius:7px;transition:transform .2s,border-color .2s}
+    .service-card:hover{transform:translateY(-3px);border-color:rgba(155,107,50,.42)}
+    .service-number{display:block;margin-bottom:20px;color:#9b6b32;font-size:.72rem;letter-spacing:.13em;font-weight:800}
+    h3{margin:0;font-size:1.12rem;line-height:1.3;letter-spacing:-.025em}
+    .service-card p{margin:8px 0 0;color:var(--muted);font-size:.9rem;line-height:1.6}
+    .trust{background:var(--navy);color:var(--white)}
+    .trust .section-kicker{color:var(--gold-light)}
+    .trust .section-intro{color:#b9c4d0}
+    .trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:38px}
+    .trust-card{padding:26px 24px;border:1px solid rgba(255,255,255,.15);border-radius:7px;background:rgba(255,255,255,.035)}
+    .trust-mark{width:36px;height:36px;display:grid;place-items:center;margin-bottom:21px;border:1px solid rgba(229,174,101,.56);border-radius:50%;color:var(--gold-light);font-size:.9rem;font-weight:800}
+    .trust-card h3{color:var(--white)}
+    .trust-card p{margin:9px 0 0;color:#c2ccd7;font-size:.9rem;line-height:1.65}
+    .contact{background:var(--cream)}
+    .contact-layout{display:grid;grid-template-columns:1fr .86fr;gap:70px;align-items:start}
+    .contact-info{padding-top:4px}
+    .contact-detail{display:flex;gap:15px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
+    .detail-icon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#eadcc9;color:#805521;font-weight:800}
+    .detail-label{display:block;margin-bottom:3px;color:#687686;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+    .detail-value{font-size:1.06rem;font-weight:680;line-height:1.5}
+    .detail-value:hover{color:#8a5a22}
+    .form-card{padding:30px;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 35px rgba(26,37,49,.045)}
+    .form-card h3{font-size:1.3rem}
+    .preview-note{margin:7px 0 22px;color:var(--muted);font-size:.82rem}
+    .field{margin:0 0 16px}
+    label{display:block;margin-bottom:7px;font-size:.84rem;font-weight:700}
+    input,textarea{display:block;width:100%;border:1px solid #c9ced3;border-radius:4px;background:#fff;color:var(--ink);font:inherit;font-size:.95rem;padding:12px 13px}
+    textarea{min-height:105px;resize:vertical}
+    input::placeholder,textarea::placeholder{color:#788391}
+    .preview-button{width:100%;min-height:48px;border:0;border-radius:4px;background:#d9c5a8;color:#27303a;font:inherit;font-weight:750;cursor:default}
+    .form-footnote{margin:12px 0 0;text-align:center;color:#657281;font-size:.76rem}
+    footer{padding:25px 0 34px;background:#0b131d;color:#e9edf1}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .footer-brand{font-weight:750;letter-spacing:-.035em}
+    .footer-note{margin:0;color:#b9c1ca;font-size:.8rem}
+    .mobile-call{display:none}
+    @media(max-width:800px){.header-right{gap:18px}.contact-layout{grid-template-columns:1fr .95fr;gap:34px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:520px}}
+    @media(max-width:620px){html{scroll-padding-top:74px}.wrap{width:min(var(--max),calc(100% - 36px))}.header-inner{height:68px}.header-right .nav-link{display:none}.call-button{padding:10px 13px;font-size:.83rem}.hero{min-height:auto}.hero-content{padding:82px 0 91px}.hero:before{width:370px;height:370px;right:-210px;top:-120px}.hero:after{right:9%;bottom:8%;transform:scale(.72) skewY(-28deg) rotate(45deg)}.hero-copy{font-size:1rem}.section{padding:70px 0}.section-heading{margin-bottom:29px}.service-grid,.trust-grid{grid-template-columns:1fr;gap:12px}.service-card{min-height:0;padding:21px}.service-number{margin-bottom:13px}.trust-grid{margin-top:29px}.trust-card{padding:22px}.trust-mark{margin-bottom:15px}.contact-layout{grid-template-columns:1fr;gap:29px}.form-card{padding:24px 20px}.footer-inner{align-items:flex-start;flex-direction:column;gap:7px}.mobile-call{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:var(--gold);color:#182331;font-weight:800;box-shadow:0 -5px 22px rgba(10,18,28,.18)}body{padding-bottom:72px}}
+    @media(max-width:380px){.wrap{width:calc(100% - 30px)}.brand{font-size:1.08rem}.call-button{gap:6px;padding:9px 10px}.hero-content{padding:70px 0 80px}h1{font-size:2.6rem}.hero-actions{flex-direction:column;align-items:stretch}.button{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class='site-header'>
+    <div class='wrap header-inner'>
+      <a class='brand' href='#top' aria-label='MS Roofing home'>MS <span>Roofing</span></a>
+      <div class='header-right'>
+        <a class='nav-link' href='#services'>Services</a>
+        <a class='nav-link' href='#contact'>Contact</a>
+        <a class='call-button' href='tel:7049644495' aria-label='Call MS Roofing at (704) 964-4495'><span class='phone-icon' aria-hidden='true'><svg viewBox='0 0 24 24'><path d='M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.56 3.57.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.56 3.57.11.36.03.76-.25 1.03l-2.19 2.19z'/></svg></span>(704) 964-4495</a>
+      </div>
+    </div>
+  </header>
+  <main id='top'>
+    <section class='hero' aria-labelledby='hero-title'>
+      <div class='wrap hero-content'>
+        <p class='eyebrow'>MS Roofing · Charlotte, NC</p>
+        <h1 id='hero-title'>A roof that holds through every Carolina storm season.</h1>
+        <p class='hero-copy'>For roofing questions in Charlotte, call MS Roofing to start a conversation.</p>
+        <div class='hero-actions'>
+          <a class='button button-primary' href='tel:7049644495'>Call now</a>
+          <a class='button button-outline' href='#contact'>Request an estimate</a>
+        </div>
+      </div>
+    </section>
+    <section class='section services' id='services' aria-labelledby='services-title'>
+      <div class='wrap'>
+        <div class='section-heading'>
+          <p class='section-kicker'>Roofing services</p>
+          <h2 id='services-title'>Roof work, from first look to next steps.</h2>
+          <p class='section-intro'>Explore common roofing services and get in touch to discuss what you need.</p>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'><span class='service-number'>01 / ROOFING</span><h3>Roof replacement</h3><p>Explore options for replacing an existing roof.</p></article>
+          <article class='service-card'><span class='service-number'>02 / ROOFING</span><h3>Roof repairs</h3><p>Address roofing concerns with repair work.</p></article>
+          <article class='service-card'><span class='service-number'>03 / ROOFING</span><h3>Storm damage response</h3><p>Discuss roofing concerns after a storm.</p></article>
+          <article class='service-card'><span class='service-number'>04 / ROOFING</span><h3>Leak diagnosis</h3><p>Look into where water may be getting in.</p></article>
+          <article class='service-card'><span class='service-number'>05 / ROOFING</span><h3>Gutter and downspout work</h3><p>Discuss gutter and downspout needs.</p></article>
+          <article class='service-card'><span class='service-number'>06 / ROOFING</span><h3>Roof inspections</h3><p>Arrange a closer look at the roof.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class='section trust' aria-labelledby='trust-title'>
+      <div class='wrap'>
+        <div class='section-heading'>
+          <p class='section-kicker'>A clear place to start</p>
+          <h2 id='trust-title'>The essentials, up front.</h2>
+          <p class='section-intro'>Straightforward details for getting in touch with MS Roofing.</p>
+        </div>
+        <div class='trust-grid'>
+          <article class='trust-card'><span class='trust-mark' aria-hidden='true'>01</span><h3>Charlotte address</h3><p>MS Roofing is listed at 333 W Trade St, Charlotte, NC 28202.</p></article>
+          <article class='trust-card'><span class='trust-mark' aria-hidden='true'>02</span><h3>Direct phone line</h3><p>Call MS Roofing at (704) 964-4495.</p></article>
+          <article class='trust-card'><span class='trust-mark' aria-hidden='true'>03</span><h3>Roofing trade</h3><p>MS Roofing works in the roofing trade.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class='section contact' id='contact' aria-labelledby='contact-title'>
+      <div class='wrap contact-layout'>
+        <div class='contact-info'>
+          <div class='section-heading'>
+            <p class='section-kicker'>Get in touch</p>
+            <h2 id='contact-title'>Start with a conversation.</h2>
+            <p class='section-intro'>Call or use the details below to reach MS Roofing.</p>
+          </div>
+          <div class='contact-detail'><span class='detail-icon' aria-hidden='true'>↗</span><div><span class='detail-label'>Phone</span><a class='detail-value' href='tel:7049644495'>(704) 964-4495</a></div></div>
+          <div class='contact-detail'><span class='detail-icon' aria-hidden='true'>⌖</span><div><span class='detail-label'>Address</span><address class='detail-value' style='font-style:normal'>333 W Trade St<br>Charlotte, NC 28202</address></div></div>
+        </div>
+        <form class='form-card' aria-label='Estimate request form preview'>
+          <h3>Request an estimate</h3>
+          <p class='preview-note'>Preview only — this form does not send information.</p>
+          <div class='field'><label for='name'>Name</label><input id='name' name='name' type='text' autocomplete='name' placeholder='Your name'></div>
+          <div class='field'><label for='phone'>Phone</label><input id='phone' name='phone' type='tel' autocomplete='tel' placeholder='Your phone number'></div>
+          <div class='field'><label for='message'>Message</label><textarea id='message' name='message' placeholder='How can we help?'></textarea></div>
+          <button class='preview-button' type='button' aria-describedby='preview-footnote'>Preview form</button>
+          <p class='form-footnote' id='preview-footnote'>Concept preview — not a live submission form.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class='wrap footer-inner'><span class='footer-brand'>MS Roofing</span><p class='footer-note'>Concept preview — not the live site</p></div>
+  </footer>
+  <a class='mobile-call' href='tel:7049644495' aria-label='Call MS Roofing at (704) 964-4495'><span class='phone-icon' aria-hidden='true'><svg viewBox='0 0 24 24'><path d='M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.56 3.57.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.56 3.57.11.36.03.76-.25 1.03l-2.19 2.19z'/></svg></span>Call MS Roofing · (704) 964-4495</a>
+</body>
+</html>
