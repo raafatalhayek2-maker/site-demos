@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111d2a">
+  <title>Matthews Construction Co Inc | General Contracting in Charlotte, NC</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142231;
+      --navy: #111d2a;
+      --navy-soft: #1b2a39;
+      --paper: #f5f3ed;
+      --white: #fffefa;
+      --muted: #65717b;
+      --line: #dcded9;
+      --gold: #d6a45f;
+      --gold-dark: #93652d;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      background: rgba(255, 254, 250, .96);
+      border-bottom: 1px solid rgba(20, 34, 49, .1);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .96rem;
+      letter-spacing: -.025em;
+      line-height: 1.2;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border: 1px solid rgba(214, 164, 95, .8);
+      color: var(--gold-dark);
+      font-family: var(--serif);
+      font-size: 1rem;
+    }
+    .header-right { display: flex; align-items: center; gap: 30px; }
+    .main-nav { display: flex; align-items: center; gap: 25px; }
+    .main-nav a {
+      color: #4b5964;
+      font-size: .82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .main-nav a:hover { color: var(--gold-dark); }
+    .call-button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 18px;
+      background: var(--navy);
+      color: var(--white);
+      text-decoration: none;
+      font-size: .84rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .call-button:hover { background: #263a4d; transform: translateY(-1px); }
+    .phone-icon { font-size: 1rem; line-height: 1; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 82% 36%, rgba(214, 164, 95, .15), transparent 33%),
+        linear-gradient(125deg, #101c29 0%, #172738 62%, #1c2d3c 100%);
+    }
+    .hero::before, .hero::after { content: ''; position: absolute; pointer-events: none; }
+    .hero::before {
+      width: 520px;
+      height: 520px;
+      right: -100px;
+      top: 50%;
+      border: 1px solid rgba(255, 255, 255, .075);
+      transform: translateY(-50%) rotate(45deg);
+    }
+    .hero::after {
+      width: 365px;
+      height: 365px;
+      right: -23px;
+      top: 50%;
+      border: 1px solid rgba(214, 164, 95, .22);
+      transform: translateY(-50%) rotate(45deg);
+    }
+    .hero-inner { position: relative; z-index: 1; padding-block: 96px 104px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 22px;
+      color: #e6bd83;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 32px; height: 1px; background: var(--gold); content: ''; }
+    h1 {
+      max-width: 820px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.9rem, 6.8vw, 5.7rem);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: 1.02;
+    }
+    h1 span { color: #e3b878; }
+    .hero-copy {
+      max-width: 570px;
+      margin: 26px 0 0;
+      color: #d0d7dc;
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 700;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-gold { background: var(--gold); color: #182330; }
+    .button-gold:hover { background: #e3b878; }
+    .button-outline { border-color: rgba(255, 255, 255, .42); color: var(--white); }
+    .button-outline:hover { border-color: var(--gold); background: rgba(255, 255, 255, .07); }
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 54px;
+      color: #c2cbd1;
+      font-size: .76rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .hero-note::before { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); content: ''; }
+
+    .section { padding-block: 100px; }
+    .section-heading { max-width: 650px; margin-bottom: 44px; }
+    .section-kicker {
+      margin: 0 0 13px;
+      color: var(--gold-dark);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(2.25rem, 4vw, 3.5rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.1;
+    }
+    .section-intro { max-width: 570px; margin: 17px 0 0; color: var(--muted); font-size: 1rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .service-card {
+      min-height: 220px;
+      padding: 29px 28px 27px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 254, 250, .52);
+      transition: background .2s ease;
+    }
+    .service-card:hover { background: var(--white); }
+    .service-index { display: block; margin-bottom: 32px; color: var(--gold-dark); font-family: var(--serif); font-size: .92rem; }
+    .service-card h3 { margin: 0 0 9px; color: var(--ink); font-family: var(--serif); font-size: 1.35rem; font-weight: 400; letter-spacing: -.02em; }
+    .service-card p { max-width: 310px; margin: 0; color: var(--muted); font-size: .89rem; line-height: 1.65; }
+
+    .trust-section { position: relative; overflow: hidden; padding-block: 92px 100px; background: var(--navy); color: var(--white); }
+    .trust-section::after {
+      position: absolute;
+      right: -90px;
+      bottom: -240px;
+      width: 470px;
+      height: 470px;
+      border: 1px solid rgba(214, 164, 95, .19);
+      transform: rotate(45deg);
+      content: '';
+      pointer-events: none;
+    }
+    .trust-section .section-kicker { color: #e3b878; }
+    .trust-section h2 { color: var(--white); }
+    .trust-section .section-intro { color: #bac4cc; }
+    .trust-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 44px; }
+    .trust-card { min-height: 190px; padding: 27px 27px 25px; border: 1px solid rgba(255, 255, 255, .15); background: rgba(255, 255, 255, .035); }
+    .trust-symbol { display: grid; width: 35px; height: 35px; margin-bottom: 24px; place-items: center; border: 1px solid rgba(214, 164, 95, .65); color: #e3b878; font-family: var(--serif); font-size: .95rem; }
+    .trust-card h3 { margin: 0 0 8px; color: var(--white); font-size: 1rem; font-weight: 700; }
+    .trust-card p { margin: 0; color: #bac4cc; font-size: .9rem; line-height: 1.65; }
+
+    .contact-section { padding-block: 100px; }
+    .contact-layout { display: grid; grid-template-columns: .92fr 1.08fr; gap: clamp(42px, 8vw, 100px); align-items: start; }
+    .contact-copy h2 { max-width: 440px; }
+    .contact-copy > p:not(.section-kicker) { max-width: 430px; margin: 18px 0 30px; color: var(--muted); }
+    .contact-details { display: grid; gap: 20px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .detail-label { display: block; margin-bottom: 5px; color: var(--gold-dark); font-size: .68rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .contact-details a, .contact-details address { color: var(--ink); font-size: 1.02rem; font-style: normal; font-weight: 600; text-decoration: none; }
+    .contact-details a:hover { color: var(--gold-dark); text-decoration: underline; text-underline-offset: 4px; }
+    .estimate-card { padding: 34px; border: 1px solid var(--line); background: var(--white); box-shadow: 0 18px 50px rgba(20, 34, 49, .055); }
+    .estimate-card h3 { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 1.75rem; font-weight: 400; letter-spacing: -.025em; }
+    .form-note { margin: 5px 0 23px; color: var(--muted); font-size: .84rem; }
+    .preview-banner { margin: 0 0 22px; padding: 10px 12px; border-left: 3px solid var(--gold); background: #f7f0e5; color: #5e4a30; font-size: .78rem; }
+    .form-field { margin-bottom: 16px; }
+    .form-field label { display: block; margin-bottom: 7px; color: var(--ink); font-size: .82rem; font-weight: 700; }
+    .form-field input, .form-field textarea {
+      width: 100%;
+      min-height: 47px;
+      padding: 11px 13px;
+      border: 1px solid #cfd3d1;
+      border-radius: 0;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: .92rem;
+    }
+    .form-field textarea { min-height: 110px; resize: vertical; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: #879098; }
+    .form-submit { width: 100%; min-height: 49px; border: 0; background: var(--navy); color: var(--white); font: inherit; font-size: .88rem; font-weight: 700; cursor: default; }
+    .form-footnote { margin: 12px 0 0; color: var(--muted); font-size: .75rem; text-align: center; }
+
+    .site-footer { padding: 24px 0 26px; border-top: 1px solid var(--line); background: #efeee8; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-name { margin: 0; color: var(--ink); font-size: .84rem; font-weight: 700; }
+    .footer-note { margin: 0; color: #69737a; font-size: .78rem; }
+    .mobile-call-bar { display: none; }
+
+    @media (max-width: 800px) {
+      .main-nav { gap: 16px; }
+      .header-right { gap: 18px; }
+      .hero { min-height: 550px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-layout { grid-template-columns: 1fr 1fr; gap: 34px; }
+      .estimate-card { padding: 27px; }
+    }
+    @media (max-width: 620px) {
+      html { scroll-padding-top: 72px; }
+      .wrap { width: min(100% - 36px, 480px); }
+      .header-inner { min-height: 68px; }
+      .brand { gap: 10px; font-size: .84rem; }
+      .brand-mark { width: 30px; height: 30px; }
+      .main-nav { display: none; }
+      .header-right { gap: 0; }
+      .call-button { min-height: 40px; padding: 0 12px; font-size: .78rem; }
+      .call-button .phone-icon { display: none; }
+      .hero { min-height: 590px; align-items: flex-start; }
+      .hero-inner { padding-block: 82px 75px; }
+      .hero::before { width: 360px; height: 360px; right: -225px; top: 68%; }
+      .hero::after { width: 260px; height: 260px; right: -173px; top: 68%; }
+      h1 { max-width: 500px; font-size: clamp(2.8rem, 12vw, 4.1rem); }
+      .hero-copy { max-width: 440px; font-size: .98rem; }
+      .hero-actions { align-items: stretch; flex-direction: column; max-width: 290px; }
+      .button { min-height: 50px; }
+      .hero-note { margin-top: 38px; font-size: .67rem; }
+      .section { padding-block: 74px; }
+      .section-heading { margin-bottom: 32px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; padding: 23px 22px 24px; }
+      .service-index { margin-bottom: 18px; }
+      .trust-section { padding-block: 72px; }
+      .trust-grid { grid-template-columns: 1fr; gap: 11px; margin-top: 32px; }
+      .trust-card { min-height: auto; padding: 22px; }
+      .trust-symbol { margin-bottom: 17px; }
+      .contact-section { padding-block: 74px 90px; }
+      .contact-layout { grid-template-columns: 1fr; gap: 34px; }
+      .estimate-card { padding: 25px 21px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .site-footer { padding-bottom: 95px; }
+      .mobile-call-bar {
+        position: fixed;
+        z-index: 30;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        min-height: 68px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(255, 255, 255, .13);
+        background: #101c29;
+        color: var(--white);
+        text-decoration: none;
+        box-shadow: 0 -8px 28px rgba(10, 20, 30, .18);
+      }
+      .mobile-call-label { color: #c1cbd1; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
+      .mobile-call-number { color: #f0c98e; font-size: .98rem; font-weight: 700; white-space: nowrap; }
+      .mobile-call-arrow { color: #f0c98e; font-size: 1.2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Matthews Construction Co Inc home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Matthews Construction Co Inc</span>
+      </a>
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="call-button" href="tel:7043576095"><span class="phone-icon" aria-hidden="true">☎</span> Call (704) 357-6095</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">General Contracting · Charlotte, NC</p>
+        <h1 id="hero-title">General contracting — <span>built right, on schedule, with one accountable crew.</span></h1>
+        <p class="hero-copy">Matthews Construction Co Inc is a general contracting business in Charlotte. Call to discuss your project.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="tel:7043576095">Call now <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="#contact">Request an estimate <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-note">Matthews Construction Co Inc · Charlotte, North Carolina</div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">What we do</p>
+          <h2 id="services-title">General contracting, shaped around your project.</h2>
+          <p class="section-intro">Explore common project types and coordination services in general contracting.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-index" aria-hidden="true">01</span>
+            <h3>Home additions</h3>
+            <p>Plan and build added space that works with your home.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-index" aria-hidden="true">02</span>
+            <h3>Whole-home remodels</h3>
+            <p>Coordinate updates across the spaces that matter most.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-index" aria-hidden="true">03</span>
+            <h3>Kitchen and bath renovations</h3>
+            <p>Refresh kitchens and baths through coordinated renovation work.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-index" aria-hidden="true">04</span>
+            <h3>Structural repairs</h3>
+            <p>Address structural needs with focused repair work.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-index" aria-hidden="true">05</span>
+            <h3>Outdoor living and decks</h3>
+            <p>Create useful outdoor areas with deck and living-space construction.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-index" aria-hidden="true">06</span>
+            <h3>Project management</h3>
+            <p>Keep project details, trades and next steps coordinated.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">The essentials</p>
+          <h2 id="about-title">A local point of contact.</h2>
+          <p class="section-intro">A few straightforward details about Matthews Construction Co Inc.</p>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card">
+            <span class="trust-symbol" aria-hidden="true">⌖</span>
+            <h3>Charlotte-based</h3>
+            <p>3411 Oak Lake Blvd, Charlotte, NC 28208.</p>
+          </article>
+          <article class="trust-card">
+            <span class="trust-symbol" aria-hidden="true">↗</span>
+            <h3>Direct phone line</h3>
+            <p>Call Matthews Construction Co Inc at (704) 357-6095.</p>
+          </article>
+          <article class="trust-card">
+            <span class="trust-symbol" aria-hidden="true">＋</span>
+            <h3>General contracting</h3>
+            <p>Working in the general contracting trade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-layout">
+        <div class="contact-copy">
+          <p class="section-kicker">Get in touch</p>
+          <h2 id="contact-title">Let’s talk about your project.</h2>
+          <p>Call Matthews Construction Co Inc or use the estimate form preview.</p>
+          <div class="contact-details">
+            <div>
+              <span class="detail-label">Phone</span>
+              <a href="tel:7043576095">(704) 357-6095</a>
+            </div>
+            <div>
+              <span class="detail-label">Address</span>
+              <address>3411 Oak Lake Blvd<br>Charlotte, NC 28208</address>
+            </div>
+          </div>
+        </div>
+        <div class="estimate-card">
+          <h3>Request an estimate</h3>
+          <p class="form-note">Share a few details about what you have in mind.</p>
+          <p class="preview-banner">Preview only — this form does not send a message.</p>
+          <form aria-label="Estimate request form preview">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name">
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number">
+            </div>
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us a little about your project"></textarea>
+            </div>
+            <button class="form-submit" type="button">Preview form</button>
+            <p class="form-footnote">This is a non-functional form preview.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-name">Matthews Construction Co Inc</p>
+      <p class="footer-note">Concept preview — not the live site</p>
+    </div>
+  </footer>
+
+  <a class="mobile-call-bar" href="tel:7043576095" aria-label="Call Matthews Construction Co Inc at (704) 357-6095">
+    <span><span class="mobile-call-label">Call Matthews Construction Co Inc</span><br><span class="mobile-call-number">(704) 357-6095</span></span>
+    <span class="mobile-call-arrow" aria-hidden="true">↗</span>
+  </a>
+</body>
+</html>
