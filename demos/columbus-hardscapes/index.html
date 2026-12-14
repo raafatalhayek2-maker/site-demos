@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='theme-color' content='#171b19'>
+  <meta name='description' content='Columbus Hardscapes, LLC is a hardscape and patio installer in Baltimore, Ohio.'>
+  <title>Columbus Hardscapes, LLC | Hardscape and Patio Installer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b211f;
+      --ink-soft: #4d5551;
+      --night: #171b19;
+      --paper: #f6f5f1;
+      --white: #ffffff;
+      --line: #dedfd9;
+      --accent: #d66c49;
+      --accent-dark: #b65334;
+      --radius: 1.25rem;
+      --page-width: 76rem;
+      --shadow: 0 1.4rem 3rem rgba(25, 30, 27, 0.08);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .page-shell {
+      width: min(calc(100% - 2.5rem), var(--page-width));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      background: var(--night);
+      color: var(--white);
+      box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      display: flex;
+      min-height: 4.75rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      min-width: 0;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      overflow: hidden;
+      font-size: 1rem;
+      font-weight: 720;
+      letter-spacing: -0.035em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .brand-trade {
+      margin-top: 0.25rem;
+      color: rgba(255, 255, 255, 0.64);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 0.88rem;
+    }
+
+    .header-nav a,
+    .footer-link {
+      transition: color 180ms ease;
+    }
+
+    .header-nav a:hover,
+    .footer-link:hover {
+      color: var(--white);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 2.85rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.76rem 1.15rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-accent {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .button-accent:hover {
+      background: var(--accent-dark);
+    }
+
+    .button-outline-light {
+      border-color: rgba(255, 255, 255, 0.32);
+      color: var(--white);
+    }
+
+    .button-outline-light:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .button-dark {
+      background: var(--night);
+      color: var(--white);
+    }
+
+    .button-dark:hover {
+      background: #303834;
+    }
+
+    .call-short {
+      display: inline;
+    }
+
+    .call-full {
+      display: none;
+    }
+
+    .hero {
+      overflow: hidden;
+      padding: 4.25rem 0 4.75rem;
+      background:
+        radial-gradient(ellipse at 88% 20%, rgba(214, 108, 73, 0.08), transparent 30rem),
+        var(--paper);
+    }
+
+    .hero-inner {
+      display: grid;
+      align-items: center;
+      gap: 3.25rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0 0 1.2rem;
+      color: var(--accent-dark);
+      font-size: 0.72rem;
+      font-weight: 750;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 1.75rem;
+      height: 2px;
+      background: var(--accent);
+      content: '';
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 12ch;
+      margin-bottom: 1.25rem;
+      font-size: clamp(2.8rem, 11vw, 5.4rem);
+      font-weight: 650;
+      letter-spacing: -0.075em;
+      line-height: 0.99;
+    }
+
+    .hero-copy {
+      max-width: 36rem;
+      margin-bottom: 1.75rem;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 19rem;
+      padding: 1rem;
+      border: 1px solid rgba(27, 33, 31, 0.1);
+      border-radius: 1.5rem;
+      background: #e8e5dc;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .hero-art::before {
+      position: absolute;
+      z-index: -1;
+      top: -1.1rem;
+      right: 1.3rem;
+      width: 5.5rem;
+      height: 5.5rem;
+      border: 1px solid rgba(214, 108, 73, 0.54);
+      border-radius: 50%;
+      content: '';
+    }
+
+    .hero-art::after {
+      position: absolute;
+      z-index: -1;
+      bottom: -1rem;
+      left: 1.35rem;
+      width: 4.5rem;
+      height: 4.5rem;
+      background: var(--accent);
+      content: '';
+      opacity: 0.92;
+    }
+
+    .art-plan {
+      display: grid;
+      min-height: 17rem;
+      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-rows: 1fr 0.78fr;
+      gap: 0.65rem;
+      overflow: hidden;
+      border-radius: 0.9rem;
+      background: #d4d0c5;
+    }
+
+    .art-tile {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(27, 33, 31, 0.11);
+      background-color: #dedbd2;
+    }
+
+    .art-tile::after {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      content: '';
+      pointer-events: none;
+    }
+
+    .art-tile-main {
+      grid-row: span 2;
+      background:
+        linear-gradient(90deg, transparent 48%, rgba(27, 33, 31, 0.08) 49%, rgba(27, 33, 31, 0.08) 50%, transparent 51%),
+        linear-gradient(0deg, transparent 48%, rgba(27, 33, 31, 0.08) 49%, rgba(27, 33, 31, 0.08) 50%, transparent 51%),
+        #c6c4b9;
+      background-size: 3.2rem 3.2rem;
+    }
+
+    .art-tile-main::before {
+      position: absolute;
+      inset: 17% 15%;
+      border: 1px solid rgba(27, 33, 31, 0.26);
+      content: '';
+    }
+
+    .art-tile-side {
+      background:
+        linear-gradient(135deg, transparent 48%, rgba(27, 33, 31, 0.12) 49%, rgba(27, 33, 31, 0.12) 51%, transparent 52%),
+        #b9b9ad;
+      background-size: 2.5rem 2.5rem;
+    }
+
+    .art-tile-accent {
+      background:
+        linear-gradient(90deg, transparent 48%, rgba(27, 33, 31, 0.1) 49%, rgba(27, 33, 31, 0.1) 51%, transparent 52%),
+        #d8d3c7;
+      background-size: 2.5rem 2.5rem;
+    }
+
+    .art-marker {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 2.4rem;
+      height: 2.4rem;
+      border: 0.45rem solid #f6f5f1;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0.4rem 1rem rgba(27, 33, 31, 0.15);
+      transform: translate(-50%, -50%);
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-white {
+      background: var(--white);
+    }
+
+    .section-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 0.1rem;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(2.15rem, 7vw, 3.6rem);
+      font-weight: 640;
+      letter-spacing: -0.065em;
+      line-height: 1.05;
+    }
+
+    .section-intro {
+      max-width: 31rem;
+      margin-bottom: 0;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .service-card {
+      position: relative;
+      min-height: 12rem;
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(214, 108, 73, 0.42);
+      box-shadow: 0 1rem 2rem rgba(25, 30, 27, 0.07);
+    }
+
+    .service-mark {
+      display: block;
+      width: 2rem;
+      height: 0.3rem;
+      margin-bottom: 1.35rem;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    .service-card h3 {
+      margin-bottom: 0.55rem;
+      font-size: 1.2rem;
+      font-weight: 650;
+      letter-spacing: -0.035em;
+      line-height: 1.25;
+    }
+
+    .service-card p {
+      max-width: 28rem;
+      margin-bottom: 0;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .trust-section {
+      position: relative;
+      overflow: hidden;
+      padding: 4.25rem 0;
+      background: var(--night);
+      color: var(--white);
+    }
+
+    .trust-section::after {
+      position: absolute;
+      top: -7rem;
+      right: -4rem;
+      width: 18rem;
+      height: 18rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      content: '';
+      pointer-events: none;
+    }
+
+    .trust-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .trust-section .eyebrow {
+      color: #f0a185;
+    }
+
+    .trust-section h2 {
+      max-width: 12ch;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+    }
+
+    .trust-rating {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: clamp(1.35rem, 4.2vw, 2rem);
+      font-weight: 550;
+      letter-spacing: -0.04em;
+      line-height: 1.3;
+    }
+
+    .trust-rating strong {
+      color: var(--white);
+      font-weight: 720;
+    }
+
+    .contact-section {
+      padding: 5rem 0 5.5rem;
+      background: #eeece5;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 2.25rem;
+    }
+
+    .contact-copy h2 {
+      max-width: 11ch;
+      margin-bottom: 1rem;
+    }
+
+    .contact-copy p {
+      max-width: 30rem;
+      margin-bottom: 0;
+      color: var(--ink-soft);
+    }
+
+    .contact-details {
+      display: grid;
+      align-content: center;
+      gap: 1.35rem;
+      padding: 1.6rem;
+      border: 1px solid rgba(27, 33, 31, 0.12);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.67);
+      box-shadow: 0 1rem 2.5rem rgba(25, 30, 27, 0.05);
+    }
+
+    .detail-label {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: #737a75;
+      font-size: 0.7rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      display: inline-block;
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      line-height: 1.5;
+    }
+
+    .detail-value:hover {
+      color: var(--accent-dark);
+    }
+
+    .contact-details address {
+      font-size: 1rem;
+      font-style: normal;
+      font-weight: 560;
+      line-height: 1.6;
+    }
+
+    .contact-details .button {
+      justify-self: start;
+      margin-top: 0.2rem;
+    }
+
+    .site-footer {
+      padding: 1.5rem 0 5.5rem;
+      background: var(--night);
+      color: var(--white);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .footer-name {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .footer-note {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 0.82rem;
+    }
+
+    .mobile-call-bar {
+      position: fixed;
+      z-index: 30;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: block;
+      padding: 0.7rem 1.25rem max(0.7rem, env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(23, 27, 25, 0.97);
+      backdrop-filter: blur(12px);
+    }
+
+    .mobile-call-bar .button {
+      width: 100%;
+      min-height: 3rem;
+    }
+
+    @media (min-width: 38rem) {
+      .page-shell {
+        width: min(calc(100% - 3.5rem), var(--page-width));
+      }
+
+      .header-inner {
+        min-height: 5.15rem;
+      }
+
+      .brand-name {
+        font-size: 1.08rem;
+      }
+
+      .call-short {
+        display: none;
+      }
+
+      .call-full {
+        display: inline;
+      }
+
+      .hero {
+        padding: 5.75rem 0 6rem;
+      }
+
+      .hero-art {
+        min-height: 24rem;
+        padding: 1.25rem;
+      }
+
+      .art-plan {
+        min-height: 21.4rem;
+        gap: 0.8rem;
+      }
+
+      .section {
+        padding: 6rem 0;
+      }
+
+      .section-heading {
+        margin-bottom: 2.5rem;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .service-card {
+        min-height: 13rem;
+        padding: 1.65rem;
+      }
+
+      .trust-section {
+        padding: 5rem 0;
+      }
+
+      .contact-section {
+        padding: 6rem 0;
+      }
+
+      .contact-details {
+        padding: 2rem;
+      }
+    }
+
+    @media (min-width: 58rem) {
+      .header-nav {
+        display: flex;
+        margin-left: auto;
+      }
+
+      .hero {
+        padding: 6.75rem 0 7rem;
+      }
+
+      .hero-inner {
+        grid-template-columns: minmax(0, 1.05fr) minmax(23rem, 0.95fr);
+        gap: 4rem;
+      }
+
+      .hero-art {
+        min-height: 28rem;
+      }
+
+      .art-plan {
+        min-height: 25.4rem;
+      }
+
+      .section-heading {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .section-intro {
+        padding-bottom: 0.25rem;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.1rem;
+      }
+
+      .trust-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+      }
+
+      .trust-rating {
+        justify-self: end;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr 0.9fr;
+        align-items: center;
+        gap: 5rem;
+      }
+
+      .contact-details {
+        padding: 2.25rem;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .mobile-call-bar {
+        display: none;
+      }
+
+      .site-footer {
+        padding-bottom: 1.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body id='top'>
+  <header class='site-header'>
+    <div class='page-shell header-inner'>
+      <a class='brand' href='#top' aria-label='Columbus Hardscapes, LLC home'>
+        <span class='brand-name'>Columbus Hardscapes, LLC</span>
+        <span class='brand-trade'>Hardscape &amp; patio installer</span>
+      </a>
+      <nav class='header-nav' aria-label='Main navigation'>
+        <a href='#services'>Services</a>
+        <a href='#contact'>Contact</a>
+      </nav>
+      <a class='button button-accent' href='tel:+16147398276' aria-label='Call Columbus Hardscapes, LLC'>
+        <span class='call-short'>Call</span>
+        <span class='call-full'>Call (614) 739-8276</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class='hero' aria-labelledby='hero-title'>
+      <div class='page-shell hero-inner'>
+        <div class='hero-content'>
+          <p class='eyebrow'>Hardscape &amp; patio</p>
+          <h1 id='hero-title'>Outdoor spaces built for how you actually live outside.</h1>
+          <p class='hero-copy'>Columbus Hardscapes, LLC is a hardscape and patio installer in Baltimore, Ohio.</p>
+          <div class='hero-actions'>
+            <a class='button button-dark' href='tel:+16147398276'>Call now</a>
+            <a class='button button-outline-light' href='#contact'>Contact</a>
+          </div>
+        </div>
+        <div class='hero-art' aria-hidden='true'>
+          <div class='art-plan'>
+            <div class='art-tile art-tile-main'><span class='art-marker'></span></div>
+            <div class='art-tile art-tile-side'></div>
+            <div class='art-tile art-tile-accent'></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='section section-white' id='services' aria-labelledby='services-title'>
+      <div class='page-shell'>
+        <div class='section-heading'>
+          <div>
+            <p class='eyebrow'>Services</p>
+            <h2 id='services-title'>Room to live outside.</h2>
+          </div>
+          <p class='section-intro'>Explore outdoor features and surfaces for how you want to use your space.</p>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Patios</h3>
+            <p>Paved outdoor surfaces for seating, dining, and open-air use.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Outdoor kitchens</h3>
+            <p>A dedicated outdoor area for cooking and dining.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Pergolas</h3>
+            <p>An open structure that brings definition to an outdoor setting.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Retaining walls</h3>
+            <p>Wall structures that shape and support outdoor terrain.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Pools and spas</h3>
+            <p>Pool and spa features incorporated into an outdoor plan.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-mark' aria-hidden='true'></span>
+            <h3>Artificial turf</h3>
+            <p>A synthetic grass surface for outdoor areas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='trust-section' aria-labelledby='trust-title'>
+      <div class='page-shell trust-inner'>
+        <div>
+          <p class='eyebrow'>Google rating</p>
+          <h2 id='trust-title'>A clear point of reference.</h2>
+        </div>
+        <p class='trust-rating'><strong>4.6</strong> stars from <strong>87</strong> Google reviews</p>
+      </div>
+    </section>
+
+    <section class='contact-section' id='contact' aria-labelledby='contact-title'>
+      <div class='page-shell contact-grid'>
+        <div class='contact-copy'>
+          <p class='eyebrow'>Contact</p>
+          <h2 id='contact-title'>Let’s talk about your outdoor space.</h2>
+          <p>Reach Columbus Hardscapes, LLC by phone or visit the address below.</p>
+        </div>
+        <div class='contact-details'>
+          <div>
+            <span class='detail-label'>Phone</span>
+            <a class='detail-value' href='tel:+16147398276'>+1 614-739-8276</a>
+          </div>
+          <div>
+            <span class='detail-label'>Address</span>
+            <address>4655 Blacklick-Eastern Rd NW,<br>Baltimore, OH 43105</address>
+          </div>
+          <a class='button button-dark' href='tel:+16147398276'>Call now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class='site-footer'>
+    <div class='page-shell footer-inner'>
+      <p class='footer-name'>Columbus Hardscapes, LLC</p>
+      <p class='footer-note'>Concept preview — not the live site</p>
+    </div>
+  </footer>
+
+  <div class='mobile-call-bar'>
+    <a class='button button-accent' href='tel:+16147398276'>Call Columbus Hardscapes, LLC</a>
+  </div>
+</body>
+</html>
