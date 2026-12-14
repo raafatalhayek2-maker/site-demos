@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='theme-color' content='#14201e'>
+  <title>Gahanna Heating &amp; Cooling | HVAC Contractor</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172421;
+      --ink-soft: #34413d;
+      --muted: #68736e;
+      --paper: #fbfcf9;
+      --surface: #f2f5ef;
+      --line: #e2e7df;
+      --dark: #14201e;
+      --accent: #d3ed75;
+      --accent-ink: #19241b;
+      --radius: 18px;
+      --shadow: 0 18px 48px rgba(23, 36, 33, .08);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      background: var(--dark);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, .09);
+    }
+
+    .header-inner {
+      width: min(100% - 36px, 1240px);
+      min-height: 76px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(211, 237, 117, .62);
+      border-radius: 10px;
+      color: var(--accent);
+    }
+
+    .brand-mark svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 1px;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 720;
+      letter-spacing: -.025em;
+      white-space: nowrap;
+    }
+
+    .brand-trade {
+      color: #aab7b0;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: none;
+      align-items: center;
+      gap: 30px;
+      margin-left: auto;
+      margin-right: 12px;
+    }
+
+    .main-nav a {
+      color: #d3dbd5;
+      font-size: 13px;
+      transition: color .2s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--accent);
+    }
+
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .01em;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button--accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 8px 22px rgba(211, 237, 117, .13);
+    }
+
+    .button--accent:hover {
+      background: #e0f69a;
+      box-shadow: 0 12px 26px rgba(211, 237, 117, .2);
+    }
+
+    .button--outline {
+      border-color: #cbd3cb;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .button--outline:hover {
+      border-color: var(--ink);
+      background: #fff;
+    }
+
+    .header-call {
+      min-height: 42px;
+      flex: 0 0 auto;
+      padding-inline: 15px;
+      font-size: 12px;
+    }
+
+    .phone-icon {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      padding: 58px 0 74px;
+    }
+
+    .hero-inner,
+    .section-inner {
+      width: min(100% - 40px, 1160px);
+      margin-inline: auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 19px;
+      color: #58655e;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 22px;
+      height: 2px;
+      background: #9aba3f;
+      content: '';
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 22px;
+      font-size: clamp(2.75rem, 11vw, 5.8rem);
+      font-weight: 650;
+      letter-spacing: -.075em;
+      line-height: .99;
+    }
+
+    h1 span {
+      display: block;
+    }
+
+    h1 .accent-line {
+      color: #708a2e;
+    }
+
+    .hero-copy {
+      max-width: 520px;
+      margin-bottom: 27px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 300px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 1px solid #e4e9df;
+      border-radius: 26px;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(211, 237, 117, .17), transparent 48%),
+        linear-gradient(145deg, #f4f7ee 0%, #eef2e9 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-art::before,
+    .hero-art::after {
+      position: absolute;
+      border: 1px solid rgba(91, 112, 79, .13);
+      border-radius: 50%;
+      content: '';
+    }
+
+    .hero-art::before {
+      width: 290px;
+      height: 290px;
+    }
+
+    .hero-art::after {
+      width: 220px;
+      height: 220px;
+    }
+
+    .art-grid {
+      position: absolute;
+      inset: 0;
+      opacity: .42;
+      background-image: linear-gradient(rgba(69, 91, 73, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(69, 91, 73, .08) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(ellipse at center, #000 15%, transparent 78%);
+    }
+
+    .air-emblem {
+      position: relative;
+      z-index: 1;
+      width: 158px;
+      height: 158px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(77, 97, 67, .22);
+      border-radius: 50%;
+      background: rgba(251, 252, 249, .76);
+      box-shadow: 0 14px 40px rgba(28, 43, 34, .08), inset 0 0 0 9px rgba(255, 255, 255, .48);
+    }
+
+    .air-emblem svg {
+      width: 86px;
+      height: 86px;
+      color: #617a37;
+    }
+
+    .art-caption {
+      position: absolute;
+      right: 21px;
+      bottom: 19px;
+      left: 21px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #5c6a5f;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      padding: 76px 0;
+    }
+
+    .section--services {
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      margin-bottom: 12px;
+      color: #718344;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2,
+    .contact-copy h2 {
+      margin-bottom: 13px;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 620;
+      letter-spacing: -.06em;
+      line-height: 1.08;
+    }
+
+    .section-heading > p:last-child {
+      max-width: 510px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 13px;
+    }
+
+    .service-card {
+      min-height: 188px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: #cbd6b4;
+      box-shadow: 0 16px 34px rgba(23, 36, 33, .07);
+    }
+
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 21px;
+      border: 1px solid #e4e9dc;
+      border-radius: 13px;
+      background: #f4f7ec;
+      color: #697f3b;
+    }
+
+    .service-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 7px;
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -.025em;
+      line-height: 1.3;
+    }
+
+    .service-card p {
+      max-width: 310px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .trust-section {
+      padding: 72px 0;
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .trust-panel {
+      display: grid;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .trust-label {
+      margin-bottom: 10px;
+      color: #b7c4ba;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .trust-panel h2 {
+      max-width: 460px;
+      margin-bottom: 0;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: -.06em;
+      line-height: 1.08;
+    }
+
+    .rating-card {
+      padding: 26px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .045);
+    }
+
+    .rating-number {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-size: clamp(3.5rem, 14vw, 5rem);
+      font-weight: 600;
+      letter-spacing: -.08em;
+      line-height: 1;
+    }
+
+    .rating-copy {
+      margin: 0;
+      color: #e1e7e1;
+      font-size: 15px;
+    }
+
+    .section--contact {
+      padding: 76px 0 84px;
+      background: #fff;
+    }
+
+    .contact-card {
+      display: grid;
+      gap: 34px;
+      padding: 27px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-copy h2 {
+      max-width: 520px;
+      margin-bottom: 11px;
+    }
+
+    .contact-copy > p:last-child {
+      max-width: 470px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-details {
+      display: grid;
+      align-content: center;
+      gap: 20px;
+    }
+
+    .detail-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: color .2s ease;
+    }
+
+    .phone-link:hover {
+      color: #6c842d;
+    }
+
+    .contact-icon {
+      width: 16px;
+      height: 16px;
+      color: #708a38;
+    }
+
+    .site-footer {
+      padding: 25px 0 94px;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .footer-inner {
+      width: min(100% - 40px, 1160px);
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #64706a;
+      font-size: 12px;
+    }
+
+    .footer-name {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .mobile-call-bar {
+      position: fixed;
+      z-index: 30;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 11px 18px calc(11px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(20, 32, 30, .97);
+      backdrop-filter: blur(12px);
+    }
+
+    .mobile-call-bar .button {
+      width: 100%;
+      min-height: 48px;
+    }
+
+    @media (min-width: 680px) {
+      .header-inner {
+        width: min(100% - 64px, 1240px);
+      }
+
+      .main-nav {
+        display: flex;
+      }
+
+      .hero {
+        padding: 88px 0 96px;
+      }
+
+      .hero-inner,
+      .section-inner,
+      .footer-inner {
+        width: min(100% - 64px, 1160px);
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+        gap: 40px;
+      }
+
+      .hero-art {
+        min-height: 400px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .section {
+        padding: 96px 0;
+      }
+
+      .trust-section {
+        padding: 86px 0;
+      }
+
+      .trust-panel {
+        grid-template-columns: 1fr minmax(250px, .72fr);
+        gap: 70px;
+      }
+
+      .rating-card {
+        padding: 34px;
+      }
+
+      .contact-card {
+        grid-template-columns: 1.1fr .9fr;
+        gap: 60px;
+        padding: 48px;
+      }
+
+      .section--contact {
+        padding: 96px 0 104px;
+      }
+
+      .site-footer {
+        padding: 25px 0;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .mobile-call-bar {
+        display: none;
+      }
+    }
+
+    @media (min-width: 980px) {
+      .service-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .service-card {
+        min-height: 206px;
+        padding: 27px;
+      }
+
+      .hero-art {
+        min-height: 470px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .header-inner {
+        width: calc(100% - 28px);
+        gap: 8px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+      }
+
+      .brand-name {
+        font-size: 12px;
+      }
+
+      .brand-trade {
+        font-size: 9px;
+      }
+
+      .header-call {
+        min-height: 39px;
+        padding-inline: 11px;
+      }
+
+      .hero-actions .button {
+        padding-inline: 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class='site-header'>
+    <div class='header-inner'>
+      <a class='brand' href='#top' aria-label='Gahanna Heating &amp; Cooling home'>
+        <span class='brand-mark' aria-hidden='true'>
+          <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'>
+            <path d='M12 3v18M5 7l14 10M19 7 5 17'></path>
+            <circle cx='12' cy='12' r='2.4'></circle>
+          </svg>
+        </span>
+        <span class='brand-copy'>
+          <span class='brand-name'>Gahanna Heating &amp; Cooling</span>
+          <span class='brand-trade'>HVAC contractor</span>
+        </span>
+      </a>
+      <nav class='main-nav' aria-label='Main navigation'>
+        <a href='#services'>Services</a>
+        <a href='#reviews'>Reviews</a>
+        <a href='#contact'>Contact</a>
+      </nav>
+      <a class='button button--accent header-call' href='tel:+16144754378'>
+        <svg class='phone-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+          <path d='M5 4h4l2 5-2.5 1.6a15 15 0 0 0 5.9 5.9L16 14l5 2v4c0 1.1-.9 2-2 2C10.2 22 2 13.8 2 5c0-1.1.9-2 2-2'></path>
+        </svg>
+        Call now
+      </a>
+    </div>
+  </header>
+
+  <main id='top'>
+    <section class='hero' aria-labelledby='hero-title'>
+      <div class='hero-inner hero-grid'>
+        <div class='hero-content'>
+          <p class='eyebrow'>HVAC contractor · Columbus, Ohio</p>
+          <h1 id='hero-title'>
+            <span>A comfortable home</span>
+            <span>in every season,</span>
+            <span class='accent-line'>without the runaround.</span>
+          </h1>
+          <p class='hero-copy'>Gahanna Heating &amp; Cooling is an HVAC contractor in Columbus, Ohio.</p>
+          <div class='hero-actions'>
+            <a class='button button--accent' href='tel:+16144754378'>
+              <svg class='phone-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+                <path d='M5 4h4l2 5-2.5 1.6a15 15 0 0 0 5.9 5.9L16 14l5 2v4c0 1.1-.9 2-2 2C10.2 22 2 13.8 2 5c0-1.1.9-2 2-2'></path>
+              </svg>
+              Call now
+            </a>
+            <a class='button button--outline' href='#contact'>Contact details</a>
+          </div>
+        </div>
+        <div class='hero-art' aria-hidden='true'>
+          <div class='art-grid'></div>
+          <div class='air-emblem'>
+            <svg viewBox='0 0 100 100' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>
+              <circle cx='50' cy='50' r='8'></circle>
+              <path d='M50 42c-3-8-3-19 4-25 6-5 13-2 13 4 0 8-8 14-17 21ZM58 50c8-3 19-3 25 4 5 6 2 13-4 13-8 0-14-8-21-17ZM50 58c3 8 3 19-4 25-6 5-13 2-13-4 0-8 8-14 17-21ZM42 50c-8 3-19 3-25-4-5-6-2-13 4-13 8 0 14 8 21 17Z'></path>
+              <circle cx='50' cy='50' r='34' opacity='.36'></circle>
+            </svg>
+          </div>
+          <div class='art-caption'><span>Heating</span><span>Cooling</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class='section section--services' id='services' aria-labelledby='services-title'>
+      <div class='section-inner'>
+        <div class='section-heading'>
+          <p class='section-kicker'>Services</p>
+          <h2 id='services-title'>Heating, cooling, and more.</h2>
+          <p>Explore HVAC services for heating, air conditioning, and indoor air quality.</p>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v18M6 7l12 10M18 7 6 17'></path><circle cx='12' cy='12' r='2'></circle></svg>
+            </span>
+            <h3>Heating repair and installation</h3>
+            <p>Heating system repair and installation service.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v18M6 7l12 10M18 7 6 17'></path><circle cx='12' cy='12' r='2'></circle><path d='M4 4 3 3M20 4l1-1M4 20l-1 1M20 20l1 1'></path></svg>
+            </span>
+            <h3>Air conditioning repair and installation</h3>
+            <p>Air conditioning system repair and installation service.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12h16M6 8c2-2 4-2 6 0s4 2 6 0M6 16c2-2 4-2 6 0s4 2 6 0'></path></svg>
+            </span>
+            <h3>Indoor air quality</h3>
+            <p>Services focused on indoor air quality.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'></circle><path d='M12 7v5l3.5 2M8 2h8'></path></svg>
+            </span>
+            <h3>Maintenance plans</h3>
+            <p>Maintenance plans for heating and cooling systems.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 19V5h16v14M8 15l3-3 2 2 4-5M8 9h.01'></path></svg>
+            </span>
+            <h3>System upgrades</h3>
+            <p>Options for upgrading existing heating and cooling systems.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4'></path></svg>
+            </span>
+            <h3>Residential and commercial service</h3>
+            <p>HVAC service for residential and commercial properties.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='trust-section' id='reviews' aria-labelledby='trust-title'>
+      <div class='section-inner trust-panel'>
+        <div>
+          <p class='trust-label'>Google rating</p>
+          <h2 id='trust-title'>A clear measure, at a glance.</h2>
+        </div>
+        <div class='rating-card' aria-label='4.0 stars from 41 Google reviews'>
+          <span class='rating-number'>4.0</span>
+          <p class='rating-copy'>4.0 stars from 41 Google reviews</p>
+        </div>
+      </div>
+    </section>
+
+    <section class='section--contact' id='contact' aria-labelledby='contact-title'>
+      <div class='section-inner'>
+        <div class='contact-card'>
+          <div class='contact-copy'>
+            <p class='section-kicker'>Contact</p>
+            <h2 id='contact-title'>Get in touch with Gahanna Heating &amp; Cooling.</h2>
+            <p>Call or find the business at its Columbus address.</p>
+          </div>
+          <div class='contact-details'>
+            <div>
+              <span class='detail-label'>Phone</span>
+              <a class='detail-value phone-link' href='tel:+16144754378'>
+                <svg class='contact-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4h4l2 5-2.5 1.6a15 15 0 0 0 5.9 5.9L16 14l5 2v4c0 1.1-.9 2-2 2C10.2 22 2 13.8 2 5c0-1.1.9-2 2-2'></path></svg>
+                +1 614-475-4378
+              </a>
+            </div>
+            <div>
+              <span class='detail-label'>Address</span>
+              <address class='detail-value' style='font-style: normal;'>810 Science Blvd Suite A, Columbus, OH 43230</address>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class='site-footer'>
+    <div class='footer-inner'>
+      <span class='footer-name'>Gahanna Heating &amp; Cooling</span>
+      <span>Concept preview — not the live site</span>
+    </div>
+  </footer>
+
+  <div class='mobile-call-bar'>
+    <a class='button button--accent' href='tel:+16144754378'>
+      <svg class='phone-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4h4l2 5-2.5 1.6a15 15 0 0 0 5.9 5.9L16 14l5 2v4c0 1.1-.9 2-2 2C10.2 22 2 13.8 2 5c0-1.1.9-2 2-2'></path></svg>
+      Call now · +1 614-475-4378
+    </a>
+  </div>
+</body>
+</html>
