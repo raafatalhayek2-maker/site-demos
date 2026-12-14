@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='theme-color' content='#141a17'>
+  <meta name='description' content='Combat Contracting, general contractor in Hilliard, Ohio.'>
+  <title>Combat Contracting | General Contractor</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #141a17;
+      --ink-soft: #27312c;
+      --paper: #f6f6f1;
+      --white: #ffffff;
+      --muted: #68716c;
+      --line: #dfe3dc;
+      --accent: #d8ff56;
+      --content: 1160px;
+      --side: clamp(22px, 5vw, 76px);
+      --radius: 4px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 100;
+      padding: 10px 14px;
+      transform: translateY(-150%);
+      color: var(--ink);
+      background: var(--accent);
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      color: var(--white);
+      background: rgba(20, 26, 23, 0.97);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      width: min(100% - (var(--side) * 2), var(--content));
+      min-height: 78px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(216, 255, 86, 0.72);
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      position: absolute;
+      content: '';
+      background: var(--accent);
+    }
+
+    .brand-mark::before {
+      top: 7px;
+      left: 7px;
+      width: 19px;
+      height: 1px;
+    }
+
+    .brand-mark::after {
+      top: 7px;
+      left: 7px;
+      width: 1px;
+      height: 19px;
+    }
+
+    .brand-copy {
+      display: grid;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-trade {
+      margin-top: 4px;
+      color: #aeb8b1;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 38px);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .site-nav a {
+      color: #d2d8d3;
+      font-size: 13px;
+      font-weight: 550;
+      transition: color 180ms ease;
+    }
+
+    .site-nav a:hover {
+      color: var(--accent);
+    }
+
+    .button {
+      min-height: 48px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.01em;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button--accent {
+      color: var(--ink);
+      background: var(--accent);
+    }
+
+    .button--accent:hover {
+      background: #e4ff85;
+    }
+
+    .button--outline {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.34);
+      background: transparent;
+    }
+
+    .button--outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .button--header {
+      min-height: 42px;
+      padding-inline: 17px;
+      font-size: 12px;
+    }
+
+    .button-arrow {
+      display: inline-block;
+      transition: transform 180ms ease;
+    }
+
+    .button:hover .button-arrow {
+      transform: translateX(3px);
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--ink);
+    }
+
+    .hero::before {
+      position: absolute;
+      top: -260px;
+      right: -180px;
+      width: 620px;
+      height: 620px;
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      border-radius: 50%;
+      content: '';
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(100% - (var(--side) * 2), var(--content));
+      min-height: 610px;
+      margin-inline: auto;
+      padding-block: clamp(72px, 10vw, 126px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(290px, 0.9fr);
+      align-items: center;
+      gap: clamp(44px, 8vw, 100px);
+    }
+
+    .hero-copy {
+      max-width: 690px;
+    }
+
+    .eyebrow {
+      margin: 0 0 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #c6cec8;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-mark {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      background: var(--accent);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 24px;
+      font-size: clamp(42px, 6.25vw, 76px);
+      font-weight: 620;
+      letter-spacing: -0.065em;
+      line-height: 1.04;
+    }
+
+    .hero-intro {
+      max-width: 430px;
+      margin-bottom: 32px;
+      color: #b9c2bc;
+      font-size: clamp(16px, 1.65vw, 18px);
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 360px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      background-color: #1c2520;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.24);
+    }
+
+    .visual-frame {
+      position: absolute;
+      inset: 11% 10%;
+      border: 1px solid rgba(216, 255, 86, 0.62);
+    }
+
+    .visual-frame::before {
+      position: absolute;
+      top: 14%;
+      right: 0;
+      bottom: 15%;
+      width: 42%;
+      border-left: 1px solid rgba(216, 255, 86, 0.5);
+      border-bottom: 1px solid rgba(216, 255, 86, 0.5);
+      content: '';
+    }
+
+    .visual-frame::after {
+      position: absolute;
+      top: 14%;
+      left: 13%;
+      width: 45%;
+      height: 49%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      content: '';
+    }
+
+    .visual-block {
+      position: absolute;
+      right: 13%;
+      bottom: 15%;
+      width: 28%;
+      height: 30%;
+      background: var(--accent);
+      opacity: 0.92;
+    }
+
+    .visual-block::before {
+      position: absolute;
+      top: -18px;
+      left: 12px;
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      content: '';
+    }
+
+    .visual-cross {
+      position: absolute;
+      top: 9%;
+      left: 9%;
+      width: 16px;
+      height: 16px;
+    }
+
+    .visual-cross::before,
+    .visual-cross::after {
+      position: absolute;
+      top: 7px;
+      left: 0;
+      width: 16px;
+      height: 1px;
+      background: var(--accent);
+      content: '';
+    }
+
+    .visual-cross::after {
+      transform: rotate(90deg);
+    }
+
+    .section-wrap {
+      width: min(100% - (var(--side) * 2), var(--content));
+      margin-inline: auto;
+    }
+
+    .services-section {
+      padding-block: clamp(82px, 10vw, 132px);
+      background: var(--paper);
+    }
+
+    .section-heading {
+      max-width: 630px;
+      margin-bottom: 42px;
+    }
+
+    .section-kicker {
+      margin-bottom: 12px;
+      color: #717a74;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2,
+    .trust-copy h2,
+    .contact-copy h2 {
+      margin-bottom: 13px;
+      font-size: clamp(34px, 4.2vw, 50px);
+      font-weight: 620;
+      letter-spacing: -0.055em;
+      line-height: 1.08;
+    }
+
+    .section-heading p {
+      max-width: 500px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .service-card {
+      min-height: 218px;
+      padding: 28px 27px 26px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      box-shadow: 0 4px 14px rgba(20, 26, 23, 0.025);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: #b9c1b8;
+      box-shadow: 0 16px 35px rgba(20, 26, 23, 0.08);
+    }
+
+    .service-icon {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 25px;
+      display: block;
+      border: 1px solid #bfc7be;
+    }
+
+    .service-icon::before {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--ink-soft);
+      content: '';
+    }
+
+    .service-icon::after {
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      content: '';
+    }
+
+    .service-card h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+      font-weight: 680;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+    }
+
+    .service-card p {
+      max-width: 290px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .trust-section {
+      padding-block: clamp(50px, 7vw, 78px);
+      color: var(--white);
+      background: var(--ink-soft);
+    }
+
+    .trust-inner {
+      width: min(100% - (var(--side) * 2), var(--content));
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .trust-copy .section-kicker {
+      color: #b8c2bb;
+    }
+
+    .trust-copy h2 {
+      margin-bottom: 0;
+      font-size: clamp(28px, 3vw, 38px);
+    }
+
+    .rating-panel {
+      min-width: 300px;
+      padding: 20px 25px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .rating-number {
+      color: var(--accent);
+      font-size: 50px;
+      font-weight: 650;
+      letter-spacing: -0.07em;
+      line-height: 1;
+    }
+
+    .rating-line {
+      margin: 0;
+      color: #e2e7e3;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .contact-section {
+      padding-block: clamp(82px, 10vw, 126px);
+      background: var(--white);
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.75fr);
+      align-items: start;
+      gap: clamp(50px, 9vw, 120px);
+    }
+
+    .contact-copy h2 {
+      max-width: 480px;
+      margin-bottom: 0;
+    }
+
+    .contact-details {
+      padding-top: 8px;
+    }
+
+    .detail-group {
+      padding-block: 0 22px;
+      margin-bottom: 23px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail-label {
+      margin-bottom: 8px;
+      display: block;
+      color: #717a74;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .detail-value,
+    .contact-details address {
+      color: var(--ink);
+      font-size: 17px;
+      font-style: normal;
+      font-weight: 550;
+      line-height: 1.55;
+    }
+
+    .detail-value:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    .contact-button {
+      margin-top: 2px;
+    }
+
+    .site-footer {
+      padding-block: 25px;
+      color: #c3cbc5;
+      background: var(--ink);
+    }
+
+    .footer-inner {
+      width: min(100% - (var(--side) * 2), var(--content));
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-name {
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .footer-note {
+      margin: 0;
+      color: #aeb8b1;
+      font-size: 12px;
+    }
+
+    .mobile-call-bar {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner {
+        min-height: auto;
+        grid-template-columns: minmax(0, 1fr) minmax(240px, 0.78fr);
+        gap: 36px;
+      }
+
+      .hero-visual {
+        min-height: 310px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-inner {
+        gap: 48px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      html {
+        scroll-padding-top: 78px;
+      }
+
+      body {
+        padding-bottom: 72px;
+      }
+
+      .header-inner {
+        min-height: 70px;
+      }
+
+      .site-nav {
+        display: none;
+      }
+
+      .header-right {
+        gap: 0;
+      }
+
+      .button--header {
+        min-height: 40px;
+        padding-inline: 13px;
+        font-size: 11px;
+      }
+
+      .hero-inner {
+        padding-block: 72px 64px;
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .hero-copy {
+        max-width: 570px;
+      }
+
+      .eyebrow {
+        margin-bottom: 18px;
+        font-size: 10px;
+      }
+
+      h1 {
+        margin-bottom: 19px;
+        font-size: clamp(42px, 11.5vw, 62px);
+      }
+
+      .hero-intro {
+        margin-bottom: 26px;
+      }
+
+      .hero-visual {
+        min-height: 270px;
+      }
+
+      .services-section {
+        padding-block: 75px;
+      }
+
+      .section-heading {
+        margin-bottom: 30px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+      }
+
+      .service-card {
+        min-height: auto;
+        padding: 23px;
+      }
+
+      .service-icon {
+        margin-bottom: 19px;
+      }
+
+      .trust-inner {
+        grid-template-columns: 1fr;
+        gap: 23px;
+      }
+
+      .rating-panel {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .contact-section {
+        padding-block: 74px;
+      }
+
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .contact-details {
+        padding-top: 0;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .mobile-call-bar {
+        position: fixed;
+        z-index: 30;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        min-height: 72px;
+        padding: 11px var(--side);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--ink);
+        box-shadow: 0 -8px 28px rgba(20, 26, 23, 0.16);
+      }
+
+      .mobile-call-bar .button {
+        width: 100%;
+        min-height: 49px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class='skip-link' href='#main'>Skip to content</a>
+
+  <header class='site-header'>
+    <div class='header-inner'>
+      <a class='brand' href='#main' aria-label='Combat Contracting home'>
+        <span class='brand-mark' aria-hidden='true'></span>
+        <span class='brand-copy'>
+          <span class='brand-name'>Combat Contracting</span>
+          <span class='brand-trade'>General Contractor</span>
+        </span>
+      </a>
+      <div class='header-right'>
+        <nav class='site-nav' aria-label='Main navigation'>
+          <a href='#services'>Services</a>
+          <a href='#contact'>Contact</a>
+        </nav>
+        <a class='button button--accent button--header' href='tel:+16144772501'>Call now <span class='button-arrow' aria-hidden='true'>→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id='main'>
+    <section class='hero' aria-labelledby='hero-title'>
+      <div class='hero-inner'>
+        <div class='hero-copy'>
+          <p class='eyebrow'><span class='eyebrow-mark' aria-hidden='true'></span>General contractor · Hilliard, Ohio</p>
+          <h1 id='hero-title'>Construction work planned properly,<br>from drawings to finished build.</h1>
+          <p class='hero-intro'>Combat Contracting is a general contractor in Hilliard, Ohio.</p>
+          <div class='hero-actions'>
+            <a class='button button--accent' href='tel:+16144772501'>Call now <span class='button-arrow' aria-hidden='true'>→</span></a>
+            <a class='button button--outline' href='#contact'>Contact details</a>
+          </div>
+        </div>
+        <div class='hero-visual' aria-hidden='true'>
+          <span class='visual-cross'></span>
+          <span class='visual-frame'></span>
+          <span class='visual-block'></span>
+        </div>
+      </div>
+    </section>
+
+    <section class='services-section' id='services' aria-labelledby='services-title'>
+      <div class='section-wrap'>
+        <div class='section-heading'>
+          <p class='section-kicker'>Services</p>
+          <h2 id='services-title'>A considered scope, from plans to site.</h2>
+          <p>Explore the services offered by Combat Contracting.</p>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'></span>
+            <h3>Residential construction</h3>
+            <p>Construction work for residential projects.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'></span>
+            <h3>Commercial construction</h3>
+            <p>Construction work for commercial projects.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'></span>
+            <h3>Engineering plans</h3>
+            <p>Engineering plans for construction projects.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'></span>
+            <h3>Architectural plans</h3>
+            <p>Architectural plans for construction projects.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'></span>
+            <h3>Site development</h3>
+            <p>Site development for construction projects.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'></span>
+            <h3>Free estimate requests</h3>
+            <p>Free estimate requests for construction projects.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='trust-section' aria-labelledby='trust-title'>
+      <div class='trust-inner'>
+        <div class='trust-copy'>
+          <p class='section-kicker'>Google reviews</p>
+          <h2 id='trust-title'>A rating at a glance.</h2>
+        </div>
+        <div class='rating-panel' aria-label='4.7 stars from 65 Google reviews'>
+          <span class='rating-number' aria-hidden='true'>4.7</span>
+          <p class='rating-line'>stars from 65 Google reviews</p>
+        </div>
+      </div>
+    </section>
+
+    <section class='contact-section' id='contact' aria-labelledby='contact-title'>
+      <div class='section-wrap contact-inner'>
+        <div class='contact-copy'>
+          <p class='section-kicker'>Contact</p>
+          <h2 id='contact-title'>Start with a conversation.</h2>
+        </div>
+        <div class='contact-details'>
+          <div class='detail-group'>
+            <span class='detail-label'>Phone</span>
+            <a class='detail-value' href='tel:+16144772501'>+1 614-477-2501</a>
+          </div>
+          <div class='detail-group'>
+            <span class='detail-label'>Address</span>
+            <address>4694 Cemetery Rd<br>Hilliard, OH 43026</address>
+          </div>
+          <a class='button button--accent contact-button' href='tel:+16144772501'>Call now <span class='button-arrow' aria-hidden='true'>→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class='site-footer'>
+    <div class='footer-inner'>
+      <span class='footer-name'>Combat Contracting</span>
+      <p class='footer-note'>Concept preview — not the live site</p>
+    </div>
+  </footer>
+
+  <div class='mobile-call-bar'>
+    <a class='button button--accent' href='tel:+16144772501'>Call Combat Contracting <span class='button-arrow' aria-hidden='true'>→</span></a>
+  </div>
+</body>
+</html>
