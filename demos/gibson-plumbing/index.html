@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12456b">
+  <title>Gibson Plumbing Co | San Antonio, TX</title>
+  <style>
+    :root {
+      --accent: #12456b;
+      --ink: #17242e;
+      --muted: #62717b;
+      --paper: #ffffff;
+      --soft: #f3f6f8;
+      --line: #dce4e9;
+      --shadow: 0 18px 48px rgba(21, 45, 61, 0.08);
+      --container: 1120px;
+      --radius: 18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible {
+      outline: 3px solid #8ab5d1;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    .container { width: min(calc(100% - 48px), var(--container)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      color: var(--accent);
+      background: #edf3f7;
+      border: 1px solid #d9e5ed;
+      border-radius: 13px;
+      flex: 0 0 auto;
+    }
+    .header-phone, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+    .header-phone:hover, .button-primary:hover { background: #0d3858; transform: translateY(-1px); }
+    .header-phone svg, .button svg { flex: 0 0 auto; }
+
+    .hero {
+      padding: clamp(66px, 9vw, 116px) 0 clamp(72px, 9vw, 112px);
+      overflow: hidden;
+      background: var(--soft);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+      align-items: center;
+      gap: clamp(36px, 7vw, 88px);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--accent); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 700px;
+      margin-bottom: 20px;
+      font-size: clamp(2.7rem, 6.3vw, 5rem);
+      line-height: 1.03;
+      letter-spacing: -0.065em;
+      font-weight: 760;
+    }
+    .hero-copy {
+      max-width: 520px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: clamp(1.04rem, 1.8vw, 1.2rem);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button-secondary {
+      color: var(--accent);
+      background: transparent;
+    }
+    .button-secondary:hover { color: #fff; background: var(--accent); transform: translateY(-1px); }
+
+    .hero-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 350px;
+      padding: 32px;
+      overflow: hidden;
+      border: 1px solid #d9e3e9;
+      border-radius: 28px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .hero-art::before, .hero-art::after {
+      position: absolute;
+      content: "";
+      width: 230px;
+      height: 230px;
+      border: 1px solid #e8eef2;
+      border-radius: 50%;
+    }
+    .hero-art::after { width: 300px; height: 300px; }
+    .pipe-illustration { position: relative; z-index: 1; width: min(100%, 290px); height: auto; }
+    .art-label {
+      position: absolute;
+      z-index: 2;
+      right: 22px;
+      bottom: 22px;
+      padding: 11px 15px;
+      color: var(--accent);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .section { padding: clamp(72px, 9vw, 108px) 0; }
+    .section-heading { max-width: 620px; margin-bottom: 36px; }
+    .section-kicker {
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin-bottom: 12px;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+    }
+    .section-intro { max-width: 560px; margin-bottom: 0; color: var(--muted); }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      min-height: 190px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: 0 6px 22px rgba(21, 45, 61, 0.035);
+    }
+    .service-number {
+      display: block;
+      margin-bottom: 25px;
+      color: var(--accent);
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+    .service-card h3 { margin-bottom: 7px; font-size: 1.08rem; letter-spacing: -0.02em; }
+    .service-card p { margin-bottom: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .trust-section { padding: 0 0 clamp(72px, 9vw, 108px); }
+    .trust-panel {
+      padding: clamp(30px, 5vw, 56px);
+      color: #fff;
+      background: var(--accent);
+      border-radius: 26px;
+    }
+    .trust-panel h2 { margin-bottom: 30px; font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+    .trust-item { padding: 0 24px; border-left: 1px solid rgba(255, 255, 255, 0.28); }
+    .trust-item:first-child { padding-left: 0; border-left: 0; }
+    .trust-item:last-child { padding-right: 0; }
+    .trust-label { display: block; margin-bottom: 5px; color: #c7d8e5; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .trust-item strong { font-size: clamp(1.05rem, 2vw, 1.3rem); letter-spacing: -0.02em; }
+
+    .contact-section { padding: 0 0 clamp(72px, 9vw, 108px); }
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 40px;
+      padding: clamp(28px, 5vw, 54px);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+    .contact-card h2 { margin-bottom: 14px; }
+    .contact-note { max-width: 450px; margin-bottom: 0; color: var(--muted); }
+    .contact-details { display: grid; gap: 22px; align-content: center; }
+    .detail-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    .detail-value { color: var(--ink); font-size: 1.05rem; font-weight: 700; text-decoration: none; }
+    .detail-value:hover { color: var(--accent); }
+
+    .site-footer { padding: 24px 0 28px; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 0.88rem; }
+    .footer-name { color: var(--ink); font-weight: 750; }
+    .footer-note { margin: 0; }
+    .mobile-call-bar { display: none; }
+
+    @media (max-width: 720px) {
+      html { scroll-padding-top: 76px; }
+      .container { width: min(calc(100% - 36px), var(--container)); }
+      .header-inner { min-height: 68px; }
+      .brand { gap: 9px; font-size: 0.93rem; }
+      .brand-mark { width: 38px; height: 38px; border-radius: 11px; }
+      .header-phone { min-height: 42px; padding-inline: 13px; font-size: 0.82rem; }
+      .header-phone .phone-label { display: none; }
+      .hero { padding-top: 64px; padding-bottom: 62px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      h1 { max-width: 560px; font-size: clamp(2.65rem, 12vw, 4.2rem); }
+      .hero-copy { margin-bottom: 24px; }
+      .hero-art { min-height: 280px; border-radius: 22px; }
+      .pipe-illustration { width: min(72%, 250px); }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .service-card { min-height: 185px; padding: 19px; }
+      .service-number { margin-bottom: 20px; }
+      .trust-grid { grid-template-columns: 1fr; gap: 21px; }
+      .trust-item, .trust-item:first-child, .trust-item:last-child { padding: 0; border: 0; }
+      .contact-card { grid-template-columns: 1fr; gap: 30px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .site-footer { padding-bottom: 100px; }
+      .mobile-call-bar {
+        position: fixed;
+        z-index: 20;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: block;
+        padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, 0.97);
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -8px 24px rgba(21, 45, 61, 0.08);
+        backdrop-filter: blur(12px);
+      }
+      .mobile-call-bar a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 48px;
+        color: #fff;
+        background: var(--accent);
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 750;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .button { width: 100%; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Gibson Plumbing Co home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 5v5a3 3 0 0 0 3 3h3v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2.5 5h3M8.5 19h3M10 10h4a3 3 0 0 0 3-3V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.5 5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Gibson Plumbing Co</span>
+      </a>
+      <a class="header-phone" href="tel:+12106616741" aria-label="Call Gibson Plumbing Co at (210) 661-6741">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7.2 3.5h2.1l1.2 4.2-1.8 1.4a15.1 15.1 0 0 0 6.2 6.2l1.4-1.8 4.2 1.2v2.1c0 1.1-.9 2-2 2C10.2 18.8 5.2 13.8 5.2 7.5c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="phone-label">Call</span>
+        <span>(210) 661-6741</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Gibson Plumbing Co · San Antonio, TX</p>
+          <h1 id="hero-title">Plumbing Services in San Antonio</h1>
+          <p class="hero-copy">Plumbing support for the repairs and service needs that come up around pipes, drains, fixtures, and more.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="tel:+12106616741">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.2 3.5h2.1l1.2 4.2-1.8 1.4a15.1 15.1 0 0 0 6.2 6.2l1.4-1.8 4.2 1.2v2.1c0 1.1-.9 2-2 2C10.2 18.8 5.2 13.8 5.2 7.5c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Call now
+            </a>
+            <a class="button button-secondary" href="#contact">Request an estimate</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Decorative plumbing pipe illustration">
+          <svg class="pipe-illustration" viewBox="0 0 300 250" fill="none" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M67 52v74a28 28 0 0 0 28 28h48a28 28 0 0 1 28 28v19" stroke="#12456b" stroke-width="18" stroke-linecap="round"/>
+            <path d="M67 52v74a28 28 0 0 0 28 28h48a28 28 0 0 1 28 28v19" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+            <path d="M48 52h38M152 201h38" stroke="#12456b" stroke-width="12" stroke-linecap="round"/>
+            <path d="M67 72v24M171 177v24" stroke="#83a4ba" stroke-width="4" stroke-linecap="round"/>
+            <path d="M208 79c0 15-11 25-24 25s-24-10-24-25c0-13 24-42 24-42s24 29 24 42Z" fill="#e8f0f5" stroke="#12456b" stroke-width="3"/>
+            <path d="M177 81c0 5 3 9 8 11" stroke="#12456b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="art-label">Plumbing · San Antonio</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Plumbing</p>
+          <h2 id="services-title">Common plumbing services</h2>
+          <p class="section-intro">A look at common plumbing repair and service needs.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <h3>Leak repair</h3>
+            <p>Tracing and repairing leaks in pipes and connected fixtures.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <h3>Drain cleaning</h3>
+            <p>Clearing obstructions and buildup from plumbing drains.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span>
+            <h3>Faucet &amp; fixture repair</h3>
+            <p>Addressing leaks, drips, and other fixture issues.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">04</span>
+            <h3>Toilet repair</h3>
+            <p>Repairing common toilet leaks, clogs, and running problems.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">05</span>
+            <h3>Water heater service</h3>
+            <p>Service for common water-heater concerns.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">06</span>
+            <h3>Pipe repair</h3>
+            <p>Repairing or replacing damaged plumbing pipe.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-section" aria-labelledby="essentials-title">
+      <div class="container">
+        <div class="trust-panel">
+          <h2 id="essentials-title">The essentials</h2>
+          <div class="trust-grid">
+            <div class="trust-item">
+              <span class="trust-label">Trade</span>
+              <strong>Plumbing</strong>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">City</span>
+              <strong>San Antonio, TX</strong>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Direct phone</span>
+              <strong>(210) 661-6741</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <p class="section-kicker">Contact</p>
+            <h2 id="contact-title">Request an estimate</h2>
+            <p class="contact-note">Call Gibson Plumbing Co to discuss your plumbing needs.</p>
+          </div>
+          <div class="contact-details">
+            <div>
+              <span class="detail-label">Phone</span>
+              <a class="detail-value" href="tel:+12106616741">(210) 661-6741</a>
+            </div>
+            <div>
+              <span class="detail-label">Address</span>
+              <span class="detail-value">5511 Dietrich Rd, San Antonio, TX 78219</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-name">Gibson Plumbing Co</span>
+      <p class="footer-note">Concept preview — not the live site</p>
+    </div>
+  </footer>
+
+  <div class="mobile-call-bar">
+    <a href="tel:+12106616741">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7.2 3.5h2.1l1.2 4.2-1.8 1.4a15.1 15.1 0 0 0 6.2 6.2l1.4-1.8 4.2 1.2v2.1c0 1.1-.9 2-2 2C10.2 18.8 5.2 13.8 5.2 7.5c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Call Gibson Plumbing Co · (210) 661-6741
+    </a>
+  </div>
+</body>
+</html>
