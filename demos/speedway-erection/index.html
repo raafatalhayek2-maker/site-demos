@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4f1">
+  <meta name="description" content="Steel erection and metal building contracting by Speedway Erection Service in San Antonio, TX.">
+  <title>Speedway Erection Service | Steel Erection &amp; Metal Building Contracting</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --accent: #7a2e12;
+      --ink: #24211f;
+      --muted: #68625e;
+      --paper: #f6f4f1;
+      --surface: #ffffff;
+      --line: #e5e0db;
+      --dark: #282421;
+      --container: 1120px;
+      --radius: 18px;
+      --shadow: 0 16px 42px rgba(36, 33, 31, 0.07);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(229, 224, 219, 0.9);
+      background: rgba(246, 244, 241, 0.94);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: block;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-left: auto;
+    }
+
+    .header-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 650;
+      transition: color 160ms ease;
+    }
+
+    .header-nav a:hover { color: var(--accent); }
+
+    .header-phone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 17px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .header-phone:hover,
+    .button-primary:hover,
+    .mobile-call:hover { background: #64240d; }
+
+    .header-phone:hover,
+    .button:hover { transform: translateY(-1px); }
+
+    .hero {
+      padding: clamp(66px, 9vw, 112px) 0 clamp(70px, 9vw, 116px);
+      overflow: hidden;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+      align-items: center;
+      gap: clamp(42px, 7vw, 92px);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 27px;
+      height: 2px;
+      background: var(--accent);
+      content: "";
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(2.7rem, 5.4vw, 5rem);
+      font-weight: 760;
+      letter-spacing: -0.065em;
+      line-height: 1.01;
+    }
+
+    .hero-copy {
+      max-width: 510px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.16rem);
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .button-secondary {
+      border-color: #d6d0ca;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .button-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 340px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background-color: #efede9;
+      background-image: linear-gradient(rgba(36, 33, 31, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(36, 33, 31, 0.045) 1px, transparent 1px);
+      background-size: 30px 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .frame-outline {
+      position: absolute;
+      inset: 17% 14% 14%;
+      border: 2px solid rgba(122, 46, 18, 0.68);
+      border-bottom-width: 3px;
+      transform: skewY(-8deg);
+    }
+
+    .frame-outline::before,
+    .frame-outline::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(122, 46, 18, 0.68);
+      content: "";
+    }
+
+    .frame-outline::before { left: 32%; }
+    .frame-outline::after { right: 32%; }
+
+    .frame-crossbar {
+      position: absolute;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: rgba(122, 46, 18, 0.68);
+    }
+
+    .frame-crossbar.one { top: 34%; }
+    .frame-crossbar.two { top: 68%; }
+
+    .frame-brace {
+      position: absolute;
+      top: 35%;
+      left: 4%;
+      width: 30%;
+      height: 2px;
+      background: rgba(122, 46, 18, 0.45);
+      transform: rotate(29deg);
+      transform-origin: left center;
+    }
+
+    .frame-brace.second {
+      top: 69%;
+      left: 33%;
+      width: 34%;
+      transform: rotate(-27deg);
+      transform-origin: left center;
+    }
+
+    .visual-base {
+      position: absolute;
+      right: 8%;
+      bottom: 11%;
+      left: 8%;
+      height: 2px;
+      background: rgba(36, 33, 31, 0.22);
+    }
+
+    .section { padding: clamp(70px, 8vw, 100px) 0; }
+
+    .section-heading {
+      max-width: 610px;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 3.7vw, 3.2rem);
+      font-weight: 740;
+      letter-spacing: -0.055em;
+      line-height: 1.12;
+    }
+
+    .section-intro {
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .services-section {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .service-card {
+      min-height: 190px;
+      padding: 25px 25px 27px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .service-card:hover {
+      border-color: #d0c4bb;
+      box-shadow: 0 12px 28px rgba(36, 33, 31, 0.055);
+      transform: translateY(-2px);
+    }
+
+    .service-number {
+      display: block;
+      margin-bottom: 21px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .service-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 730;
+      letter-spacing: -0.025em;
+      line-height: 1.35;
+    }
+
+    .service-card p {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .details-section { background: var(--paper); }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .detail-card {
+      min-height: 150px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .detail-label {
+      display: block;
+      margin-bottom: 15px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      margin: 0;
+      font-size: clamp(1rem, 1.55vw, 1.2rem);
+      font-weight: 720;
+      letter-spacing: -0.025em;
+      line-height: 1.45;
+    }
+
+    .contact-section {
+      padding: 16px 0 clamp(70px, 8vw, 100px);
+      scroll-margin-top: 100px;
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.72fr);
+      align-items: center;
+      gap: 48px;
+      padding: clamp(30px, 5vw, 58px);
+      border-radius: 24px;
+      background: var(--dark);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-panel .section-kicker { color: #d8a28e; }
+    .contact-panel h2 { max-width: 530px; }
+
+    .contact-copy {
+      margin: 14px 0 0;
+      color: #d1cbc6;
+      font-size: 15px;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 20px;
+      padding-left: 28px;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .contact-item-label {
+      display: block;
+      margin-bottom: 5px;
+      color: #c9c1bb;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .contact-item a,
+    .contact-item address {
+      color: #fff;
+      font-size: 15px;
+      font-style: normal;
+      font-weight: 650;
+      line-height: 1.6;
+      text-decoration: none;
+    }
+
+    .contact-item a:hover { text-decoration: underline; }
+
+    .site-footer {
+      padding: 23px 0;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-name {
+      color: var(--ink);
+      font-weight: 750;
+    }
+
+    .mobile-call-bar { display: none; }
+
+    @media (max-width: 719px) {
+      body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+      .container { width: min(var(--container), calc(100% - 36px)); }
+      .header-inner { min-height: 68px; gap: 10px; }
+      .brand { gap: 9px; font-size: 13px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .header-nav { display: none; }
+      .header-phone { min-height: 40px; padding: 0 12px; font-size: 12px; }
+      .hero { padding: 64px 0 72px; }
+      .hero-layout { grid-template-columns: 1fr; gap: 38px; }
+      .hero-visual { min-height: 250px; }
+      .hero-copy { margin-top: 19px; }
+      .hero-actions { margin-top: 26px; }
+      .button { min-height: 49px; padding-inline: 17px; font-size: 13px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .service-card { min-height: 185px; padding: 19px 17px 21px; }
+      .service-number { margin-bottom: 16px; }
+      .service-card h3 { font-size: 15px; }
+      .service-card p { font-size: 12px; }
+      .details-grid { grid-template-columns: 1fr; gap: 10px; }
+      .detail-card { min-height: 0; padding: 19px 20px; }
+      .detail-label { margin-bottom: 8px; }
+      .detail-value { font-size: 16px; }
+      .contact-section { padding: 4px 0 58px; scroll-margin-top: 82px; }
+      .contact-panel { grid-template-columns: 1fr; gap: 30px; padding: 30px 23px; border-radius: 20px; }
+      .contact-info { gap: 17px; padding: 20px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.18); border-left: 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .mobile-call-bar {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 30;
+        display: flex;
+        justify-content: center;
+        padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(229, 224, 219, 0.9);
+        background: rgba(246, 244, 241, 0.97);
+        backdrop-filter: blur(14px);
+      }
+      .mobile-call {
+        display: flex;
+        width: min(100%, 520px);
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 750;
+        text-decoration: none;
+        transition: background 160ms ease;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .brand { font-size: 12px; }
+      .header-phone { padding-inline: 10px; font-size: 11px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Speedway Erection Service home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="32" height="32" rx="9" fill="#7a2e12"/>
+          <path d="M12 29V11h5v18m6-18v18m-11-9h17m-17-5h17m-17 10h17" stroke="white" stroke-width="2" stroke-linecap="square"/>
+        </svg>
+        <span>Speedway Erection Service</span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="header-phone" href="tel:+17262321567" aria-label="Call Speedway Erection Service at (726) 232-1567">Call (726) 232-1567</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <p class="eyebrow">General contracting · San Antonio, TX</p>
+          <h1 id="hero-title">Steel Erection and Metal Building Contracting</h1>
+          <p class="hero-copy">Steel erection and metal building contracting.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="tel:+17262321567">Call now</a>
+            <a class="button button-secondary" href="#contact">Request an estimate</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="frame-outline">
+            <span class="frame-crossbar one"></span>
+            <span class="frame-crossbar two"></span>
+            <span class="frame-brace"></span>
+            <span class="frame-brace second"></span>
+          </div>
+          <span class="visual-base"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Services</p>
+          <h2 id="services-title">Steel and metal building work</h2>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <h3>Structural steel erection</h3>
+            <p>Assembly and placement of structural steel members.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <h3>Metal building erection</h3>
+            <p>Assembly of metal building frames and components.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span>
+            <h3>Steel framing</h3>
+            <p>Installation of steel framing for building projects.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">04</span>
+            <h3>Roof panel installation</h3>
+            <p>Placement of metal roof panels on a building.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">05</span>
+            <h3>Wall panel installation</h3>
+            <p>Placement of metal wall panels as part of a building.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">06</span>
+            <h3>Purlins and girts</h3>
+            <p>Installation of secondary framing members that support roof and wall panels.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section details-section" aria-labelledby="details-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">At a glance</p>
+          <h2 id="details-title">Trade, location, direct contact</h2>
+        </div>
+        <div class="details-grid">
+          <article class="detail-card">
+            <span class="detail-label">Trade</span>
+            <p class="detail-value">Steel erection and metal building contracting</p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-label">Location</span>
+            <p class="detail-value">San Antonio, TX</p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-label">Direct phone line</span>
+            <p class="detail-value">(726) 232-1567</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <p class="section-kicker">Contact</p>
+            <h2 id="contact-title">Request an estimate</h2>
+            <p class="contact-copy">Call Speedway Erection Service to discuss an estimate.</p>
+          </div>
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="contact-item-label">Phone</span>
+              <a href="tel:+17262321567">(726) 232-1567</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item-label">Address</span>
+              <address>7135 Eckhert Rd, San Antonio, TX 78238</address>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-name">Speedway Erection Service</span>
+      <span>Concept preview — not the live site</span>
+    </div>
+  </footer>
+
+  <div class="mobile-call-bar">
+    <a class="mobile-call" href="tel:+17262321567" aria-label="Call Speedway Erection Service at (726) 232-1567">Call Speedway Erection Service · (726) 232-1567</a>
+  </div>
+</body>
+</html>
