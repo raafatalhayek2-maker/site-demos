@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='description' content='MJ Septic LLC — septic service and repair in San Antonio, TX.'>
+  <title>MJ Septic LLC | Septic Service and Repair</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --accent: #0f5c4a;
+      --accent-dark: #0a4034;
+      --ink: #172520;
+      --muted: #5d6a64;
+      --paper: #f5f7f3;
+      --surface: #ffffff;
+      --line: #dfe6e0;
+      --soft: #eaf1eb;
+      --shadow: 0 18px 50px rgba(23, 37, 32, .08);
+      --container: 1120px;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #72b9a1; outline-offset: 4px; border-radius: 5px; }
+    .container { width: min(var(--container), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      background: rgba(245, 247, 243, .92);
+      border-bottom: 1px solid rgba(223, 230, 224, .9);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-size: 1.04rem; font-weight: 760; letter-spacing: -.035em; white-space: nowrap; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--accent); box-shadow: 0 5px 14px rgba(15, 92, 74, .2); }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .main-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); margin-left: auto; }
+    .main-nav a { color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: none; transition: color .2s ease; }
+    .main-nav a:hover { color: var(--accent); }
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 9px; padding: 0 21px; border: 1px solid transparent; border-radius: 999px; font: inherit; font-size: .93rem; font-weight: 700; text-decoration: none; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 18px rgba(15, 92, 74, .17); }
+    .button-primary:hover { background: var(--accent-dark); }
+    .button-outline { color: var(--accent); border-color: #b8cec3; background: rgba(255, 255, 255, .56); }
+    .button-outline:hover { border-color: var(--accent); background: #fff; }
+    .header-call { min-height: 44px; padding-inline: 17px; font-size: .85rem; white-space: nowrap; }
+    .call-short { display: none; }
+    .hero { padding: clamp(68px, 9vw, 116px) 0 clamp(76px, 9vw, 116px); overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(340px, .8fr); align-items: center; gap: clamp(42px, 8vw, 104px); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; color: var(--accent); font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--accent); }
+    h1 { max-width: 700px; margin: 0; font-size: clamp(2.8rem, 6.1vw, 5.25rem); line-height: 1.02; letter-spacing: -.075em; font-weight: 760; }
+    .hero-copy { max-width: 520px; margin: 24px 0 0; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.12rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 33px; }
+    .hero-art {
+      position: relative;
+      min-height: 410px;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(27px, 4vw, 43px);
+      overflow: hidden;
+      border: 1px solid #dce7de;
+      border-radius: 34px;
+      background: linear-gradient(145deg, #eaf2ec 0%, #dce9df 58%, #d2e2d8 100%);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+    .hero-art::before, .hero-art::after { content: ''; position: absolute; z-index: -1; border: 1px solid rgba(15, 92, 74, .16); border-radius: 50%; }
+    .hero-art::before { width: 330px; height: 330px; top: -77px; right: -55px; }
+    .hero-art::after { width: 245px; height: 245px; top: -35px; right: -13px; }
+    .art-orbit { position: absolute; width: 132px; height: 132px; top: 54px; right: 76px; border: 1px solid rgba(15, 92, 74, .25); border-radius: 50%; }
+    .art-orbit::before, .art-orbit::after { content: ''; position: absolute; border-radius: 50%; background: var(--accent); }
+    .art-orbit::before { width: 11px; height: 11px; top: 17px; right: 22px; }
+    .art-orbit::after { width: 7px; height: 7px; bottom: 7px; left: 34px; opacity: .62; }
+    .art-panel { width: 100%; padding: 25px 27px; border: 1px solid rgba(255, 255, 255, .78); border-radius: 20px; background: rgba(255, 255, 255, .76); box-shadow: 0 12px 30px rgba(23, 37, 32, .07); backdrop-filter: blur(8px); }
+    .art-label { margin: 0 0 12px; color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .art-panel strong { display: block; font-size: clamp(1.35rem, 2.5vw, 1.8rem); line-height: 1.2; letter-spacing: -.04em; }
+    .art-panel p { margin: 9px 0 0; color: var(--muted); font-size: .95rem; }
+    .section { padding: clamp(72px, 9vw, 108px) 0; }
+    .section-heading { max-width: 660px; margin-bottom: 38px; }
+    .section-kicker { margin: 0 0 12px; color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; letter-spacing: -.06em; }
+    .section-intro { margin: 15px 0 0; color: var(--muted); font-size: 1rem; }
+    .services { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .service-card { min-height: 194px; padding: 25px 24px; border: 1px solid var(--line); border-radius: 18px; background: #fff; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .service-card:hover { transform: translateY(-3px); border-color: #bfd1c5; box-shadow: 0 12px 26px rgba(23, 37, 32, .06); }
+    .service-symbol { width: 35px; height: 35px; display: grid; place-items: center; margin-bottom: 18px; border-radius: 11px; background: var(--soft); color: var(--accent); font-size: .84rem; font-weight: 800; }
+    .service-card h3 { margin: 0; font-size: 1.08rem; line-height: 1.3; letter-spacing: -.025em; }
+    .service-card p { margin: 9px 0 0; color: var(--muted); font-size: .91rem; line-height: 1.55; }
+    .trust-section { padding: 38px 0; background: var(--accent); color: #fff; }
+    .trust-inner { display: grid; grid-template-columns: .7fr repeat(3, 1fr); align-items: center; gap: 24px; }
+    .trust-title { margin: 0; color: rgba(255, 255, 255, .72); font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .trust-item { min-height: 58px; padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, .25); }
+    .trust-item span { display: block; margin-bottom: 4px; color: rgba(255, 255, 255, .7); font-size: .75rem; }
+    .trust-item strong { font-size: .98rem; font-weight: 700; }
+    .contact-section { padding: clamp(76px, 9vw, 112px) 0; }
+    .contact-card { display: grid; grid-template-columns: 1fr .8fr; gap: 42px; align-items: center; padding: clamp(30px, 5vw, 58px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .contact-card h2 { max-width: 520px; }
+    .contact-card .section-intro { max-width: 480px; }
+    .contact-details { display: grid; gap: 16px; padding: 24px; border-radius: 17px; background: var(--paper); }
+    .detail-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .detail-value { font-size: 1.1rem; font-weight: 700; text-decoration: none; }
+    .detail-value:hover { color: var(--accent); }
+    .site-footer { padding: 25px 0 30px; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .84rem; }
+    .footer-name { color: var(--ink); font-weight: 750; }
+    .footer-note { margin: 0; }
+    .mobile-call-bar { display: none; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(290px, .8fr); gap: 38px; }
+      .hero-art { min-height: 360px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-inner { grid-template-columns: repeat(3, 1fr); }
+      .trust-title { grid-column: 1 / -1; }
+    }
+    @media (max-width: 719px) {
+      .container { width: min(var(--container), calc(100% - 36px)); }
+      .header-inner { min-height: 68px; gap: 12px; }
+      .brand { gap: 9px; font-size: .96rem; }
+      .brand-mark { width: 35px; height: 35px; border-radius: 11px; }
+      .main-nav { display: none; }
+      .header-call { min-height: 41px; padding-inline: 15px; }
+      .call-full { display: none; }
+      .call-short { display: inline; }
+      .hero { padding: 67px 0 76px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 37px; }
+      .eyebrow { margin-bottom: 17px; font-size: .69rem; }
+      h1 { font-size: clamp(2.75rem, 11vw, 4.35rem); }
+      .hero-copy { margin-top: 19px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; margin-top: 27px; }
+      .hero-actions .button { width: 100%; }
+      .hero-art { min-height: 300px; border-radius: 27px; }
+      .art-orbit { top: 40px; right: 62px; }
+      .art-panel { padding: 21px; }
+      .section { padding: 68px 0; }
+      .section-heading { margin-bottom: 27px; }
+      .service-grid { grid-template-columns: 1fr; gap: 11px; }
+      .service-card { min-height: unset; padding: 21px; }
+      .service-symbol { margin-bottom: 13px; }
+      .trust-section { padding: 30px 0; }
+      .trust-inner { grid-template-columns: 1fr; gap: 18px; }
+      .trust-title { grid-column: auto; }
+      .trust-item { min-height: auto; padding: 0 0 0 14px; }
+      .contact-section { padding: 68px 0 82px; }
+      .contact-card { grid-template-columns: 1fr; gap: 28px; padding: 26px 21px; }
+      .contact-details { padding: 20px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .mobile-call-bar { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: block; padding: 11px 18px calc(11px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(223, 230, 224, .9); background: rgba(255, 255, 255, .96); box-shadow: 0 -8px 24px rgba(23, 37, 32, .08); backdrop-filter: blur(12px); }
+      .mobile-call-bar .button { width: min(100%, 520px); min-height: 48px; margin-inline: auto; }
+      body { padding-bottom: calc(73px + env(safe-area-inset-bottom)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class='site-header'>
+    <div class='container header-inner'>
+      <a class='brand' href='#top' aria-label='MJ Septic LLC home'>
+        <span class='brand-mark' aria-hidden='true'>
+          <svg viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <path d='M16 4.5C13.1 8.8 7.8 14.1 7.8 19.1a8.2 8.2 0 0 0 16.4 0C24.2 14.1 18.9 8.8 16 4.5Z' stroke='white' stroke-width='2' stroke-linejoin='round'/>
+            <path d='M12 20.2c.2 2.1 1.7 3.5 3.8 3.8' stroke='white' stroke-width='2' stroke-linecap='round'/>
+          </svg>
+        </span>
+        <span>MJ Septic LLC</span>
+      </a>
+      <nav class='main-nav' aria-label='Main navigation'>
+        <a href='#services'>Services</a>
+        <a href='#details'>At a glance</a>
+        <a href='#contact'>Contact</a>
+      </nav>
+      <a class='button button-primary header-call' href='tel:+18446814465' aria-label='Call MJ Septic LLC at (844) 681-4465'>
+        <span class='call-full'>Call (844) 681-4465</span><span class='call-short'>Call now</span>
+      </a>
+    </div>
+  </header>
+
+  <main id='top'>
+    <section class='hero' aria-labelledby='hero-title'>
+      <div class='container hero-grid'>
+        <div>
+          <p class='eyebrow'>Septic service &amp; repair · San Antonio, TX</p>
+          <h1 id='hero-title'>Septic Service and Repair in San Antonio</h1>
+          <p class='hero-copy'>MJ Septic LLC provides septic service and repair in San Antonio, TX.</p>
+          <div class='hero-actions'>
+            <a class='button button-primary' href='tel:+18446814465'>Call now <span aria-hidden='true'>↗</span></a>
+            <a class='button button-outline' href='#contact'>Request an estimate <span aria-hidden='true'>→</span></a>
+          </div>
+        </div>
+        <div class='hero-art' aria-label='Septic service and repair in San Antonio, Texas'>
+          <span class='art-orbit' aria-hidden='true'></span>
+          <div class='art-panel'>
+            <p class='art-label'>MJ Septic LLC</p>
+            <strong>Septic service<br>&amp; repair</strong>
+            <p>San Antonio, TX</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='section services' id='services' aria-labelledby='services-title'>
+      <div class='container'>
+        <div class='section-heading'>
+          <p class='section-kicker'>Services</p>
+          <h2 id='services-title'>Septic service and repair</h2>
+          <p class='section-intro'>Common areas of septic system service and repair.</p>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'>
+            <span class='service-symbol' aria-hidden='true'>01</span>
+            <h3>Septic system inspections</h3>
+            <p>A review of system condition and observable concerns.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-symbol' aria-hidden='true'>02</span>
+            <h3>Septic tank pumping</h3>
+            <p>Removal of accumulated solids from a septic tank.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-symbol' aria-hidden='true'>03</span>
+            <h3>Septic repairs</h3>
+            <p>Repair work for septic system issues and components.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-symbol' aria-hidden='true'>04</span>
+            <h3>Drain field service</h3>
+            <p>Assessment of drain field concerns related to a septic system.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-symbol' aria-hidden='true'>05</span>
+            <h3>Septic troubleshooting</h3>
+            <p>Looking into symptoms affecting septic system operation.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-symbol' aria-hidden='true'>06</span>
+            <h3>Septic maintenance</h3>
+            <p>Routine attention to septic system condition and function.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='trust-section' id='details' aria-labelledby='details-title'>
+      <div class='container trust-inner'>
+        <h2 class='trust-title' id='details-title'>At a glance</h2>
+        <div class='trust-item'><span>Trade</span><strong>Septic service &amp; repair</strong></div>
+        <div class='trust-item'><span>City</span><strong>San Antonio, TX</strong></div>
+        <div class='trust-item'><span>Direct phone</span><strong>(844) 681-4465</strong></div>
+      </div>
+    </section>
+
+    <section class='contact-section' id='contact' aria-labelledby='contact-title'>
+      <div class='container'>
+        <div class='contact-card'>
+          <div>
+            <p class='section-kicker'>Contact</p>
+            <h2 id='contact-title'>Contact MJ Septic LLC</h2>
+            <p class='section-intro'>For septic service and repair, call MJ Septic LLC.</p>
+          </div>
+          <div class='contact-details'>
+            <div>
+              <span class='detail-label'>Phone</span>
+              <a class='detail-value' href='tel:+18446814465'>(844) 681-4465</a>
+            </div>
+            <div>
+              <span class='detail-label'>City</span>
+              <span class='detail-value'>San Antonio, TX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class='site-footer'>
+    <div class='container footer-inner'>
+      <span class='footer-name'>MJ Septic LLC</span>
+      <p class='footer-note'>Concept preview — not the live site</p>
+    </div>
+  </footer>
+
+  <div class='mobile-call-bar'>
+    <a class='button button-primary' href='tel:+18446814465' aria-label='Call MJ Septic LLC at (844) 681-4465'>Call MJ Septic LLC · (844) 681-4465</a>
+  </div>
+</body>
+</html>
