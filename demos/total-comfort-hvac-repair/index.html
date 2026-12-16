@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8' />
+  <meta name='viewport' content='width=device-width, initial-scale=1' />
+  <meta name='description' content='Heating and air conditioning repair in Downingtown, PA and surrounding communities from Total Comfort HVAC Repair.' />
+  <title>Total Comfort HVAC Repair | Downingtown, PA</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18332b;
+      --ink-soft: #39534a;
+      --muted: #697a73;
+      --green: #246348;
+      --green-dark: #173d30;
+      --lime: #d5f18b;
+      --paper: #f5f7f2;
+      --white: #ffffff;
+      --line: #dfe7df;
+      --shadow: 0 22px 60px rgba(24, 51, 43, 0.12);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      z-index: 100;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .skip-link:focus { top: 12px; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(24, 51, 43, 0.08);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+    }
+    .header-inner {
+      width: min(1200px, calc(100% - 48px));
+      min-height: 78px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 760;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+    .brand-mark {
+      position: relative;
+      display: grid;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 13px;
+      background: var(--green);
+    }
+    .brand-mark::before,
+    .brand-mark::after {
+      position: absolute;
+      content: '';
+      display: block;
+      border: 2px solid var(--lime);
+      border-radius: 8px;
+      transform: rotate(45deg);
+    }
+    .brand-mark::before { width: 15px; height: 15px; }
+    .brand-mark::after { width: 6px; height: 6px; background: var(--green); }
+    .desktop-nav { display: flex; align-items: center; gap: 30px; margin-left: auto; }
+    .desktop-nav a {
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+    .desktop-nav a:hover { color: var(--green); }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 740;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+    .button:hover { background: var(--green-dark); box-shadow: 0 8px 20px rgba(23, 61, 48, 0.17); transform: translateY(-1px); }
+    .button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid #9fcf69;
+      outline-offset: 3px;
+    }
+    .header-call { min-height: 44px; padding: 0 18px; font-size: 13px; }
+    .phone-mark { font-size: 17px; line-height: 1; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .hero::before {
+      position: absolute;
+      top: -260px;
+      right: -210px;
+      width: 620px;
+      height: 620px;
+      border: 1px solid rgba(36, 99, 72, 0.08);
+      border-radius: 50%;
+      content: '';
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      width: min(1200px, calc(100% - 48px));
+      min-height: 590px;
+      margin: 0 auto;
+      padding: 82px 0 88px;
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      align-items: center;
+      gap: clamp(38px, 7vw, 90px);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 23px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 24px; height: 2px; background: var(--green); content: ''; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 650px;
+      margin-bottom: 22px;
+      font-size: clamp(44px, 6.1vw, 75px);
+      font-weight: 750;
+      letter-spacing: -0.067em;
+      line-height: 0.99;
+    }
+    .hero-copy {
+      max-width: 530px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.72;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button-outline {
+      border-color: #cbd8ce;
+      background: transparent;
+      color: var(--ink);
+    }
+    .button-outline:hover { border-color: var(--green); background: rgba(255, 255, 255, 0.72); color: var(--green-dark); }
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 30px 0 0;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .note-dot { width: 8px; height: 8px; border-radius: 50%; background: #81ae63; }
+
+    .visual-panel {
+      position: relative;
+      min-height: 410px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 82% 15%, rgba(213, 241, 139, 0.48), transparent 25%),
+        radial-gradient(circle at 13% 91%, rgba(145, 190, 154, 0.32), transparent 33%),
+        linear-gradient(145deg, #dce9db 0%, #edf2e8 48%, #c9dfce 100%);
+      box-shadow: var(--shadow);
+    }
+    .visual-panel::before {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(36, 99, 72, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(36, 99, 72, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      content: '';
+      mask-image: linear-gradient(135deg, black, transparent 82%);
+    }
+    .visual-orbit {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border: 1px solid rgba(36, 99, 72, 0.19);
+      border-radius: 50%;
+    }
+    .visual-orbit::before,
+    .visual-orbit::after {
+      position: absolute;
+      content: '';
+      border: 1px solid rgba(36, 99, 72, 0.13);
+      border-radius: 50%;
+    }
+    .visual-orbit::before { inset: 26px; }
+    .visual-orbit::after { inset: 53px; }
+    .device {
+      position: relative;
+      z-index: 1;
+      width: 190px;
+      height: 245px;
+      padding: 21px 17px;
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      border-radius: 28px;
+      background: linear-gradient(145deg, #fbfcf9, #e8eee7);
+      box-shadow: 0 22px 45px rgba(31, 71, 53, 0.17), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .device-slot { width: 28px; height: 4px; margin: 0 auto 21px; border-radius: 4px; background: #c7d4c9; }
+    .device-screen {
+      height: 164px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #d6e0d6;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #f5f8f3, #e9f0e7);
+    }
+    .device-dial {
+      position: relative;
+      width: 105px;
+      height: 105px;
+      display: grid;
+      place-items: center;
+      border: 7px solid #d9e5d8;
+      border-right-color: var(--green);
+      border-bottom-color: #8eb77d;
+      border-radius: 50%;
+      transform: rotate(-35deg);
+    }
+    .device-dial::before {
+      width: 44px;
+      height: 44px;
+      border: 1px solid #bfd1c0;
+      border-radius: 50%;
+      background: #f9fbf7;
+      content: '';
+    }
+    .visual-top, .visual-bottom {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      color: var(--green-dark);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+    .visual-top { top: 27px; left: 29px; right: 29px; }
+    .visual-bottom { right: 29px; bottom: 27px; left: 29px; }
+    .visual-bottom span:last-child { color: #587468; }
+    .visual-chip {
+      position: absolute;
+      right: 24px;
+      bottom: 78px;
+      z-index: 3;
+      padding: 10px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.83);
+      color: var(--green-dark);
+      font-size: 10px;
+      font-weight: 780;
+      letter-spacing: 0.1em;
+      box-shadow: 0 8px 20px rgba(24, 51, 43, 0.08);
+    }
+
+    .section-wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+    .services-section { padding: 104px 0 112px; }
+    .section-heading { max-width: 650px; margin-bottom: 38px; }
+    .section-kicker {
+      margin-bottom: 13px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin-bottom: 13px;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 730;
+      letter-spacing: -0.055em;
+      line-height: 1.08;
+    }
+    .section-intro { margin-bottom: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .service-card {
+      min-height: 126px;
+      padding: 25px 24px;
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+    .service-card:hover { border-color: #b8cfbd; box-shadow: 0 14px 32px rgba(24, 51, 43, 0.07); transform: translateY(-2px); }
+    .service-icon {
+      width: 37px;
+      height: 37px;
+      flex: 0 0 37px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #d7e5d8;
+      border-radius: 12px;
+      background: #f1f6ef;
+    }
+    .service-icon::before { width: 9px; height: 9px; border: 2px solid var(--green); border-radius: 50%; content: ''; }
+    .service-card h3 { margin: 0; font-size: 16px; font-weight: 690; letter-spacing: -0.025em; line-height: 1.35; }
+
+    .rating-section {
+      position: relative;
+      overflow: hidden;
+      padding: 79px 0;
+      background: var(--green-dark);
+      color: var(--white);
+    }
+    .rating-section::after {
+      position: absolute;
+      top: -230px;
+      right: 3%;
+      width: 570px;
+      height: 570px;
+      border: 1px solid rgba(213, 241, 139, 0.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 45px rgba(213, 241, 139, 0.025), 0 0 0 90px rgba(213, 241, 139, 0.02);
+      content: '';
+      pointer-events: none;
+    }
+    .rating-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1200px, calc(100% - 48px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .rating-label { margin-bottom: 12px; color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .rating-inner h2 { max-width: 520px; margin: 0; color: var(--white); font-size: clamp(31px, 4vw, 46px); }
+    .rating-display { min-width: 265px; text-align: right; }
+    .stars { display: block; margin-bottom: 4px; color: var(--lime); font-size: 23px; letter-spacing: 0.16em; }
+    .rating-number { margin: 0; font-size: 56px; font-weight: 760; letter-spacing: -0.065em; line-height: 1; }
+    .rating-number span { color: #bfd0c4; font-size: 21px; font-weight: 520; letter-spacing: -0.02em; }
+    .review-count { margin: 10px 0 0; color: #d7e2d9; font-size: 14px; }
+
+    .contact-section { padding: 106px 0 112px; background: var(--paper); }
+    .contact-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(42px, 8vw, 105px); align-items: start; }
+    .contact-copy h2 { max-width: 430px; }
+    .contact-copy > p:not(.section-kicker) { max-width: 430px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .contact-details { display: grid; gap: 24px; margin-top: 34px; }
+    .detail-label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    .detail-value, address {
+      color: var(--ink);
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 650;
+      line-height: 1.6;
+      text-decoration: none;
+    }
+    .detail-value a { text-decoration: none; }
+    .detail-value a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .form-card {
+      padding: clamp(26px, 4vw, 42px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--white);
+      box-shadow: 0 18px 55px rgba(24, 51, 43, 0.07);
+    }
+    .form-card h3 { margin-bottom: 8px; font-size: 23px; font-weight: 730; letter-spacing: -0.04em; }
+    .form-note { margin-bottom: 25px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .field { margin-bottom: 17px; }
+    .field label { display: block; margin-bottom: 7px; color: var(--ink-soft); font-size: 13px; font-weight: 680; }
+    .field input, .field textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid #d8e1d9;
+      border-radius: 11px;
+      background: #fcfdfb;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .field textarea { min-height: 94px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #84928a; }
+    .preview-button { width: 100%; margin-top: 2px; border: 0; cursor: not-allowed; opacity: 0.66; }
+    .preview-caption { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
+
+    .site-footer { padding: 26px 0; background: #102b21; color: #eaf1ea; }
+    .footer-inner {
+      width: min(1200px, calc(100% - 48px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 12px;
+    }
+    .footer-name { font-weight: 700; letter-spacing: -0.01em; }
+    .footer-note { color: #bdcbbf; }
+    .mobile-call { display: none; }
+
+    @media (max-width: 900px) {
+      .hero-inner { min-height: auto; grid-template-columns: 1fr 0.88fr; gap: 32px; padding: 68px 0 74px; }
+      .visual-panel { min-height: 360px; }
+      .visual-orbit { width: 290px; height: 290px; }
+      .device { transform: scale(0.88); }
+      .visual-chip { right: 13px; bottom: 65px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .header-inner, .section-wrap, .rating-inner, .footer-inner { width: min(100% - 36px, 560px); }
+      .header-inner { min-height: 70px; gap: 12px; }
+      .brand { gap: 9px; font-size: 13px; }
+      .brand-mark { width: 36px; height: 36px; flex-basis: 36px; border-radius: 12px; }
+      .desktop-nav { display: none; }
+      .header-call { min-height: 41px; padding: 0 14px; font-size: 12px; }
+      .hero-inner { width: min(100% - 36px, 560px); grid-template-columns: 1fr; gap: 38px; padding: 62px 0 58px; }
+      h1 { max-width: 560px; font-size: clamp(43px, 11vw, 65px); }
+      .hero-copy { font-size: 16px; }
+      .visual-panel { min-height: 350px; }
+      .services-section { padding: 76px 0 82px; }
+      .section-heading { margin-bottom: 28px; }
+      .service-grid { gap: 11px; }
+      .service-card { min-height: 112px; padding: 18px 15px; gap: 12px; }
+      .service-card h3 { font-size: 14px; }
+      .service-icon { width: 32px; height: 32px; flex-basis: 32px; }
+      .rating-section { padding: 64px 0; }
+      .rating-inner { align-items: flex-start; flex-direction: column; gap: 27px; }
+      .rating-display { min-width: 0; text-align: left; }
+      .rating-inner h2 { font-size: 35px; }
+      .rating-number { font-size: 49px; }
+      .contact-section { padding: 76px 0 82px; }
+      .contact-layout { grid-template-columns: 1fr; gap: 38px; }
+      .contact-details { margin-top: 26px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .mobile-call {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 40;
+        display: block;
+        padding: 10px 18px max(10px, env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(24, 51, 43, 0.12);
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(14px);
+      }
+      .mobile-call a { width: min(100%, 560px); min-height: 50px; margin: 0 auto; }
+      body { padding-bottom: 75px; }
+    }
+    @media (max-width: 420px) {
+      .header-inner, .section-wrap, .rating-inner, .footer-inner, .hero-inner { width: calc(100% - 30px); }
+      .brand { max-width: 190px; }
+      .header-call { padding: 0 11px; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .visual-panel { min-height: 315px; }
+      .visual-orbit { width: 260px; height: 260px; }
+      .visual-top { top: 21px; right: 19px; left: 19px; font-size: 8px; }
+      .visual-bottom { right: 19px; bottom: 21px; left: 19px; font-size: 8px; }
+      .device { transform: scale(0.78); }
+      .visual-chip { right: 12px; bottom: 61px; padding: 8px 10px; font-size: 8px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 82px; padding: 16px 18px; }
+      .service-card h3 { font-size: 15px; }
+      .footer-inner { width: calc(100% - 30px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class='skip-link' href='#main'>Skip to content</a>
+  <header class='site-header'>
+    <div class='header-inner'>
+      <a class='brand' href='#top' aria-label='Total Comfort HVAC Repair home'>
+        <span class='brand-mark' aria-hidden='true'></span>
+        <span>Total Comfort<br />HVAC Repair</span>
+      </a>
+      <nav class='desktop-nav' aria-label='Main navigation'>
+        <a href='#services'>Services</a>
+        <a href='#rating'>Google rating</a>
+        <a href='#contact'>Contact</a>
+      </nav>
+      <a class='button header-call' href='tel:+14846006004'><span class='phone-mark' aria-hidden='true'>↗</span> Call (484) 600-6004</a>
+    </div>
+  </header>
+
+  <main id='main'>
+    <section class='hero' id='top' aria-labelledby='hero-title'>
+      <div class='hero-inner'>
+        <div class='hero-content'>
+          <p class='eyebrow'>Heating &amp; air conditioning repair</p>
+          <h1 id='hero-title'>Heating and cooling repair starts here.</h1>
+          <p class='hero-copy'>Total Comfort HVAC Repair handles heating and air conditioning repair in Downingtown, PA and surrounding communities.</p>
+          <div class='hero-actions'>
+            <a class='button' href='tel:+14846006004'><span class='phone-mark' aria-hidden='true'>↗</span> Call (484) 600-6004</a>
+            <a class='button button-outline' href='#contact'>Request an estimate <span aria-hidden='true'>↓</span></a>
+          </div>
+          <p class='hero-note'><span class='note-dot' aria-hidden='true'></span>Serving Downingtown, PA and surrounding communities</p>
+        </div>
+        <div class='visual-panel' role='img' aria-label='Abstract thermostat illustration with heating and air conditioning labels'>
+          <div class='visual-orbit' aria-hidden='true'></div>
+          <div class='visual-top' aria-hidden='true'><span>HEATING</span><span>AIR CONDITIONING</span></div>
+          <div class='device' aria-hidden='true'>
+            <div class='device-slot'></div>
+            <div class='device-screen'><div class='device-dial'></div></div>
+          </div>
+          <div class='visual-chip' aria-hidden='true'>DOWNINGTOWN, PA</div>
+          <div class='visual-bottom' aria-hidden='true'><span>HVAC REPAIR</span><span>COMFORT</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class='services-section' id='services' aria-labelledby='services-title'>
+      <div class='section-wrap'>
+        <div class='section-heading'>
+          <p class='section-kicker'>Services</p>
+          <h2 id='services-title'>HVAC repair services</h2>
+          <p class='section-intro'>Heating and air conditioning repair for Downingtown, PA and surrounding communities.</p>
+        </div>
+        <ul class='service-grid'>
+          <li><article class='service-card'><span class='service-icon' aria-hidden='true'></span><h3>Air conditioning repair</h3></article></li>
+          <li><article class='service-card'><span class='service-icon' aria-hidden='true'></span><h3>Heating repair</h3></article></li>
+          <li><article class='service-card'><span class='service-icon' aria-hidden='true'></span><h3>System replacement</h3></article></li>
+          <li><article class='service-card'><span class='service-icon' aria-hidden='true'></span><h3>Routine maintenance</h3></article></li>
+          <li><article class='service-card'><span class='service-icon' aria-hidden='true'></span><h3>Emergency HVAC service</h3></article></li>
+          <li><article class='service-card'><span class='service-icon' aria-hidden='true'></span><h3>Thermostat and controls</h3></article></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class='rating-section' id='rating' aria-labelledby='rating-title'>
+      <div class='rating-inner'>
+        <div>
+          <p class='rating-label'>Google rating</p>
+          <h2 id='rating-title'>A clear measure, from Google reviews.</h2>
+        </div>
+        <div class='rating-display'>
+          <span class='stars' aria-hidden='true'>★★★★★</span>
+          <p class='rating-number'>4.9 <span>out of 5</span></p>
+          <p class='review-count'>160 Google reviews</p>
+        </div>
+      </div>
+    </section>
+
+    <section class='contact-section' id='contact' aria-labelledby='contact-title'>
+      <div class='section-wrap contact-layout'>
+        <div class='contact-copy'>
+          <p class='section-kicker'>Contact</p>
+          <h2 id='contact-title'>Talk with Total Comfort HVAC Repair</h2>
+          <p>Call or find the address in Downingtown, PA. Service area: Downingtown, PA and surrounding communities.</p>
+          <div class='contact-details'>
+            <div>
+              <span class='detail-label'>Phone</span>
+              <div class='detail-value'><a href='tel:+14846006004'>(484) 600-6004</a></div>
+            </div>
+            <div>
+              <span class='detail-label'>Address</span>
+              <address>150 PA-282<br />Downingtown, PA 19335</address>
+            </div>
+          </div>
+        </div>
+        <div class='form-card'>
+          <h3>Request an estimate</h3>
+          <p class='form-note'>Estimate-request form preview only. This form does not send.</p>
+          <form aria-label='Estimate request form preview'>
+            <div class='field'>
+              <label for='name'>Name</label>
+              <input id='name' name='name' type='text' autocomplete='name' />
+            </div>
+            <div class='field'>
+              <label for='phone'>Phone</label>
+              <input id='phone' name='phone' type='tel' autocomplete='tel' />
+            </div>
+            <div class='field'>
+              <label for='details'>What needs repair?</label>
+              <textarea id='details' name='details' rows='3'></textarea>
+            </div>
+            <button class='button preview-button' type='button' disabled='disabled'>Preview only</button>
+            <p class='preview-caption'>This preview does not submit or send your information.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class='site-footer'>
+    <div class='footer-inner'>
+      <span class='footer-name'>Total Comfort HVAC Repair</span>
+      <span class='footer-note'>Concept preview — not the live site</span>
+    </div>
+  </footer>
+
+  <aside class='mobile-call' aria-label='Call Total Comfort HVAC Repair'>
+    <a class='button' href='tel:+14846006004'><span class='phone-mark' aria-hidden='true'>↗</span> Call (484) 600-6004</a>
+  </aside>
+</body>
+</html>
