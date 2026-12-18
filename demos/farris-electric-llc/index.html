@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='description' content='Farris Electric LLC offers electrical services in Glendale, AZ. Call +1 602-681-7774 or request a quote.'>
+  <title>Farris Electric LLC | Electrical Services in Glendale, AZ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14202c;
+      --slate: #202e3d;
+      --slate-deep: #121d29;
+      --slate-soft: #334354;
+      --muted: #687583;
+      --line: #dfe5e9;
+      --paper: #ffffff;
+      --wash: #f5f7f8;
+      --yellow: #e9f33b;
+      --yellow-dark: #d8e62c;
+      --radius: 20px;
+      --shadow: 0 20px 55px rgba(15, 28, 41, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      padding: 0 0 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      z-index: 20;
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--yellow);
+    }
+    .skip-link:focus { top: 12px; }
+    .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgba(20, 32, 44, .08);
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      color: var(--ink);
+      background: var(--yellow);
+    }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .brand-name { font-size: 15px; font-weight: 760; letter-spacing: -.035em; line-height: 1.2; }
+    .brand-trade { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+    .header-call {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 13px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .header-call:hover { border-color: var(--yellow-dark); background: #fbfce9; transform: translateY(-1px); }
+    .header-call svg { width: 17px; height: 17px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--paper);
+      background: radial-gradient(ellipse at 78% 8%, rgba(84, 107, 126, .45), transparent 34%), linear-gradient(130deg, var(--slate-deep), var(--slate) 70%, #26394a);
+    }
+    .hero::before, .hero::after { position: absolute; content: ''; pointer-events: none; }
+    .hero::before {
+      width: 500px;
+      height: 500px;
+      right: -245px;
+      bottom: -335px;
+      border: 1px solid rgba(233, 243, 59, .18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(233, 243, 59, .035), 0 0 0 86px rgba(233, 243, 59, .025);
+    }
+    .hero::after {
+      width: 270px;
+      height: 270px;
+      top: -200px;
+      left: 42%;
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 50%;
+    }
+    .hero-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: 44px;
+      padding-block: 74px 78px;
+    }
+    .hero-copy { max-width: 650px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 760;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); content: ''; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 720px;
+      margin-bottom: 20px;
+      font-size: clamp(42px, 7vw, 76px);
+      font-weight: 760;
+      letter-spacing: -.065em;
+      line-height: .99;
+    }
+    .hero-lede { max-width: 540px; margin-bottom: 30px; color: #d2dbe2; font-size: clamp(16px, 2vw, 19px); line-height: 1.65; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 760;
+      text-align: center;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button svg { width: 18px; height: 18px; }
+    .button-primary { color: var(--ink); background: var(--yellow); }
+    .button-primary:hover { background: var(--yellow-dark); }
+    .button-secondary { border-color: rgba(255, 255, 255, .28); color: var(--paper); background: rgba(255, 255, 255, .04); }
+    .button-secondary:hover { border-color: rgba(255, 255, 255, .65); background: rgba(255, 255, 255, .10); }
+    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 25px; color: #b9c5ce; font-size: 13px; }
+    .hero-note-mark { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid rgba(233, 243, 59, .42); border-radius: 50%; color: var(--yellow); font-size: 12px; }
+    .hero-art { position: relative; display: none; min-height: 390px; align-items: center; justify-content: center; }
+    .art-orbit { position: absolute; width: 330px; height: 330px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 50%; }
+    .art-orbit::before, .art-orbit::after { position: absolute; border: 1px solid rgba(255, 255, 255, .09); border-radius: 50%; content: ''; }
+    .art-orbit::before { inset: 27px; }
+    .art-orbit::after { inset: 61px; border-color: rgba(233, 243, 59, .17); }
+    .art-core {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 164px;
+      height: 164px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .17);
+      border-radius: 43px;
+      color: var(--ink);
+      background: linear-gradient(145deg, #f3f875, var(--yellow));
+      box-shadow: 0 22px 70px rgba(0, 0, 0, .25), 0 0 65px rgba(233, 243, 59, .14);
+      transform: rotate(-7deg);
+    }
+    .art-core svg { width: 72px; height: 72px; transform: rotate(7deg); }
+    .art-chip {
+      position: absolute;
+      z-index: 2;
+      padding: 9px 13px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 999px;
+      color: #e4ebef;
+      background: rgba(20, 32, 44, .7);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .chip-one { top: 43px; left: 21px; }
+    .chip-two { top: 108px; right: 1px; }
+    .chip-three { right: 28px; bottom: 38px; }
+    .section { padding-block: 88px; }
+    .section-heading { max-width: 690px; margin-bottom: 36px; }
+    .section-kicker { margin-bottom: 11px; color: #647280; font-size: 11px; font-weight: 760; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin-bottom: 13px; font-size: clamp(30px, 4.5vw, 46px); font-weight: 740; letter-spacing: -.055em; line-height: 1.08; }
+    .section-intro { max-width: 600px; margin-bottom: 0; color: var(--muted); font-size: 16px; }
+    .services { background: var(--paper); }
+    .service-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .service-card {
+      min-height: 190px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .service-card:hover { border-color: #cad3da; box-shadow: 0 14px 35px rgba(18, 29, 41, .07); transform: translateY(-3px); }
+    .service-icon { display: grid; width: 42px; height: 42px; margin-bottom: 20px; place-items: center; border-radius: 13px; color: var(--ink); background: #f0f3d0; }
+    .service-icon svg { width: 21px; height: 21px; }
+    .service-card h3 { margin-bottom: 7px; font-size: 17px; font-weight: 730; letter-spacing: -.025em; line-height: 1.3; }
+    .service-card p { margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .trust {
+      position: relative;
+      overflow: hidden;
+      color: var(--paper);
+      background: var(--slate-deep);
+    }
+    .trust::after { position: absolute; top: -150px; right: -120px; width: 380px; height: 380px; border: 1px solid rgba(233, 243, 59, .15); border-radius: 50%; box-shadow: 0 0 0 35px rgba(233, 243, 59, .025), 0 0 0 76px rgba(233, 243, 59, .02); content: ''; }
+    .trust-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; align-items: center; gap: 30px; }
+    .trust .section-kicker { color: var(--yellow); }
+    .trust h2 { max-width: 520px; margin-bottom: 0; }
+    .rating-card {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      width: fit-content;
+      padding: 23px 27px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .055);
+    }
+    .rating-number { color: var(--yellow); font-size: 57px; font-weight: 760; letter-spacing: -.07em; line-height: 1; }
+    .rating-details { padding-left: 21px; border-left: 1px solid rgba(255, 255, 255, .19); }
+    .rating-stars { margin-bottom: 4px; color: var(--yellow); font-size: 16px; letter-spacing: .13em; line-height: 1; }
+    .rating-copy { margin: 0; color: #e1e7eb; font-size: 13px; line-height: 1.55; }
+    .contact { background: var(--wash); }
+    .contact-layout { display: grid; grid-template-columns: 1fr; gap: 34px; align-items: start; }
+    .contact-copy { max-width: 460px; }
+    .contact-copy .section-intro { margin-bottom: 28px; }
+    .contact-list { display: grid; gap: 17px; }
+    .contact-item { display: grid; grid-template-columns: 42px 1fr; align-items: start; gap: 13px; }
+    .contact-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 13px; color: var(--ink); background: var(--paper); }
+    .contact-icon svg { width: 19px; height: 19px; }
+    .contact-label { display: block; margin: 1px 0 3px; color: var(--muted); font-size: 10px; font-weight: 760; letter-spacing: .13em; text-transform: uppercase; }
+    .contact-value { color: var(--ink); font-size: 15px; font-weight: 650; line-height: 1.55; text-decoration: none; }
+    .contact-value:hover { text-decoration: underline; text-decoration-color: var(--yellow-dark); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    address.contact-value { font-style: normal; }
+    .quote-card { padding: 27px; border: 1px solid #e4e8eb; border-radius: 22px; background: var(--paper); box-shadow: var(--shadow); }
+    .quote-card h3 { margin-bottom: 6px; font-size: 22px; font-weight: 740; letter-spacing: -.04em; }
+    .quote-card > p { margin-bottom: 21px; color: var(--muted); font-size: 13px; }
+    .field { display: grid; gap: 7px; margin-bottom: 15px; }
+    .field label { color: #394754; font-size: 12px; font-weight: 700; }
+    .field input, .field textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid #d8e0e5;
+      border-radius: 11px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .field textarea { min-height: 112px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #99a4ad; }
+    .field input:focus, .field textarea:focus { border-color: #aab726; box-shadow: 0 0 0 3px rgba(233, 243, 59, .22); }
+    .form-submit { width: 100%; margin-top: 2px; border: 0; cursor: pointer; color: var(--ink); background: var(--yellow); }
+    .form-submit:hover { background: var(--yellow-dark); }
+    .form-note { margin: 12px 0 0; color: #74808b; font-size: 11px; line-height: 1.5; }
+    .site-footer { padding-block: 24px; color: #d8e0e6; background: #0e1822; }
+    .footer-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; font-size: 12px; }
+    .footer-name { color: var(--paper); font-weight: 720; }
+    .footer-label { color: #aeb9c2; }
+    .mobile-call-bar { display: none; }
+    :focus-visible { outline: 3px solid #b6c51e; outline-offset: 3px; }
+    @media (min-width: 700px) {
+      .container { width: min(1160px, calc(100% - 64px)); }
+      .hero-layout { grid-template-columns: 1.12fr .88fr; gap: 30px; padding-block: 94px 100px; }
+      .hero-art { display: flex; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .trust-inner { grid-template-columns: 1fr auto; gap: 40px; }
+      .contact-layout { grid-template-columns: .88fr 1.12fr; gap: 70px; }
+      .quote-card { padding: 34px; }
+      .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    @media (min-width: 980px) {
+      .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .service-card { min-height: 204px; padding: 27px; }
+    }
+    @media (max-width: 699px) {
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+      .header-inner { min-height: 68px; }
+      .brand-mark { width: 36px; height: 36px; border-radius: 11px; }
+      .brand-name { font-size: 14px; }
+      .brand-trade { font-size: 10px; }
+      .header-call { min-height: 42px; padding-inline: 12px; font-size: 12px; }
+      .header-call .call-full { display: none; }
+      .hero-layout { padding-block: 66px 61px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; max-width: 360px; }
+      .hero-actions .button { width: 100%; }
+      .hero-note { margin-top: 22px; }
+      .section { padding-block: 68px; }
+      .section-heading { margin-bottom: 27px; }
+      .service-card { min-height: 0; padding: 22px; }
+      .service-icon { margin-bottom: 16px; }
+      .trust-inner { gap: 24px; }
+      .rating-card { padding: 19px 22px; }
+      .rating-number { font-size: 49px; }
+      .contact-layout { gap: 29px; }
+      .quote-card { padding: 23px; }
+      .footer-inner { align-items: center; text-align: center; }
+      .mobile-call-bar {
+        position: fixed;
+        z-index: 12;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: block;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(255, 255, 255, .12);
+        background: rgba(18, 29, 41, .97);
+        backdrop-filter: blur(12px);
+      }
+      .mobile-call-button {
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 999px;
+        color: var(--ink);
+        background: var(--yellow);
+        font-size: 14px;
+        font-weight: 780;
+        text-decoration: none;
+      }
+      .mobile-call-button svg { width: 18px; height: 18px; }
+      .mobile-call-button:active { background: var(--yellow-dark); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class='skip-link' href='#main'>Skip to content</a>
+  <header class='site-header'>
+    <div class='container header-inner'>
+      <a class='brand' href='#top' aria-label='Farris Electric LLC home'>
+        <span class='brand-mark' aria-hidden='true'>
+          <svg viewBox='0 0 24 24' fill='none'><path d='M13.3 2.5 5.9 13h5.3l-.5 8.5L18.2 11h-5.4l.5-8.5Z' fill='currentColor'/></svg>
+        </span>
+        <span class='brand-name'>Farris Electric LLC<span class='brand-trade'>Electrical</span></span>
+      </a>
+      <a class='header-call' href='tel:+16026817774' aria-label='Call Farris Electric LLC at +1 602-681-7774'>
+        <svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M7 3.5h3l1.4 4-2 1.7a15.1 15.1 0 0 0 5.4 5.4l1.7-2 4 1.4v3c0 1-.8 1.8-1.8 1.8A15.2 15.2 0 0 1 5.2 5.3c0-1 .8-1.8 1.8-1.8Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>
+        <span class='call-full'>+1 602-681-7774</span><span class='call-short'>Call</span>
+      </a>
+    </div>
+  </header>
+  <main id='main'>
+    <section class='hero' id='top' aria-labelledby='hero-title'>
+      <div class='container hero-layout'>
+        <div class='hero-copy'>
+          <p class='eyebrow'>Electrical services · Glendale, AZ</p>
+          <h1 id='hero-title'>Bring clarity to your next electrical project.</h1>
+          <p class='hero-lede'>Electrical services in Glendale, AZ, for repairs, upgrades, wiring and lighting.</p>
+          <div class='hero-actions'>
+            <a class='button button-primary' href='tel:+16026817774'>
+              <svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M7 3.5h3l1.4 4-2 1.7a15.1 15.1 0 0 0 5.4 5.4l1.7-2 4 1.4v3c0 1-.8 1.8-1.8 1.8A15.2 15.2 0 0 1 5.2 5.3c0-1 .8-1.8 1.8-1.8Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>
+              Call +1 602-681-7774
+            </a>
+            <a class='button button-secondary' href='#contact'>Request a quote <span aria-hidden='true'>↗</span></a>
+          </div>
+          <div class='hero-note'><span class='hero-note-mark' aria-hidden='true'>✦</span><span>Farris Electric LLC · Glendale, AZ</span></div>
+        </div>
+        <div class='hero-art' aria-hidden='true'>
+          <div class='art-orbit'></div>
+          <span class='art-chip chip-one'>Repair</span>
+          <span class='art-chip chip-two'>Install</span>
+          <span class='art-chip chip-three'>Upgrade</span>
+          <div class='art-core'>
+            <svg viewBox='0 0 80 80' fill='none'><path d='M45 8 20 43h19l-3 29 25-37H42l3-27Z' fill='currentColor'/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='section services' id='services' aria-labelledby='services-title'>
+      <div class='container'>
+        <div class='section-heading'>
+          <p class='section-kicker'>Electrical services</p>
+          <h2 id='services-title'>A clear place to start.</h2>
+          <p class='section-intro'>Explore electrical service categories for residential needs, from repairs to upgrades and installations.</p>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M12 3v3m0 12v3M4.2 7.5l2.6 1.5m10.4 6 2.6 1.5M4.2 16.5l2.6-1.5m10.4-6 2.6-1.5M12 8.2l1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4L12 8.2Z' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+            <h3>Residential electrical repair</h3>
+            <p>Repairs for residential electrical issues and everyday needs.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><rect x='5' y='3.5' width='14' height='17' rx='2' stroke='currentColor' stroke-width='1.7'/><path d='M9 7.5h2v3H9zm4 0h2v3h-2zM9 13.5h2v3H9zm4 0h2v3h-2z' fill='currentColor'/></svg></span>
+            <h3>Panel upgrades</h3>
+            <p>Panel upgrade work for changing electrical needs.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M4 6h5v5H4zm11 7h5v5h-5zM9 8.5h3.5a2.5 2.5 0 0 1 2.5 2.5v2' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/><circle cx='14.5' cy='13' r='1' fill='currentColor'/></svg></span>
+            <h3>Wiring and rewiring</h3>
+            <p>Electrical wiring and rewiring for residential spaces.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M9 17h6m-5 3h4m-2-18a6 6 0 0 0-3.8 10.6c.8.7 1.3 1.4 1.5 2.4h4.6c.2-1 .7-1.7 1.5-2.4A6 6 0 0 0 12 2Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+            <h3>Lighting installation</h3>
+            <p>Installation for interior and exterior lighting.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><rect x='5' y='3' width='14' height='18' rx='2' stroke='currentColor' stroke-width='1.7'/><path d='M9 8v2m6-2v2m-6 4v2m6-2v2' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span>
+            <h3>Outlet and switch repair</h3>
+            <p>Help with outlets and switches that need attention.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='m12 3 8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round'/><path d='m8.5 12 2.2 2.2 4.8-5' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+            <h3>Electrical inspections</h3>
+            <p>Electrical inspection services for residential systems.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='section trust' aria-labelledby='trust-title'>
+      <div class='container trust-inner'>
+        <div>
+          <p class='section-kicker'>Google rating</p>
+          <h2 id='trust-title'>Farris Electric LLC on Google.</h2>
+        </div>
+        <div class='rating-card' aria-label='4.9 stars from 116 Google reviews'>
+          <span class='rating-number'>4.9</span>
+          <div class='rating-details'>
+            <div class='rating-stars' aria-hidden='true'>★★★★★</div>
+            <p class='rating-copy'>4.9 stars<br>116 Google reviews</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='section contact' id='contact' aria-labelledby='contact-title'>
+      <div class='container contact-layout'>
+        <div class='contact-copy'>
+          <p class='section-kicker'>Contact</p>
+          <h2 id='contact-title'>Talk through your electrical needs.</h2>
+          <p class='section-intro'>Call Farris Electric LLC or use the quote-request form to outline what you need.</p>
+          <div class='contact-list'>
+            <div class='contact-item'>
+              <span class='contact-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M7 3.5h3l1.4 4-2 1.7a15.1 15.1 0 0 0 5.4 5.4l1.7-2 4 1.4v3c0 1-.8 1.8-1.8 1.8A15.2 15.2 0 0 1 5.2 5.3c0-1 .8-1.8 1.8-1.8Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+              <div><span class='contact-label'>Phone</span><a class='contact-value' href='tel:+16026817774'>+1 602-681-7774</a></div>
+            </div>
+            <div class='contact-item'>
+              <span class='contact-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round'/><circle cx='12' cy='10' r='2.5' stroke='currentColor' stroke-width='1.7'/></svg></span>
+              <div><span class='contact-label'>Address</span><address class='contact-value'>19232 N 43rd Dr<br>Glendale, AZ 85308</address></div>
+            </div>
+          </div>
+        </div>
+        <div class='quote-card'>
+          <h3>Request a quote</h3>
+          <p>Share a few details about your electrical project.</p>
+          <form aria-label='Quote request form'>
+            <div class='field'>
+              <label for='name'>Name</label>
+              <input id='name' name='name' type='text' autocomplete='name' placeholder='Your name'>
+            </div>
+            <div class='field'>
+              <label for='phone'>Phone</label>
+              <input id='phone' name='phone' type='tel' autocomplete='tel' placeholder='Your phone number'>
+            </div>
+            <div class='field'>
+              <label for='message'>Message</label>
+              <textarea id='message' name='message' placeholder='What electrical work are you looking for?'></textarea>
+            </div>
+            <button class='button form-submit' type='button'>Request a quote <span aria-hidden='true'>↗</span></button>
+            <p class='form-note'>This concept form is for display only and does not send a message.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class='mobile-call-bar'>
+    <a class='mobile-call-button' href='tel:+16026817774' aria-label='Call Farris Electric LLC at +1 602-681-7774'>
+      <svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M7 3.5h3l1.4 4-2 1.7a15.1 15.1 0 0 0 5.4 5.4l1.7-2 4 1.4v3c0 1-.8 1.8-1.8 1.8A15.2 15.2 0 0 1 5.2 5.3c0-1 .8-1.8 1.8-1.8Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>
+      Call +1 602-681-7774
+    </a>
+  </div>
+  <footer class='site-footer'>
+    <div class='container footer-inner'>
+      <span class='footer-name'>Farris Electric LLC</span>
+      <span class='footer-label'>Concept preview — not the live site</span>
+    </div>
+  </footer>
+</body>
+</html>
