@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='description' content='Landscaping and hardscaping in Conroe, Texas. Greenscape Innovations LLC.'>
+  <title>Greenscape Innovations LLC | Conroe, TX</title>
+  <style>
+    :root{--ink:#19332a;--forest:#173c30;--muted:#5b6b63;--paper:#f6f6f0;--white:#fff;--line:#e0e6dd;--accent:#c8ed70;--sage:#e9efe5;--shadow:0 22px 60px rgba(23,60,48,.12);--radius:22px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:96px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:5px}
+    .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+    .site-header{position:sticky;top:0;z-index:20;background:rgba(246,246,240,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(25,51,42,.08)}
+    .header-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:13px;min-width:0}
+    .brand-mark{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:14px;background:var(--forest);color:var(--accent)}
+    .brand-mark svg{width:25px;height:25px}
+    .brand-name{display:block;font-size:15px;font-weight:760;line-height:1.25;letter-spacing:-.02em}
+    .brand-city{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.2}
+    .header-call{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--forest);color:var(--white);text-decoration:none;font-size:14px;font-weight:700;transition:transform .2s ease,background .2s ease}
+    .header-call:hover{background:#235441;transform:translateY(-2px)}
+    .header-call svg{width:17px;height:17px}
+    .hero{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:58px;padding-top:72px;padding-bottom:90px}
+    .eyebrow{margin:0 0 18px;color:#506c5d;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    h1,h2,h3,p{margin-top:0}
+    h1{max-width:620px;margin-bottom:22px;font-size:clamp(42px,5.5vw,70px);line-height:1.04;letter-spacing:-.055em;font-weight:760}
+    .hero-copy>p:not(.eyebrow){max-width:540px;margin-bottom:30px;color:var(--muted);font-size:17px;line-height:1.75}
+    .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 21px;border:1px solid transparent;border-radius:999px;text-decoration:none;font-size:14px;font-weight:750;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+    .button:hover{transform:translateY(-2px)}
+    .button-primary{background:var(--accent);color:var(--ink);box-shadow:0 8px 20px rgba(117,148,45,.12)}
+    .button-primary:hover{box-shadow:0 12px 24px rgba(117,148,45,.2)}
+    .button-secondary{border-color:#cbd5ca;background:transparent;color:var(--ink)}
+    .button-secondary:hover{background:#fff}
+    .button svg{width:17px;height:17px}
+    .hero-art{position:relative;min-width:0}
+    .scene-frame{overflow:hidden;position:relative;aspect-ratio:1.13;border:1px solid rgba(25,51,42,.08);border-radius:30px;background:#e9efe5;box-shadow:var(--shadow)}
+    .scene-frame svg{display:block;width:100%;height:100%}
+    .scene-note{position:absolute;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid rgba(25,51,42,.08);border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.12em}
+    .scene-dot{width:9px;height:9px;border-radius:50%;background:#94bf37}
+    .art-orbit{position:absolute;z-index:-1;top:-22px;right:-22px;width:120px;height:120px;border:1px solid #d8e2d5;border-radius:50%}
+    .section{padding:88px 0}
+    .services-section{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .section-heading{max-width:660px;margin-bottom:36px}
+    .section-heading .eyebrow{margin-bottom:12px}
+    h2{margin-bottom:12px;font-size:clamp(32px,4vw,46px);line-height:1.12;letter-spacing:-.045em;font-weight:740}
+    .section-heading>p:last-child{margin:0;color:var(--muted);font-size:16px}
+    .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .service-card{min-height:220px;padding:25px 24px 23px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+    .service-card:hover{transform:translateY(-4px);border-color:#cbd9c9;box-shadow:0 14px 36px rgba(23,60,48,.08)}
+    .service-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .service-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:15px;background:var(--sage);color:var(--forest)}
+    .service-icon svg{width:25px;height:25px}
+    .service-number{color:#94a196;font-size:12px;font-weight:750;letter-spacing:.12em}
+    .service-card h3{margin-bottom:8px;font-size:19px;line-height:1.25;letter-spacing:-.025em}
+    .service-card p{max-width:320px;margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+    .trust-section{padding:74px 0;background:var(--forest);color:#fff}
+    .trust-inner{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:44px}
+    .trust-section .eyebrow{margin-bottom:11px;color:var(--accent)}
+    .trust-section h2{max-width:460px;margin:0;font-size:clamp(30px,4vw,42px)}
+    .trust-metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .metric{min-height:126px;padding:22px 24px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:rgba(255,255,255,.055)}
+    .metric strong{display:block;margin-bottom:7px;color:var(--accent);font-size:38px;line-height:1;letter-spacing:-.05em}
+    .metric strong span{font-size:19px;letter-spacing:0;color:#d4e0d7}
+    .metric p{margin:0;color:#e0e9e2;font-size:14px}
+    .contact-section{padding:88px 0}
+    .contact-panel{display:grid;grid-template-columns:1fr .82fr;gap:50px;align-items:center;padding:clamp(28px,5vw,58px);border:1px solid var(--line);border-radius:30px;background:#fff;box-shadow:0 18px 45px rgba(23,60,48,.06)}
+    .contact-panel .eyebrow{margin-bottom:12px}
+    .contact-panel h2{margin-bottom:12px}
+    .contact-intro{max-width:480px;margin:0;color:var(--muted);font-size:16px}
+    .contact-details{display:grid;gap:20px;padding-left:26px;border-left:1px solid var(--line)}
+    .detail-label{display:block;margin-bottom:5px;color:#77867d;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .contact-details a,.contact-details address{color:var(--ink);font-size:17px;font-weight:680;line-height:1.55;text-decoration:none;font-style:normal}
+    .contact-details a:hover{text-decoration:underline;text-decoration-color:#8daf41;text-underline-offset:4px}
+    .site-footer{padding:24px 0 28px;border-top:1px solid var(--line)}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .footer-brand{font-size:13px;font-weight:750}
+    .footer-note{margin:0;color:var(--muted);font-size:12px}
+    .mobile-call-bar{display:none}
+    @media (max-width:850px){.hero{grid-template-columns:1fr 1fr;gap:32px;padding-top:58px;padding-bottom:72px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trust-inner{gap:28px}.contact-panel{gap:32px}}
+    @media (max-width:640px){.wrap{width:min(100% - 36px,520px)}.header-inner{min-height:70px}.brand-mark{width:38px;height:38px}.brand-name{font-size:14px}.header-call{min-height:42px;padding:0 13px;font-size:13px}.header-call svg{display:none}.hero{grid-template-columns:1fr;gap:36px;padding-top:48px;padding-bottom:62px}h1{font-size:clamp(42px,12vw,58px)}.hero-copy>p:not(.eyebrow){font-size:16px}.scene-frame{aspect-ratio:1.1;border-radius:24px}.art-orbit{right:-10px}.section{padding:66px 0}.section-heading{margin-bottom:27px}.service-grid{grid-template-columns:1fr;gap:12px}.service-card{min-height:0;padding:21px}.service-top{margin-bottom:20px}.service-card p{max-width:460px}.trust-section{padding:60px 0}.trust-inner{grid-template-columns:1fr;gap:26px}.trust-metrics{gap:10px}.metric{min-height:112px;padding:19px}.metric strong{font-size:34px}.contact-section{padding:64px 0 76px}.contact-panel{grid-template-columns:1fr;gap:27px;padding:28px 23px;border-radius:24px}.contact-details{gap:17px;padding-left:17px}.contact-details a,.contact-details address{font-size:16px}.footer-inner{align-items:flex-start;flex-direction:column;gap:5px}.site-footer{padding-bottom:24px}.mobile-call-bar{position:fixed;z-index:30;right:0;bottom:0;left:0;display:block;padding:10px 18px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(25,51,42,.1);background:rgba(246,246,240,.96);backdrop-filter:blur(14px)}.mobile-call-bar a{display:flex;min-height:50px;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:var(--forest);color:#fff;text-decoration:none;font-size:15px;font-weight:750}.mobile-call-bar svg{width:18px;height:18px}body{padding-bottom:76px}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class='site-header'>
+    <div class='wrap header-inner'>
+      <div class='brand' aria-label='Greenscape Innovations LLC, Conroe, Texas'>
+        <span class='brand-mark' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M4 18.5c3.8-1.3 5.5-4.3 6.2-9.2 3.8 1.2 6.1 3.8 5.8 7.2-.2 2.5-2.3 4-5.1 4H4v-2Z' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round'/><path d='M7 17c2.4-2.2 4.3-4 7.4-5.7M13.3 20.5h6.2' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/></svg></span>
+        <span><span class='brand-name'>Greenscape Innovations LLC</span><span class='brand-city'>Conroe, TX</span></span>
+      </div>
+      <a class='header-call' href='tel:+19362715001' aria-label='Call Greenscape Innovations LLC at +1 936-271-5001'><svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M7 3.5h3l1.4 4-2 1.7a15 15 0 0 0 5.4 5.4l1.7-2 4 1.4v3c0 1.1-.9 2-2 2C10.5 19 5 13.5 5 6.5c0-1.7.5-3 2-3Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>Call us</a>
+    </div>
+  </header>
+  <main>
+    <section class='wrap hero' aria-labelledby='hero-title'>
+      <div class='hero-copy'>
+        <p class='eyebrow'>Landscaping &amp; hardscaping · Conroe, TX</p>
+        <h1 id='hero-title'>Landscaping and hardscaping, thoughtfully designed.</h1>
+        <p>Greenscape Innovations LLC designs and installs hardscaped outdoor spaces, alongside fencing, drainage solutions, sprinkler systems, landscape lighting and landscape design in Conroe, Texas.</p>
+        <div class='hero-actions'>
+          <a class='button button-primary' href='tel:+19362715001' aria-label='Call +1 936-271-5001'><svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M7 3.5h3l1.4 4-2 1.7a15 15 0 0 0 5.4 5.4l1.7-2 4 1.4v3c0 1.1-.9 2-2 2C10.5 19 5 13.5 5 6.5c0-1.7.5-3 2-3Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>Call +1 936-271-5001</a>
+          <a class='button button-secondary' href='#contact'>Get in touch</a>
+        </div>
+      </div>
+      <div class='hero-art'>
+        <span class='art-orbit' aria-hidden='true'></span>
+        <div class='scene-frame'>
+          <svg viewBox='0 0 760 650' role='img' aria-label='Illustration of a landscaped patio with planting beds and a walkway' xmlns='http://www.w3.org/2000/svg'>
+            <defs><linearGradient id='scene-bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#f1f3e9'/><stop offset='100%' stop-color='#dce7d9'/></linearGradient><linearGradient id='lawn' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#789b67'/><stop offset='100%' stop-color='#4f7551'/></linearGradient></defs>
+            <rect width='760' height='650' fill='url(#scene-bg)'/>
+            <circle cx='604' cy='114' r='66' fill='#c8ed70'/>
+            <path d='M0 0h760v220c-96 32-197 41-294 17-119-30-263-20-466 30V0Z' fill='#e3eadf'/>
+            <path d='M0 310c129-71 253-91 384-62 112 24 239 5 376-48v450H0V310Z' fill='url(#lawn)'/>
+            <path d='M0 419c139-44 269-51 393-18 136 36 247 25 367-20v269H0V419Z' fill='#537c56'/>
+            <path d='M-20 488c131-49 248-47 365-9 115 37 245 37 435-15v117c-171 45-302 46-437 3-120-38-226-39-363 13v-109Z' fill='#8ba47a'/>
+            <path d='M0 540c110-36 208-40 305-14 122 33 265 34 455-18v142H0V540Z' fill='#c4b89b'/>
+            <path d='M0 590c128-42 234-36 337-7 127 36 255 31 423-14v81H0v-60Z' fill='#a99e81'/>
+            <path d='M57 0h243v228H57z' fill='#f7f5ee'/>
+            <path d='M82 0h14v218H82zM270 0h14v218h-14z' fill='#d7ddd2'/>
+            <path d='M111 0v220M240 0v220' stroke='#dfe4dc' stroke-width='3'/>
+            <path d='M56 218h246v22H56z' fill='#d7ddd2'/>
+            <path d='M300 240c89-25 177-20 260 13 66 26 130 27 200 8v71c-75 24-153 24-234-6-71-26-144-34-226-13v-73Z' fill='#d6c9aa'/>
+            <path d='M330 271c68-16 128-10 190 14 61 23 111 28 168 19' fill='none' stroke='#eee7d7' stroke-width='7' stroke-linecap='round'/>
+            <path d='M48 352c52-35 107-43 163-24 30 10 56 31 78 61-81 6-160 19-241 48v-85Z' fill='#314d3d'/>
+            <path d='M39 403c60-39 119-43 175-16 25 12 43 28 56 46-80 8-156 23-231 48v-78Z' fill='#73915e'/>
+            <path d='M78 385c7-34 6-67 1-98m44 99c-1-43 8-78 28-109m33 112c14-35 35-61 64-78' fill='none' stroke='#d6ed9b' stroke-width='5' stroke-linecap='round'/>
+            <path d='M420 389c8-30 8-58 2-86m40 90c-2-36 5-67 20-91m37 97c13-30 31-52 55-67' fill='none' stroke='#c8ed70' stroke-width='5' stroke-linecap='round'/>
+            <path d='M392 411c41-31 83-35 128-13 22 11 41 27 55 49-69 6-132 18-193 39v-75Z' fill='#365842'/>
+            <path d='M410 449c47-28 94-27 137 4 17 12 31 27 40 44-65 4-123 14-177 32v-80Z' fill='#789766'/>
+            <path d='M614 391c11-25 13-48 8-70m31 75c-2-32 5-56 18-74' fill='none' stroke='#d6ed9b' stroke-width='5' stroke-linecap='round'/>
+            <path d='M596 423c31-25 63-29 95-12 18 10 32 24 43 43-49 3-93 11-134 25v-56Z' fill='#314d3d'/>
+            <path d='M553 332c18-12 34-12 50 0v43h-50z' fill='#b9a98b'/><path d='M563 332c0-16 7-28 15-28s15 12 15 28' fill='none' stroke='#526d4e' stroke-width='7' stroke-linecap='round'/>
+            <path d='M570 324c-13-11-17-24-10-37 14 2 22 11 23 27m-3 8c3-16 12-26 27-29 5 14 0 26-14 35' fill='#6f9063'/>
+            <path d='M0 486c126-41 245-39 359-3 124 39 255 39 401-1' fill='none' stroke='#d8cdb6' stroke-width='5' opacity='.75'/>
+          </svg>
+          <div class='scene-note'><span class='scene-dot' aria-hidden='true'></span>LANDSCAPING + HARDSCAPING</div>
+        </div>
+      </div>
+    </section>
+    <section class='section services-section' aria-labelledby='services-title'>
+      <div class='wrap'>
+        <div class='section-heading'>
+          <p class='eyebrow'>Services</p>
+          <h2 id='services-title'>The details that shape your outdoors.</h2>
+          <p>Landscaping and hardscaping services for outdoor spaces in Conroe.</p>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'><div class='service-top'><span class='service-icon'><svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M4 5h16v14H4zM4 10h16M4 15h16M9 5v5m6 0v5m-6 0v4' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg></span><span class='service-number'>01</span></div><h3>Hardscaping</h3><p>Design and installation of hardscaped outdoor spaces, handled in-house.</p></article>
+          <article class='service-card'><div class='service-top'><span class='service-icon'><svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M4 7h16M4 17h16M6 5v14m6-14v14m6-14v14' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/></svg></span><span class='service-number'>02</span></div><h3>Fencing</h3><p>Quality fencing installation for privacy and security.</p></article>
+          <article class='service-card'><div class='service-top'><span class='service-icon'><svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M12 3.5s6 6.1 6 11a6 6 0 0 1-12 0c0-4.9 6-11 6-11Z' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round'/><path d='M9 15.5a3 3 0 0 0 3 3' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/></svg></span><span class='service-number'>03</span></div><h3>Drainage Solutions</h3><p>Designed and installed drainage systems to address waterlogging.</p></article>
+          <article class='service-card'><div class='service-top'><span class='service-icon'><svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M12 12v7m-3 0h6m-3-7V8m0 0a2 2 0 1 0-2-2m2 2a2 2 0 1 1 2-2M5 11a8 8 0 0 1 2-4m12 4a8 8 0 0 0-2-4M3 15a12 12 0 0 1 3-8m15 8a12 12 0 0 0-3-8' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg></span><span class='service-number'>04</span></div><h3>Sprinkler Systems</h3><p>Efficient sprinkler system installation.</p></article>
+          <article class='service-card'><div class='service-top'><span class='service-icon'><svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M9 18h6m-5 3h4m-2-19a6 6 0 0 0-3.5 10.9c.9.6 1.5 1.5 1.5 2.6h4c0-1.1.6-2 1.5-2.6A6 6 0 0 0 12 2Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg></span><span class='service-number'>05</span></div><h3>Landscape Lighting</h3><p>Professional landscape lighting.</p></article>
+          <article class='service-card'><div class='service-top'><span class='service-icon'><svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='m14.5 5.5 4 4M4 20l4.3-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/><path d='M4 20h16' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/></svg></span><span class='service-number'>06</span></div><h3>Landscape Design</h3><p>Creative landscape design and installation.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class='trust-section' aria-labelledby='trust-title'>
+      <div class='wrap trust-inner'>
+        <div><p class='eyebrow'>Google reviews</p><h2 id='trust-title'>A customer rating at a glance.</h2></div>
+        <div class='trust-metrics' aria-label='Google rating: 4.8 out of 5, based on 283 reviews'>
+          <div class='metric'><strong>4.8 <span>/ 5</span></strong><p>Google rating</p></div>
+          <div class='metric'><strong>283</strong><p>Google reviews</p></div>
+        </div>
+      </div>
+    </section>
+    <section class='contact-section' id='contact' aria-labelledby='contact-title'>
+      <div class='wrap contact-panel'>
+        <div><p class='eyebrow'>Contact</p><h2 id='contact-title'>Let’s talk about your outdoor space.</h2><p class='contact-intro'>Reach Greenscape Innovations LLC by phone or at the Conroe address below.</p></div>
+        <div class='contact-details'>
+          <div><span class='detail-label'>Phone</span><a href='tel:+19362715001' aria-label='Call Greenscape Innovations LLC at +1 936-271-5001'>+1 936-271-5001</a></div>
+          <div><span class='detail-label'>Address</span><address>1501 Ashland Dr<br>Conroe, TX 77385</address></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class='site-footer'>
+    <div class='wrap footer-inner'><span class='footer-brand'>Greenscape Innovations LLC</span><p class='footer-note'>Concept preview — not the live site</p></div>
+  </footer>
+  <div class='mobile-call-bar'><a href='tel:+19362715001' aria-label='Call Greenscape Innovations LLC at +1 936-271-5001'><svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M7 3.5h3l1.4 4-2 1.7a15 15 0 0 0 5.4 5.4l1.7-2 4 1.4v3c0 1.1-.9 2-2 2C10.5 19 5 13.5 5 6.5c0-1.7.5-3 2-3Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>Call +1 936-271-5001</a></div>
+</body>
+</html>
