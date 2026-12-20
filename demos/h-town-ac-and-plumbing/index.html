@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='theme-color' content='#102033'>
+<meta name='description' content='Air conditioning, heating and indoor air quality services in Houston, Texas.'>
+<title>H TOWN AC AND PLUMBING | Houston HVAC</title>
+<style>
+:root{--ink:#172638;--muted:#5d6b7b;--navy:#102033;--navy-light:#1b344c;--paper:#f6f5f1;--white:#fff;--line:#e4e8eb;--accent:#ffb84d;--accent-dark:#df8418;--teal:#6ed1c3;--max:1160px;--radius:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.shell{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);border-bottom:1px solid rgba(23,38,56,.08);backdrop-filter:blur(14px)}
+.header-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:14px;background:var(--navy);color:var(--accent)}
+.brand-mark svg{width:25px;height:25px}
+.brand-name{font-size:.88rem;font-weight:850;letter-spacing:.065em;line-height:1.25}
+.brand-city{margin-top:4px;color:var(--muted);font-size:.76rem;line-height:1.2}
+.header-call,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;background:var(--accent);color:#172638;text-decoration:none;font-weight:800;transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+.header-call{padding:12px 18px;font-size:.9rem;white-space:nowrap}
+.header-call:hover,.button-primary:hover{background:#ffc96f;transform:translateY(-2px);box-shadow:0 9px 22px rgba(255,184,77,.22)}
+.header-call svg,.button svg{width:18px;height:18px;flex:none}
+.hero{position:relative;overflow:hidden;padding:82px 0 94px;background:radial-gradient(ellipse at 82% 15%,rgba(110,209,195,.12),transparent 34%),linear-gradient(180deg,#fbfaf7 0%,#f6f5f1 100%)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:56px}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 20px;color:#31566a;font-size:.76rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+.eyebrow-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-dark);box-shadow:0 0 0 5px rgba(223,132,24,.12)}
+h1,h2,h3,p{margin-top:0}
+h1{max-width:650px;margin-bottom:22px;font-size:clamp(2.8rem,5.6vw,5rem);font-weight:780;letter-spacing:-.065em;line-height:1.02}
+.hero-copy{max-width:540px;margin-bottom:30px;color:var(--muted);font-size:1.08rem;line-height:1.75}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:13px}
+.button{min-height:52px;padding:14px 21px;font-size:.94rem}
+.button-primary{box-shadow:0 7px 18px rgba(255,184,77,.17)}
+.button-secondary{border:1px solid #d4dbe0;background:rgba(255,255,255,.55);color:var(--ink)}
+.button-secondary:hover{transform:translateY(-2px);border-color:#aab7c1;background:var(--white)}
+.hero-visual{position:relative;min-width:0}
+.hero-art{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 28px rgba(16,32,51,.13))}
+.section{padding:92px 0}
+.section-heading{max-width:680px;margin-bottom:38px}
+.section-kicker{margin:0 0 11px;color:#6a7b89;font-size:.75rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+h2{margin-bottom:12px;font-size:clamp(2rem,3.7vw,3.25rem);font-weight:760;letter-spacing:-.05em;line-height:1.1}
+.section-intro{margin-bottom:0;color:var(--muted);font-size:1.02rem;line-height:1.7}
+.services{background:#fff}
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.service-card{min-height:230px;padding:25px 25px 24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.service-card:hover{transform:translateY(-5px);border-color:#cbd5dc;box-shadow:0 16px 34px rgba(23,38,56,.07)}
+.service-icon{width:46px;height:46px;display:grid;place-items:center;margin-bottom:23px;border-radius:15px;background:#fff4e3;color:#a95c08}
+.service-icon svg{width:23px;height:23px}
+.service-card h3{margin-bottom:9px;font-size:1.12rem;letter-spacing:-.02em}
+.service-card p{margin-bottom:0;color:var(--muted);font-size:.93rem;line-height:1.65}
+.trust{position:relative;overflow:hidden;padding:82px 0 88px;background:var(--navy);color:#fff}
+.trust:before{position:absolute;right:-125px;top:-210px;width:500px;height:500px;border:1px solid rgba(110,209,195,.17);border-radius:50%;content:'';box-shadow:0 0 0 42px rgba(110,209,195,.035),0 0 0 90px rgba(110,209,195,.025)}
+.trust .shell{position:relative}
+.trust .section-kicker{color:#8fd8cc}
+.trust h2{max-width:650px;margin-bottom:38px}
+.trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.trust-card{min-height:166px;padding:24px;border:1px solid rgba(255,255,255,.15);border-radius:20px;background:rgba(255,255,255,.055)}
+.trust-value{display:block;margin-bottom:8px;color:var(--accent);font-size:clamp(1.8rem,3vw,2.55rem);font-weight:800;letter-spacing:-.045em;line-height:1.1}
+.trust-label{color:#e2e9ee;font-size:.93rem;line-height:1.5}
+.trust-note{display:block;margin-top:5px;color:#aab9c6;font-size:.8rem}
+.contact{padding:86px 0 94px;background:#efeee9}
+.contact-panel{display:grid;grid-template-columns:1fr .82fr;gap:48px;align-items:center;padding:clamp(28px,5vw,56px);border:1px solid rgba(23,38,56,.08);border-radius:28px;background:#fff;box-shadow:0 18px 45px rgba(23,38,56,.055)}
+.contact-panel h2{max-width:520px;margin-bottom:14px}
+.contact-lead{max-width:490px;margin-bottom:0;color:var(--muted);line-height:1.7}
+.contact-details{display:grid;gap:20px;padding-left:32px;border-left:1px solid var(--line)}
+.contact-item{display:grid;grid-template-columns:42px 1fr;align-items:start;gap:13px}
+.contact-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#fff3df;color:#9a570d}
+.contact-icon svg{width:20px;height:20px}
+.contact-label{display:block;margin:1px 0 4px;color:#72808c;font-size:.73rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.contact-value{font-size:1rem;font-weight:700;line-height:1.55}
+.contact-value a{text-decoration-color:#c5cdd3;text-underline-offset:4px}
+.contact-value a:hover{color:#8d4f09;text-decoration-color:currentColor}
+.site-footer{padding:25px 0 29px;background:#0c1928;color:#dbe3e8}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.footer-name{font-size:.84rem;font-weight:800;letter-spacing:.06em}
+.footer-note{margin:0;color:#aebbc6;font-size:.84rem}
+.mobile-call{display:none}
+:focus-visible{outline:3px solid #e58e21;outline-offset:4px;border-radius:5px}
+@media(max-width:900px){.hero{padding:66px 0 76px}.hero-grid{gap:30px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section{padding:76px 0}.contact-panel{gap:30px}}
+@media(max-width:680px){html{scroll-padding-top:78px}.shell{width:min(var(--max),calc(100% - 36px))}.header-inner{min-height:70px;gap:12px}.brand{gap:10px}.brand-mark{width:38px;height:38px;border-radius:12px}.brand-name{font-size:.75rem;letter-spacing:.04em}.brand-city{font-size:.71rem}.header-call{padding:11px 13px;font-size:.82rem}.header-call svg{width:16px;height:16px}.hero{padding:54px 0 62px}.hero-grid{grid-template-columns:1fr;gap:33px}.hero-copy{font-size:1rem}.hero-visual{width:min(100%,520px);margin-inline:auto}.hero-art{max-height:370px}.section{padding:66px 0}.section-heading{margin-bottom:28px}.service-grid{gap:12px}.service-card{min-height:220px;padding:21px 19px}.service-icon{margin-bottom:18px}.trust{padding:66px 0 70px}.trust-grid{grid-template-columns:1fr;gap:11px}.trust-card{min-height:0;padding:19px 21px}.trust-value{font-size:2rem}.contact{padding:62px 0 78px}.contact-panel{grid-template-columns:1fr;gap:28px;padding:27px 23px;border-radius:23px}.contact-details{gap:17px;padding:22px 0 0;border-top:1px solid var(--line);border-left:0}.footer-inner{align-items:flex-start;flex-direction:column;gap:7px}.site-footer{padding-bottom:96px}.mobile-call{position:fixed;z-index:30;right:0;bottom:0;left:0;display:block;padding:11px 18px calc(11px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.12);background:rgba(16,32,51,.97);backdrop-filter:blur(12px)}.mobile-call a{min-height:49px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:15px;background:var(--accent);color:#172638;text-decoration:none;font-size:.95rem;font-weight:850;transition:background-color .2s ease}.mobile-call a:hover{background:#ffc96f}.mobile-call svg{width:19px;height:19px}}
+@media(max-width:390px){.shell{width:calc(100% - 28px)}.brand-name{font-size:.69rem}.header-call{gap:6px;padding:10px}.header-call span{font-size:.76rem}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%}.service-grid{grid-template-columns:1fr}.service-card{min-height:0}.service-icon{margin-bottom:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class='site-header'>
+  <div class='shell header-inner'>
+    <div class='brand' aria-label='H TOWN AC AND PLUMBING, Houston, Texas'>
+      <span class='brand-mark' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M5 4v16M19 4v16M5 12h14M8.5 7.5h7M8.5 16.5h7' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span>
+      <div><div class='brand-name'>H TOWN AC AND PLUMBING</div><div class='brand-city'>Houston, TX</div></div>
+    </div>
+    <a class='header-call' href='tel:+18324042062' aria-label='Call H TOWN AC AND PLUMBING at +1 832-404-2062'><svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M7.2 3.8h2.4l1.2 4.1-1.6 1.4a15.2 15.2 0 0 0 5.5 5.5l1.4-1.6 4.1 1.2v2.4c0 1.1-.9 2-2 2C10.6 18.8 5.2 13.4 5.2 6.8c0-1.1.9-2 2-2Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg><span>Call now</span></a>
+  </div>
+</header>
+<main>
+  <section class='hero' aria-labelledby='hero-title'>
+    <div class='shell hero-grid'>
+      <div class='hero-content'>
+        <p class='eyebrow'><span class='eyebrow-dot' aria-hidden='true'></span>HVAC · HOUSTON, TX</p>
+        <h1 id='hero-title'>Houston comfort, from AC to heat.</h1>
+        <p class='hero-copy'>Air-conditioning repair, installation and maintenance; heating service; indoor air quality diagnostics; and emergency HVAC service in Houston.</p>
+        <div class='hero-actions'>
+          <a class='button button-primary' href='tel:+18324042062' aria-label='Call +1 832-404-2062'><svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M7.2 3.8h2.4l1.2 4.1-1.6 1.4a15.2 15.2 0 0 0 5.5 5.5l1.4-1.6 4.1 1.2v2.4c0 1.1-.9 2-2 2C10.6 18.8 5.2 13.4 5.2 6.8c0-1.1.9-2 2-2Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>Call +1 832-404-2062</a>
+          <a class='button button-secondary' href='#contact'>Contact details <span aria-hidden='true'>↗</span></a>
+        </div>
+      </div>
+      <div class='hero-visual'>
+        <svg class='hero-art' viewBox='0 0 560 460' role='img' aria-label='Illustration of an air conditioning unit with flowing air'>
+          <defs><linearGradient id='panel' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1b344c'/><stop offset='1' stop-color='#0d1c2d'/></linearGradient><linearGradient id='air' x1='0' y1='0' x2='1' y2='0'><stop stop-color='#6ed1c3' stop-opacity='.15'/><stop offset='1' stop-color='#6ed1c3' stop-opacity='.85'/></linearGradient></defs>
+          <rect x='13' y='12' width='534' height='436' rx='31' fill='url(#panel)'/>
+          <circle cx='463' cy='77' r='98' fill='#6ed1c3' opacity='.08'/><circle cx='463' cy='77' r='68' fill='none' stroke='#6ed1c3' stroke-opacity='.22'/>
+          <path d='M49 369c88-39 163-42 244-8 77 32 145 31 219-1' fill='none' stroke='url(#air)' stroke-width='3' stroke-linecap='round'/>
+          <path d='M60 391c76-24 135-22 195 1 82 32 161 36 250 0' fill='none' stroke='#6ed1c3' stroke-opacity='.38' stroke-width='2' stroke-linecap='round'/>
+          <rect x='112' y='103' width='336' height='183' rx='27' fill='#e8ece8' opacity='.12'/>
+          <rect x='119' y='91' width='322' height='180' rx='25' fill='#f5f5f0'/>
+          <rect x='145' y='116' width='270' height='112' rx='17' fill='#fff' stroke='#d7deda' stroke-width='2'/>
+          <path d='M164 205h230' stroke='#d6deda' stroke-width='2'/>
+          <path d='M179 214v5m18-5v5m18-5v5m18-5v5m18-5v5m18-5v5m18-5v5m18-5v5m18-5v5m18-5v5m18-5v5' stroke='#b9c5c7' stroke-width='2' stroke-linecap='round'/>
+          <circle cx='389' cy='133' r='5' fill='#6dbfb2'/>
+          <path d='M149 278h261' stroke='#6ed1c3' stroke-opacity='.52' stroke-width='3' stroke-linecap='round'/>
+          <path d='M198 299c-12 14-15 29-4 42m54-42c-12 14-15 29-4 42m54-42c-12 14-15 29-4 42m54-42c-12 14-15 29-4 42' fill='none' stroke='#78d8ca' stroke-opacity='.72' stroke-width='4' stroke-linecap='round'/>
+          <rect x='83' y='339' width='394' height='69' rx='18' fill='#fff' fill-opacity='.09' stroke='#fff' stroke-opacity='.14'/>
+          <circle cx='111' cy='373' r='5' fill='#ffb84d'/>
+          <text x='129' y='370' fill='#fff' font-family='system-ui,sans-serif' font-size='12' font-weight='700' letter-spacing='1.4'>AC · HEATING · INDOOR AIR QUALITY</text>
+          <text x='129' y='390' fill='#b7c5cf' font-family='system-ui,sans-serif' font-size='12'>Houston, TX</text>
+          <path d='M76 69h44M98 47v44' stroke='#ffb84d' stroke-opacity='.7' stroke-width='2' stroke-linecap='round'/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class='section services' aria-labelledby='services-title'>
+    <div class='shell'>
+      <div class='section-heading'>
+        <p class='section-kicker'>What we do</p>
+        <h2 id='services-title'>HVAC services for Houston</h2>
+        <p class='section-intro'>Explore air conditioning, heating and indoor air services, along with equipment installation and maintenance.</p>
+      </div>
+      <div class='service-grid'>
+        <article class='service-card'>
+          <div class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M4 7h16v10H4zM7 10h10M7 13h10M8 20v-3m8 3v-3' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg></div>
+          <h3>Air Conditioning</h3><p>Repair, installation and maintenance for residential air conditioning.</p>
+        </article>
+        <article class='service-card'>
+          <div class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M12 3v18M5.6 6.7l12.8 10.6M18.4 6.7 5.6 17.3M8 4.5 12 7l4-2.5M8 19.5l4-2.5 4 2.5M3.6 10.5l4.3 1.5-4.3 1.5m16.8-3-4.3 1.5 4.3 1.5' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg></div>
+          <h3>Heating</h3><p>Heating repair, installation and maintenance.</p>
+        </article>
+        <article class='service-card'>
+          <div class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M12 3v3m0 12v3M4.2 7.5l2.6 1.5m10.4 6 2.6 1.5M4.2 16.5l2.6-1.5m10.4-6 2.6-1.5M7 12h10' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/><circle cx='12' cy='12' r='4' stroke='currentColor' stroke-width='1.7'/></svg></div>
+          <h3>Indoor Air Quality</h3><p>Indoor air quality diagnostics.</p>
+        </article>
+        <article class='service-card'>
+          <div class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round'/><path d='M12 7v6m0 3h.01' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></div>
+          <h3>Emergency Service</h3><p>Emergency HVAC service.</p>
+        </article>
+        <article class='service-card'>
+          <div class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M5 5h14v14H5zM8 9h8M8 12h8M8 15h5' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/><path d='m16.5 3 .5 2m4.5 4-2 .5m-1.5 9 1 1.5' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/></svg></div>
+          <h3>HVAC Maintenance</h3><p>Cleaning of coils, drains and elements; checking connections, motor and thermostat operation, and refrigerant pressure.</p>
+        </article>
+        <article class='service-card'>
+          <div class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M4 20h16M6 20V9l6-5 6 5v11M9 20v-6h6v6M9 10h.01M15 10h.01' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg></div>
+          <h3>Equipment Installation</h3><p>HVAC equipment installation.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class='trust' aria-labelledby='trust-title'>
+    <div class='shell'>
+      <p class='section-kicker'>At a glance</p>
+      <h2 id='trust-title'>A few facts, up front.</h2>
+      <div class='trust-grid'>
+        <div class='trust-card'><span class='trust-value'>4.8 <span aria-hidden='true'>/ 5</span></span><span class='trust-label'>Google rating</span></div>
+        <div class='trust-card'><span class='trust-value'>318</span><span class='trust-label'>Google reviews</span></div>
+        <div class='trust-card'><span class='trust-value'>TACLB78001E</span><span class='trust-label'>Texas HVAC licence number</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class='contact' id='contact' aria-labelledby='contact-title'>
+    <div class='shell'>
+      <div class='contact-panel'>
+        <div>
+          <p class='section-kicker'>Contact</p>
+          <h2 id='contact-title'>Connect with H TOWN AC AND PLUMBING.</h2>
+          <p class='contact-lead'>For HVAC service in Houston, use the phone number or address below.</p>
+        </div>
+        <div class='contact-details'>
+          <div class='contact-item'>
+            <span class='contact-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M7.2 3.8h2.4l1.2 4.1-1.6 1.4a15.2 15.2 0 0 0 5.5 5.5l1.4-1.6 4.1 1.2v2.4c0 1.1-.9 2-2 2C10.6 18.8 5.2 13.4 5.2 6.8c0-1.1.9-2 2-2Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+            <div><span class='contact-label'>Phone</span><div class='contact-value'><a href='tel:+18324042062'>+1 832-404-2062</a></div></div>
+          </div>
+          <div class='contact-item'>
+            <span class='contact-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none'><path d='M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round'/><circle cx='12' cy='10' r='2.3' stroke='currentColor' stroke-width='1.7'/></svg></span>
+            <div><span class='contact-label'>Address</span><div class='contact-value'>2517 Fairway Park Dr Suite 200<br>Houston, TX 77092</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class='site-footer'>
+  <div class='shell footer-inner'>
+    <div class='footer-name'>H TOWN AC AND PLUMBING</div>
+    <p class='footer-note'>Concept preview — not the live site</p>
+  </div>
+</footer>
+<div class='mobile-call'><a href='tel:+18324042062' aria-label='Call H TOWN AC AND PLUMBING at +1 832-404-2062'><svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M7.2 3.8h2.4l1.2 4.1-1.6 1.4a15.2 15.2 0 0 0 5.5 5.5l1.4-1.6 4.1 1.2v2.4c0 1.1-.9 2-2 2C10.6 18.8 5.2 13.4 5.2 6.8c0-1.1.9-2 2-2Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>Call +1 832-404-2062</a></div>
+</body>
+</html>
