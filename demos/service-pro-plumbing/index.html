@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='theme-color' content='#f4f5f0'>
+  <title>Service Pro Plumbing | Concord, North Carolina</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142b2b;
+      --muted: #586b69;
+      --paper: #f4f5f0;
+      --white: #ffffff;
+      --line: #dce4de;
+      --teal: #176a61;
+      --teal-dark: #103e3c;
+      --mint: #c6e2d7;
+      --lime: #d9ed82;
+      --shadow: 0 22px 60px rgba(20, 43, 43, .11);
+      --container: 1160px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #a9c94a;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 56px));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 20;
+      top: 12px;
+      left: 12px;
+      padding: 10px 14px;
+      transform: translateY(-160%);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgba(20, 43, 43, .08);
+      background: rgba(244, 245, 240, .94);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1.02rem;
+      font-weight: 760;
+      letter-spacing: -.035em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      position: relative;
+      display: inline-block;
+      flex: 0 0 auto;
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--teal-dark);
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      position: absolute;
+      content: '';
+      border: 3px solid var(--mint);
+      border-radius: 10px;
+    }
+
+    .brand-mark::before {
+      width: 20px;
+      height: 20px;
+      top: 8px;
+      left: 8px;
+      border-right-color: transparent;
+      border-bottom-color: transparent;
+    }
+
+    .brand-mark::after {
+      width: 12px;
+      height: 12px;
+      right: 5px;
+      bottom: 5px;
+      border-left-color: transparent;
+      border-top-color: transparent;
+      border-color: var(--lime);
+      border-left-color: transparent;
+      border-top-color: transparent;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-left: auto;
+    }
+
+    .header-nav a {
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 620;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--teal);
+    }
+
+    .header-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .58);
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 720;
+      text-decoration: none;
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+      white-space: nowrap;
+    }
+
+    .header-call:hover {
+      transform: translateY(-2px);
+      border-color: #a9c9bd;
+      background: var(--white);
+    }
+
+    .phone-icon {
+      width: 30px;
+      height: 30px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 9px;
+      background: #e5f0e9;
+      color: var(--teal-dark);
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .hero {
+      padding: 82px 0 96px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      align-items: center;
+      gap: clamp(42px, 7vw, 92px);
+    }
+
+    .hero-copy {
+      animation: rise-in .7s ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--teal);
+      font-size: .76rem;
+      font-weight: 780;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 24px;
+      height: 2px;
+      background: var(--teal);
+      content: '';
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 660px;
+      margin-bottom: 22px;
+      font-size: clamp(3rem, 6.1vw, 5.55rem);
+      font-weight: 690;
+      letter-spacing: -.075em;
+      line-height: .99;
+    }
+
+    .hero-description {
+      max-width: 540px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      min-height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      font-size: .95rem;
+      font-weight: 730;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button-primary {
+      background: var(--teal-dark);
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(16, 62, 60, .16);
+    }
+
+    .button-primary:hover {
+      background: #0b514b;
+      box-shadow: 0 14px 28px rgba(16, 62, 60, .22);
+    }
+
+    .button-secondary {
+      border-color: #cfdad3;
+      background: rgba(255, 255, 255, .54);
+      color: var(--ink);
+    }
+
+    .button-secondary:hover {
+      border-color: #9cb8aa;
+      background: var(--white);
+    }
+
+    .button-arrow {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 440px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 30px;
+      background:
+        radial-gradient(ellipse at 80% 17%, rgba(198, 226, 215, .2), transparent 28%),
+        radial-gradient(ellipse at 18% 90%, rgba(217, 237, 130, .13), transparent 30%),
+        linear-gradient(145deg, #174d49 0%, #103634 100%);
+      box-shadow: 0 28px 70px rgba(16, 62, 60, .18);
+      animation: rise-in .8s .08s ease both;
+    }
+
+    .hero-art::before {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      content: '';
+      mask-image: linear-gradient(135deg, black, transparent 82%);
+    }
+
+    .art-label {
+      position: absolute;
+      z-index: 2;
+      top: 28px;
+      left: 30px;
+      color: rgba(255, 255, 255, .76);
+      font-size: .72rem;
+      font-weight: 740;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .pipe-run {
+      position: absolute;
+      top: 47%;
+      left: 12%;
+      width: 78%;
+      height: 27px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 20px;
+      background: linear-gradient(180deg, #d9eee4, #a8d1c1);
+      box-shadow: 0 0 34px rgba(198, 226, 215, .13), inset 0 2px 3px rgba(255, 255, 255, .7), inset 0 -3px 5px rgba(16, 62, 60, .18);
+      transform: rotate(-13deg);
+    }
+
+    .pipe-run::before {
+      position: absolute;
+      top: -101px;
+      left: 53%;
+      width: 27px;
+      height: 114px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-bottom: 0;
+      border-radius: 18px 18px 0 0;
+      background: linear-gradient(90deg, #a8d1c1, #d9eee4 45%, #b9ddce);
+      content: '';
+    }
+
+    .pipe-joint {
+      position: absolute;
+      z-index: 1;
+      top: calc(47% - 8px);
+      left: 58%;
+      width: 43px;
+      height: 43px;
+      border: 7px solid #d9eee4;
+      border-radius: 50%;
+      background: #78ae9b;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), 0 0 0 10px rgba(198, 226, 215, .08);
+      transform: translateY(-50%);
+    }
+
+    .drop-shape {
+      position: absolute;
+      top: 22%;
+      right: 18%;
+      width: 23px;
+      height: 31px;
+      border-radius: 60% 60% 60% 8%;
+      background: var(--lime);
+      box-shadow: 0 0 42px rgba(217, 237, 130, .3);
+      transform: rotate(45deg);
+    }
+
+    .art-orbit {
+      position: absolute;
+      top: 23%;
+      left: 20%;
+      width: 112px;
+      height: 112px;
+      border: 1px solid rgba(198, 226, 215, .3);
+      border-radius: 50%;
+    }
+
+    .art-orbit::after {
+      position: absolute;
+      right: 8px;
+      bottom: 14px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--lime);
+      content: '';
+    }
+
+    .art-caption {
+      position: absolute;
+      right: 28px;
+      bottom: 26px;
+      left: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      color: rgba(255, 255, 255, .83);
+      font-size: .85rem;
+    }
+
+    .art-caption strong {
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 680;
+    }
+
+    .art-caption span:last-child {
+      color: var(--mint);
+      text-align: right;
+    }
+
+    .services-section {
+      padding: 84px 0 96px;
+      border-top: 1px solid rgba(20, 43, 43, .07);
+      background: #fbfcf9;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 38px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      font-weight: 680;
+      letter-spacing: -.06em;
+      line-height: 1.08;
+    }
+
+    .section-note {
+      max-width: 285px;
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      position: relative;
+      min-height: 205px;
+      padding: 25px 24px 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: #b8d1c5;
+      box-shadow: 0 16px 36px rgba(20, 43, 43, .08);
+    }
+
+    .service-index {
+      display: inline-block;
+      margin-bottom: 22px;
+      color: var(--teal);
+      font-size: .75rem;
+      font-weight: 780;
+      letter-spacing: .12em;
+    }
+
+    .service-card h3 {
+      margin-bottom: 9px;
+      font-size: 1.14rem;
+      font-weight: 690;
+      letter-spacing: -.035em;
+    }
+
+    .service-card p {
+      max-width: 300px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.65;
+    }
+
+    .trust-section {
+      padding: 66px 0;
+      background: var(--teal-dark);
+      color: var(--white);
+    }
+
+    .trust-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(28px, 6vw, 78px);
+      text-align: left;
+    }
+
+    .trust-label {
+      margin: 0;
+      color: var(--mint);
+      font-size: .76rem;
+      font-weight: 780;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .rating-display {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .rating-number {
+      color: var(--lime);
+      font-size: clamp(3.4rem, 7vw, 5.25rem);
+      font-weight: 650;
+      letter-spacing: -.08em;
+      line-height: 1;
+    }
+
+    .rating-copy {
+      margin: 0;
+      color: rgba(255, 255, 255, .94);
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 610;
+      line-height: 1.45;
+    }
+
+    .contact-section {
+      padding: 94px 0 100px;
+      background: var(--paper);
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-intro {
+      padding: clamp(32px, 5vw, 58px);
+      background: #e9f0e9;
+    }
+
+    .contact-intro .eyebrow {
+      margin-bottom: 16px;
+    }
+
+    .contact-intro h2 {
+      max-width: 420px;
+      margin-bottom: 17px;
+      font-size: clamp(2.15rem, 4vw, 3.4rem);
+    }
+
+    .contact-intro p:last-child {
+      max-width: 360px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .contact-details {
+      display: grid;
+      align-content: center;
+      gap: 26px;
+      padding: clamp(32px, 5vw, 58px);
+    }
+
+    .contact-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      align-items: start;
+      gap: 16px;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #eaf3ed;
+      color: var(--teal-dark);
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .contact-item h3 {
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 760;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .contact-item p,
+    .contact-item a {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1.08rem;
+      font-weight: 650;
+      line-height: 1.55;
+      text-decoration: none;
+    }
+
+    .contact-item a:hover {
+      color: var(--teal);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .contact-call {
+      justify-self: start;
+      margin-top: 2px;
+    }
+
+    .site-footer {
+      padding: 25px 0 30px;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .footer-inner strong {
+      color: var(--ink);
+      font-size: .95rem;
+      font-weight: 730;
+    }
+
+    .concept-label {
+      margin: 0;
+      text-align: right;
+    }
+
+    .mobile-call-bar {
+      display: none;
+    }
+
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding: 66px 0 78px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr .88fr;
+        gap: 36px;
+      }
+
+      .hero-art {
+        min-height: 390px;
+      }
+
+      .header-nav {
+        gap: 18px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      html {
+        scroll-padding-top: 78px;
+      }
+
+      body {
+        padding-bottom: 76px;
+      }
+
+      .container {
+        width: min(var(--container), calc(100% - 36px));
+      }
+
+      .header-inner {
+        min-height: 70px;
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 9px;
+        font-size: .94rem;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand-mark::before {
+        top: 7px;
+        left: 7px;
+      }
+
+      .brand-mark::after {
+        right: 4px;
+        bottom: 4px;
+      }
+
+      .header-nav {
+        display: none;
+      }
+
+      .header-call {
+        gap: 7px;
+        padding: 8px 9px;
+        font-size: .78rem;
+      }
+
+      .header-call .phone-icon {
+        width: 27px;
+        height: 27px;
+        font-size: .9rem;
+      }
+
+      .hero {
+        padding: 58px 0 66px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .hero-copy {
+        animation-duration: .55s;
+      }
+
+      .eyebrow {
+        margin-bottom: 16px;
+        font-size: .7rem;
+      }
+
+      h1 {
+        max-width: 520px;
+        margin-bottom: 18px;
+        font-size: clamp(3rem, 13vw, 4.3rem);
+      }
+
+      .hero-description {
+        margin-bottom: 25px;
+        font-size: 1rem;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+      }
+
+      .hero-actions .button {
+        flex: 1 1 190px;
+      }
+
+      .hero-art {
+        min-height: 340px;
+        border-radius: 23px;
+      }
+
+      .services-section {
+        padding: 68px 0 74px;
+      }
+
+      .section-heading {
+        display: block;
+        margin-bottom: 27px;
+      }
+
+      .section-note {
+        margin-top: 14px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .service-card {
+        min-height: 0;
+        padding: 21px;
+      }
+
+      .service-index {
+        margin-bottom: 13px;
+      }
+
+      .trust-section {
+        padding: 48px 0;
+      }
+
+      .trust-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 17px;
+      }
+
+      .rating-display {
+        align-items: center;
+        gap: 17px;
+      }
+
+      .rating-number {
+        font-size: 4rem;
+      }
+
+      .rating-copy {
+        font-size: 1.02rem;
+      }
+
+      .contact-section {
+        padding: 68px 0 74px;
+      }
+
+      .contact-panel {
+        grid-template-columns: 1fr;
+        border-radius: 21px;
+      }
+
+      .contact-intro,
+      .contact-details {
+        padding: 30px 25px;
+      }
+
+      .contact-details {
+        gap: 23px;
+      }
+
+      .contact-item p,
+      .contact-item a {
+        font-size: 1rem;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .concept-label {
+        text-align: left;
+      }
+
+      .mobile-call-bar {
+        position: fixed;
+        z-index: 15;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: block;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(255, 255, 255, .16);
+        background: rgba(16, 62, 60, .97);
+        box-shadow: 0 -10px 30px rgba(16, 43, 43, .14);
+        backdrop-filter: blur(12px);
+      }
+
+      .mobile-call-bar a {
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border-radius: 12px;
+        background: var(--lime);
+        color: var(--teal-dark);
+        font-size: .97rem;
+        font-weight: 780;
+        text-decoration: none;
+      }
+
+      .mobile-call-bar a:hover {
+        background: #e5f59f;
+      }
+
+      .mobile-call-bar a:focus-visible {
+        outline-color: var(--white);
+      }
+    }
+
+    @media (max-width: 380px) {
+      .container {
+        width: calc(100% - 28px);
+      }
+
+      .brand {
+        font-size: .84rem;
+      }
+
+      .header-call {
+        padding: 7px;
+        font-size: .72rem;
+      }
+
+      .hero-actions .button {
+        flex-basis: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class='skip-link' href='#main'>Skip to content</a>
+
+  <header class='site-header' aria-label='Site header'>
+    <div class='container header-inner'>
+      <a class='brand' href='#top' aria-label='Service Pro Plumbing home'>
+        <span class='brand-mark' aria-hidden='true'></span>
+        <span>Service Pro Plumbing</span>
+      </a>
+      <nav class='header-nav' aria-label='Main navigation'>
+        <a href='#services'>Services</a>
+        <a href='#contact'>Contact</a>
+      </nav>
+      <a class='header-call' href='tel:+17042496883' aria-label='Call Service Pro Plumbing at +1 704-249-6883'>
+        <span class='phone-icon' aria-hidden='true'>↗</span>
+        <span>+1 704-249-6883</span>
+      </a>
+    </div>
+  </header>
+
+  <main id='main'>
+    <section class='hero' id='top' aria-labelledby='hero-title'>
+      <div class='container hero-grid'>
+        <div class='hero-copy'>
+          <p class='eyebrow'>Plumbing contractor · Concord, NC</p>
+          <h1 id='hero-title'>A clear next step for plumbing problems.</h1>
+          <p class='hero-description'>Service Pro Plumbing is a plumbing contractor in Concord, North Carolina, offering drain, water heater, leak, pipe, fixture and sewer line services.</p>
+          <div class='hero-actions'>
+            <a class='button button-primary' href='tel:+17042496883' aria-label='Call Service Pro Plumbing at +1 704-249-6883'>
+              Call +1 704-249-6883 <span class='button-arrow' aria-hidden='true'>↗</span>
+            </a>
+            <a class='button button-secondary' href='#contact'>Request service <span class='button-arrow' aria-hidden='true'>↓</span></a>
+          </div>
+        </div>
+        <div class='hero-art' aria-hidden='true'>
+          <span class='art-label'>Service Pro Plumbing</span>
+          <span class='art-orbit'></span>
+          <span class='drop-shape'></span>
+          <span class='pipe-run'></span>
+          <span class='pipe-joint'></span>
+          <div class='art-caption'>
+            <strong>Plumbing service</strong>
+            <span>Concord, North Carolina</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='services-section' id='services' aria-labelledby='services-title'>
+      <div class='container'>
+        <div class='section-heading'>
+          <div>
+            <p class='eyebrow'>Service categories</p>
+            <h2 id='services-title'>Plumbing services</h2>
+          </div>
+          <p class='section-note'>Choose a service category to get in touch about your plumbing needs.</p>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'>
+            <span class='service-index'>01</span>
+            <h3>Drain Cleaning</h3>
+            <p>Drain cleaning addresses clogs and slow drains.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-index'>02</span>
+            <h3>Water Heater Repair</h3>
+            <p>Water heater repair addresses water heater issues.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-index'>03</span>
+            <h3>Leak Detection</h3>
+            <p>Leak detection helps locate leaks in plumbing lines.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-index'>04</span>
+            <h3>Pipe Repair</h3>
+            <p>Pipe repair addresses damaged or leaking plumbing pipes.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-index'>05</span>
+            <h3>Toilet and Faucet Repair</h3>
+            <p>Toilet and faucet repair helps address problems with toilets and faucets.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-index'>06</span>
+            <h3>Sewer Line Service</h3>
+            <p>Sewer line service addresses issues affecting a sewer line.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='trust-section' aria-labelledby='rating-title'>
+      <div class='container trust-inner'>
+        <p class='trust-label' id='rating-title'>Google rating</p>
+        <div class='rating-display'>
+          <span class='rating-number' aria-hidden='true'>5.0</span>
+          <p class='rating-copy'>5.0 out of 5 from 949 Google reviews</p>
+        </div>
+      </div>
+    </section>
+
+    <section class='contact-section' id='contact' aria-labelledby='contact-title'>
+      <div class='container'>
+        <div class='contact-panel'>
+          <div class='contact-intro'>
+            <p class='eyebrow'>Get in touch</p>
+            <h2 id='contact-title'>Contact Service Pro Plumbing</h2>
+            <p>Phone and address for Service Pro Plumbing in Concord, North Carolina.</p>
+          </div>
+          <div class='contact-details' aria-label='Contact information'>
+            <div class='contact-item'>
+              <span class='contact-icon' aria-hidden='true'>↗</span>
+              <div>
+                <h3>Phone</h3>
+                <a href='tel:+17042496883' aria-label='Call Service Pro Plumbing at +1 704-249-6883'>+1 704-249-6883</a>
+              </div>
+            </div>
+            <div class='contact-item'>
+              <span class='contact-icon' aria-hidden='true'>⌖</span>
+              <div>
+                <h3>Address</h3>
+                <p>398 Old Charlotte Rd SW<br>Concord, NC 28027</p>
+              </div>
+            </div>
+            <a class='button button-primary contact-call' href='tel:+17042496883' aria-label='Call Service Pro Plumbing at +1 704-249-6883'>Call Service Pro Plumbing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class='mobile-call-bar' aria-label='Quick call to Service Pro Plumbing'>
+    <a href='tel:+17042496883' aria-label='Call Service Pro Plumbing at +1 704-249-6883'>
+      <span aria-hidden='true'>↗</span>
+      <span>Call Service Pro Plumbing · +1 704-249-6883</span>
+    </a>
+  </aside>
+
+  <footer class='site-footer'>
+    <div class='container footer-inner'>
+      <strong>Service Pro Plumbing</strong>
+      <p class='concept-label'>Concept preview — not the live site</p>
+    </div>
+  </footer>
+</body>
+</html>
