@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111d26">
+  <title>Tier One Roofing Solutions | Concord, NC</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #15232d;
+      --muted: #58666e;
+      --paper: #f6f5f1;
+      --white: #fff;
+      --navy: #111d26;
+      --navy-soft: #1d2e39;
+      --accent: #c4773d;
+      --accent-light: #e9b27f;
+      --line: #e2e1dc;
+      --content: 1160px;
+      --shadow: 0 22px 60px rgba(17, 29, 38, .12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible {
+      outline: 3px solid var(--accent-light);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+    .container { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      background: rgba(17, 29, 38, .97);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 720;
+      letter-spacing: -.025em;
+    }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      color: var(--accent-light);
+      border: 1px solid rgba(233, 178, 127, .5);
+      border-radius: 11px;
+    }
+    .brand-mark svg { width: 23px; height: 23px; }
+    .header-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: .94rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .header-call svg { width: 17px; height: 17px; color: var(--accent-light); }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--white);
+      background: var(--navy);
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 48%;
+      content: "";
+      opacity: .52;
+      background:
+        linear-gradient(145deg, transparent 0 36%, rgba(196,119,61,.13) 36.2% 36.7%, transparent 36.9%),
+        linear-gradient(35deg, transparent 0 56%, rgba(255,255,255,.07) 56.2% 56.6%, transparent 56.8%),
+        radial-gradient(ellipse at 75% 25%, rgba(57, 82, 93, .58), transparent 54%);
+    }
+    .hero-inner {
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(300px, .96fr);
+      align-items: center;
+      gap: 40px;
+      padding-block: 82px 90px;
+    }
+    .hero-copy { max-width: 650px; animation: rise-in .75s ease both; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--accent-light);
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 28px; height: 1px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 700px;
+      margin-bottom: 22px;
+      font-size: clamp(2.8rem, 6vw, 5.15rem);
+      line-height: 1.02;
+      letter-spacing: -.065em;
+      font-weight: 680;
+    }
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 500px;
+      margin-bottom: 32px;
+      color: #c1cbd0;
+      font-size: 1.08rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: .94rem;
+      font-weight: 700;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #1d211f; background: var(--accent-light); }
+    .button-primary:hover { background: #f2c398; }
+    .button-secondary { color: var(--white); border-color: rgba(255,255,255,.35); background: transparent; }
+    .button-secondary:hover { border-color: var(--accent-light); background: rgba(255,255,255,.07); }
+    .button svg { width: 17px; height: 17px; }
+    .roof-art {
+      position: relative;
+      min-height: 345px;
+      display: grid;
+      place-items: center;
+      animation: rise-in .9s .12s ease both;
+    }
+    .roof-art::before {
+      position: absolute;
+      width: min(92%, 450px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(233,178,127,.18);
+      border-radius: 50%;
+      content: "";
+    }
+    .roof-art::after {
+      position: absolute;
+      width: min(74%, 360px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+      content: "";
+    }
+    .roof-shape { position: relative; z-index: 1; width: min(100%, 430px); filter: drop-shadow(0 24px 30px rgba(0,0,0,.2)); }
+    .section { padding-block: 100px; }
+    .section-heading { max-width: 650px; margin-bottom: 42px; }
+    .section-heading .eyebrow { color: #a66031; margin-bottom: 13px; }
+    h2 {
+      margin-bottom: 12px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -.05em;
+      font-weight: 670;
+    }
+    .section-heading > p:last-child { margin-bottom: 0; color: var(--muted); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .service-card {
+      min-height: 207px;
+      padding: 27px 26px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.76);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .service-card:hover { transform: translateY(-4px); border-color: #d5b296; box-shadow: 0 16px 34px rgba(21,35,45,.08); }
+    .service-number {
+      display: block;
+      margin-bottom: 25px;
+      color: #a66031;
+      font-size: .73rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+    }
+    .service-card h3 { margin-bottom: 8px; font-size: 1.15rem; letter-spacing: -.025em; }
+    .service-card p { margin-bottom: 0; color: var(--muted); font-size: .93rem; }
+    .trust-section { padding-block: 72px; color: var(--white); background: var(--navy-soft); }
+    .trust-inner { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+    .trust-copy { max-width: 560px; }
+    .trust-copy .eyebrow { margin-bottom: 13px; }
+    .trust-copy h2 { margin-bottom: 0; font-size: clamp(1.9rem, 3.8vw, 2.8rem); }
+    .rating-panel {
+      min-width: min(100%, 340px);
+      padding: 25px 30px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 8px;
+      background: rgba(255,255,255,.04);
+    }
+    .stars { display: flex; gap: 5px; margin-bottom: 11px; color: var(--accent-light); font-size: 1.35rem; letter-spacing: .06em; }
+    .rating-panel p { margin: 0; color: #f3f4f1; font-size: 1.04rem; font-weight: 650; }
+    .contact-section { padding-block: 100px; }
+    .contact-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(300px, 1.05fr); gap: 72px; align-items: start; }
+    .contact-intro .eyebrow { color: #a66031; }
+    .contact-intro > p:last-child { max-width: 430px; margin-bottom: 0; color: var(--muted); }
+    .contact-details { display: grid; gap: 0; border-top: 1px solid var(--line); }
+    .contact-item { display: grid; grid-template-columns: 100px 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .contact-item dt { color: var(--muted); font-size: .85rem; font-weight: 650; }
+    .contact-item dd { margin: 0; font-weight: 650; }
+    .contact-item a { text-decoration-color: rgba(196,119,61,.55); text-underline-offset: 4px; }
+    .contact-item a:hover { color: #8d4b24; }
+    .site-footer { padding-block: 25px; color: #d8dfe2; background: var(--navy); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: .84rem; }
+    .footer-inner p { margin: 0; }
+    .footer-name { color: var(--white); font-weight: 680; }
+    .mobile-call-bar { display: none; }
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 850px) {
+      .hero-inner { min-height: 540px; grid-template-columns: 1fr .78fr; gap: 15px; }
+      .roof-art { min-height: 280px; }
+      .trust-inner { align-items: flex-start; flex-direction: column; gap: 28px; }
+      .rating-panel { width: 100%; }
+      .contact-layout { gap: 42px; }
+    }
+    @media (max-width: 650px) {
+      html { scroll-padding-top: 82px; }
+      .container { width: min(100% - 36px, var(--content)); }
+      .header-inner { min-height: 68px; gap: 10px; }
+      .brand { gap: 9px; font-size: .9rem; }
+      .brand-mark { width: 34px; height: 34px; }
+      .header-call { gap: 7px; font-size: .83rem; }
+      .header-call svg { width: 15px; }
+      .hero-inner { min-height: 0; display: block; padding-block: 72px 53px; }
+      .hero-copy { position: relative; z-index: 2; }
+      .hero-copy > p:not(.eyebrow) { font-size: 1rem; }
+      h1 { font-size: clamp(2.7rem, 12vw, 4.2rem); }
+      .roof-art { position: absolute; right: -100px; bottom: -62px; width: 300px; min-height: 250px; opacity: .25; }
+      .roof-shape { width: 265px; }
+      .hero::before { inset: 25% 0 0 0; opacity: .35; }
+      .section, .contact-section { padding-block: 72px; }
+      .section-heading { margin-bottom: 28px; }
+      .services-grid { grid-template-columns: 1fr; gap: 12px; }
+      .service-card { min-height: auto; padding: 23px; }
+      .service-number { margin-bottom: 16px; }
+      .trust-section { padding-block: 58px; }
+      .contact-layout { grid-template-columns: 1fr; gap: 30px; }
+      .contact-item { grid-template-columns: 78px 1fr; gap: 10px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 6px; }
+      body { padding-bottom: 66px; }
+      .mobile-call-bar {
+        position: fixed;
+        z-index: 30;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: block;
+        padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(255,255,255,.14);
+        background: rgba(17,29,38,.98);
+        box-shadow: 0 -8px 24px rgba(17,29,38,.15);
+      }
+      .mobile-call-bar a {
+        min-height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 5px;
+        color: #1d211f;
+        background: var(--accent-light);
+        text-decoration: none;
+        font-weight: 750;
+      }
+      .mobile-call-bar a:hover { background: #f2c398; }
+      .mobile-call-bar svg { width: 18px; height: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Tier One Roofing Solutions home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 11.2 12 4l9 7.2M5.8 10.5V20h12.4v-9.5M9.2 20v-5.7h5.6V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>Tier One Roofing Solutions</span>
+      </a>
+      <a class="header-call" href="tel:+19804094826" aria-label="Call Tier One Roofing Solutions at +1 980-409-4826">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M7.1 3.5h2.5l1.2 4.1-1.7 1.7a15.3 15.3 0 0 0 5.6 5.6l1.7-1.7 4.1 1.2v2.5a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 5.1 5.6a2 2 0 0 1 2-2.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>+1 980-409-4826</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Roofing contractor · Concord, North Carolina</p>
+          <h1 id="hero-title">A better roof starts with the right solution.</h1>
+          <p>Roofing services for the places you call home, from the first inspection to the finishing details.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="tel:+19804094826" aria-label="Call Tier One Roofing Solutions at +1 980-409-4826">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M7.1 3.5h2.5l1.2 4.1-1.7 1.7a15.3 15.3 0 0 0 5.6 5.6l1.7-1.7 4.1 1.2v2.5a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 5.1 5.6a2 2 0 0 1 2-2.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Call now
+            </a>
+            <a class="button button-secondary" href="#contact">Get a free estimate</a>
+          </div>
+        </div>
+        <div class="roof-art" aria-hidden="true">
+          <svg class="roof-shape" viewBox="0 0 460 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M49 159 225 48l186 116-23 28L226 93 69 192l-20-33Z" fill="#C4773D"/>
+            <path d="m87 176 139-88 151 95v103H87V176Z" fill="#263B47" stroke="#78909A" stroke-width="2"/>
+            <path d="m87 176 139-88v198H87V176Z" fill="#304853"/>
+            <path d="M112 196h58v57h-58zM279 196h58v57h-58z" fill="#182832" stroke="#9AAAB0" stroke-width="2"/>
+            <path d="M141 196v57m167-57v57M112 224h58m109 0h58" stroke="#9AAAB0" stroke-width="2"/>
+            <path d="M193 220h66v66h-66z" fill="#182832" stroke="#9AAAB0" stroke-width="2"/>
+            <path d="M226 220v66" stroke="#9AAAB0" stroke-width="2"/>
+            <path d="M77 286h301" stroke="#C4773D" stroke-width="5" stroke-linecap="round"/>
+            <path d="m226 88 151 95M226 88 87 176" stroke="#E9B27F" stroke-opacity=".65" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Roofing services</p>
+          <h2 id="services-title">Care for your roof, from top to edge.</h2>
+          <p>Explore roofing and exterior services from Tier One Roofing Solutions.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <h3>Roof Replacement</h3>
+            <p>A complete roofing solution for a roof that needs replacing.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <h3>Roof Repair</h3>
+            <p>Targeted work for roofing issues that call for repair.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span>
+            <h3>Storm Damage</h3>
+            <p>Roofing help for issues caused by storm conditions.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">04</span>
+            <h3>Roof Inspection</h3>
+            <p>A closer look at roof condition and visible concerns.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">05</span>
+            <h3>Gutter Installation</h3>
+            <p>Gutter installation to help guide rainwater away from the roofline.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">06</span>
+            <h3>Roof Maintenance</h3>
+            <p>Roof care to help keep roofing systems in working order.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-section" aria-labelledby="trust-title">
+      <div class="container trust-inner">
+        <div class="trust-copy">
+          <p class="eyebrow">Customer rating</p>
+          <h2 id="trust-title">A rating you can see at a glance.</h2>
+        </div>
+        <div class="rating-panel" aria-label="5.0 out of 5 from 232 Google reviews">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>5.0 out of 5 from 232 Google reviews</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-layout">
+        <div class="contact-intro">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Let’s talk roofing.</h2>
+          <p>Reach Tier One Roofing Solutions by phone or visit the Concord address.</p>
+        </div>
+        <dl class="contact-details">
+          <div class="contact-item">
+            <dt>Phone</dt>
+            <dd><a href="tel:+19804094826" aria-label="Call Tier One Roofing Solutions at +1 980-409-4826">+1 980-409-4826</a></dd>
+          </div>
+          <div class="contact-item">
+            <dt>Address</dt>
+            <dd>11 Union St S Ste 228,<br>Concord, NC 28025</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-name">Tier One Roofing Solutions</p>
+      <p>Concept preview — not the live site</p>
+    </div>
+  </footer>
+
+  <div class="mobile-call-bar" aria-label="Quick contact">
+    <a href="tel:+19804094826" aria-label="Call Tier One Roofing Solutions at +1 980-409-4826">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M7.1 3.5h2.5l1.2 4.1-1.7 1.7a15.3 15.3 0 0 0 5.6 5.6l1.7-1.7 4.1 1.2v2.5a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 5.1 5.6a2 2 0 0 1 2-2.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Call +1 980-409-4826
+    </a>
+  </div>
+</body>
+</html>
