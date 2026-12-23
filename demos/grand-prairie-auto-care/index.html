@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='theme-color' content='#142a29'>
+  <title>Grand Prairie Auto Care</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172a28;
+      --muted: #596662;
+      --paper: #f4f2ec;
+      --white: #fffefa;
+      --forest: #142a29;
+      --forest-light: #203b37;
+      --gold: #edbd68;
+      --line: #deded5;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(255, 254, 250, .96); border-bottom: 1px solid rgba(23, 42, 40, .1); backdrop-filter: blur(12px); }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 1rem; font-weight: 750; letter-spacing: -.025em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; background: var(--forest); color: var(--gold); font-size: .78rem; letter-spacing: .08em; }
+    .header-call { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-size: .91rem; font-weight: 700; transition: color .2s ease; }
+    .header-call:hover { color: #9b6a1e; }
+    .phone-icon { color: #9b6a1e; font-size: 1.1rem; }
+    .hero { position: relative; overflow: hidden; color: var(--white); background: radial-gradient(ellipse at 82% 49%, rgba(71, 105, 91, .44), transparent 36%), var(--forest); }
+    .hero-grid { min-height: 590px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: clamp(36px, 7vw, 100px); padding-block: clamp(64px, 8vw, 104px); }
+    .eyebrow, .section-kicker { display: flex; align-items: center; gap: 11px; margin: 0 0 25px; color: #b9c8bd; font-size: .72rem; font-weight: 750; letter-spacing: .15em; line-height: 1.5; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+    .hero h1 { max-width: 700px; margin: 0; font-size: clamp(3.15rem, 6.3vw, 5.75rem); font-weight: 650; letter-spacing: -.075em; line-height: .99; }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero-copy { max-width: 590px; margin: 25px 0 0; color: #c8d1cc; font-size: clamp(1rem, 1.5vw, 1.13rem); line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 35px; }
+    .button { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 21px; border: 1px solid transparent; text-decoration: none; font-size: .91rem; font-weight: 750; transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--gold); color: #1d2824; }
+    .button-primary:hover { background: #f5cd84; }
+    .button-quiet { border-color: rgba(255, 255, 255, .3); color: var(--white); }
+    .button-quiet:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-art { min-height: 390px; position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(234, 241, 233, .2); background: linear-gradient(135deg, rgba(255,255,255,.035), rgba(255,255,255,0)); }
+    .hero-art::before, .hero-art::after { content: ''; position: absolute; background: rgba(236, 242, 231, .15); }
+    .hero-art::before { width: 1px; height: 100%; left: 50%; top: 0; }
+    .hero-art::after { height: 1px; width: 100%; left: 0; top: 50%; }
+    .wheel { position: relative; z-index: 1; width: clamp(220px, 27vw, 322px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #edbd68 0 4%, #203b37 4.5% 12%, #bac0b4 12.5% 14.5%, #334b43 15% 37%, #c8c9bd 37.5% 40%, #101b19 40.5% 51%, #26332e 51.5% 56%, transparent 56.5%); filter: drop-shadow(0 18px 25px rgba(0,0,0,.24)); }
+    .wheel::before { content: ''; position: absolute; inset: 19%; border: 1px solid rgba(228, 231, 218, .45); border-radius: 50%; background: repeating-conic-gradient(from 7deg, rgba(215, 222, 210, .78) 0deg 2deg, transparent 2deg 30deg); -webkit-mask: radial-gradient(circle, transparent 0 13%, #000 14% 90%, transparent 91%); mask: radial-gradient(circle, transparent 0 13%, #000 14% 90%, transparent 91%); }
+    .art-label { position: absolute; z-index: 2; right: 20px; bottom: 19px; color: #c7d0c8; font-size: .65rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .art-index { position: absolute; z-index: 2; top: 20px; left: 20px; color: #c7d0c8; font-size: .7rem; letter-spacing: .14em; }
+    .services { padding-block: clamp(76px, 9vw, 120px); }
+    .section-heading { max-width: 680px; margin-bottom: 40px; }
+    .section-kicker { margin-bottom: 15px; color: #8b672e; }
+    .section-heading h2, .contact-heading h2 { margin: 0; font-size: clamp(2.3rem, 4.5vw, 3.85rem); font-weight: 650; letter-spacing: -.065em; line-height: 1.05; }
+    .section-heading > p:last-child { max-width: 560px; margin: 17px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .service-card { min-height: 218px; padding: 25px 25px 27px; border: 1px solid var(--line); background: var(--white); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .service-card:hover { transform: translateY(-4px); border-color: #b8b8a9; box-shadow: 0 12px 28px rgba(23, 42, 40, .07); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .card-number { color: #8b672e; font-size: .72rem; font-weight: 750; letter-spacing: .11em; }
+    .card-mark { width: 28px; height: 1px; background: #b6b9a9; }
+    .service-card h3 { margin: 0 0 9px; font-size: 1.2rem; font-weight: 700; letter-spacing: -.035em; }
+    .service-card p { margin: 0; color: var(--muted); font-size: .91rem; line-height: 1.65; }
+    .trust { padding-block: clamp(64px, 8vw, 96px); color: var(--white); background: var(--forest); }
+    .trust-inner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; }
+    .trust .section-kicker { margin-bottom: 14px; color: var(--gold); }
+    .trust h2 { max-width: 600px; margin: 0; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 620; letter-spacing: -.06em; line-height: 1.08; }
+    .rating-card { min-width: 265px; padding: 24px 28px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.045); }
+    .stars { color: var(--gold); font-size: 1.5rem; letter-spacing: .1em; line-height: 1; }
+    .partial-star { color: transparent; background: linear-gradient(90deg, var(--gold) 40%, rgba(255,255,255,.3) 40%); background-clip: text; -webkit-background-clip: text; }
+    .rating-line { margin: 15px 0 0; font-size: 1rem; font-weight: 700; line-height: 1.5; }
+    .contact { padding-block: clamp(76px, 9vw, 118px); }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 8vw, 110px); align-items: start; }
+    .contact-heading .section-kicker { margin-bottom: 16px; }
+    .contact-heading > p:last-child { max-width: 390px; margin: 19px 0 0; color: var(--muted); line-height: 1.7; }
+    .contact-details { border-top: 1px solid #c9cbc1; }
+    .contact-item { display: grid; grid-template-columns: 112px 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid #c9cbc1; }
+    .contact-label { padding-top: 3px; color: #7f6235; font-size: .7rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .contact-value { margin: 0; color: var(--ink); font-size: 1.08rem; font-weight: 650; line-height: 1.6; }
+    .contact-value a { text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s ease; }
+    .contact-value a:hover { color: #8b672e; }
+    address { font-style: normal; }
+    .site-footer { padding-block: 25px; border-top: 1px solid var(--line); background: var(--white); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-name { margin: 0; font-size: .88rem; font-weight: 750; }
+    .footer-note { margin: 0; color: var(--muted); font-size: .82rem; }
+    .mobile-call { display: none; }
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr .8fr; gap: 30px; }
+      .hero-art { min-height: 330px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-grid { gap: 40px; }
+    }
+    @media (max-width: 650px) {
+      html { scroll-padding-top: 74px; }
+      .wrap { width: min(100% - 36px, var(--max)); }
+      .header-inner { min-height: 68px; }
+      .brand { gap: 9px; font-size: .92rem; }
+      .brand-mark { width: 34px; height: 34px; }
+      .header-call { gap: 6px; font-size: .85rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; padding-block: 65px 52px; }
+      .hero h1 { max-width: 570px; font-size: clamp(3.1rem, 13vw, 4.75rem); }
+      .hero-art { min-height: 270px; }
+      .wheel { width: 225px; }
+      .hero-actions { gap: 10px; }
+      .button { min-height: 51px; padding-inline: 16px; font-size: .85rem; }
+      .services { padding-block: 68px; }
+      .service-grid { gap: 10px; }
+      .service-card { min-height: 205px; padding: 20px 17px; }
+      .card-top { margin-bottom: 20px; }
+      .service-card h3 { font-size: 1.08rem; }
+      .service-card p { font-size: .86rem; }
+      .trust-inner { grid-template-columns: 1fr; gap: 28px; }
+      .rating-card { width: 100%; min-width: 0; }
+      .contact { padding-block: 68px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+      .contact-item { grid-template-columns: 86px 1fr; gap: 12px; }
+      .contact-value { font-size: 1rem; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .mobile-call { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: block; padding: 11px 18px calc(11px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.18); background: rgba(20,42,41,.97); }
+      .mobile-call a { min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--gold); color: #1d2824; text-decoration: none; font-size: .95rem; font-weight: 800; }
+      body { padding-bottom: 82px; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 28px); }
+      .header-call { font-size: .78rem; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class='site-header'>
+    <div class='wrap header-inner'>
+      <a class='brand' href='#top' aria-label='Grand Prairie Auto Care home'>
+        <span class='brand-mark' aria-hidden='true'>GP</span>
+        <span>Grand Prairie Auto Care</span>
+      </a>
+      <a class='header-call' href='tel:+12142350588'><span class='phone-icon' aria-hidden='true'>↗</span> +1 214-235-0588</a>
+    </div>
+  </header>
+
+  <main>
+    <section class='hero' id='top' aria-labelledby='hero-title'>
+      <div class='wrap hero-grid'>
+        <div>
+          <p class='eyebrow'>Auto repair &amp; maintenance <span aria-hidden='true'>/</span> Grand Prairie, TX</p>
+          <h1 id='hero-title'>Auto repair and maintenance, <em>made straightforward.</em></h1>
+          <p class='hero-copy'>Routine upkeep and common repairs for the miles ahead.</p>
+          <div class='hero-actions'>
+            <a class='button button-primary' href='tel:+12142350588'>Call +1 214-235-0588 <span aria-hidden='true'>↗</span></a>
+            <a class='button button-quiet' href='#contact'>Contact &amp; location <span aria-hidden='true'>↓</span></a>
+          </div>
+        </div>
+        <div class='hero-art' aria-hidden='true'>
+          <span class='art-index'>GRAND PRAIRIE / TX</span>
+          <div class='wheel'></div>
+          <span class='art-label'>Auto care</span>
+        </div>
+      </div>
+    </section>
+
+    <section class='services' aria-labelledby='services-title'>
+      <div class='wrap'>
+        <div class='section-heading'>
+          <p class='section-kicker'>Auto care, at a glance</p>
+          <h2 id='services-title'>Care for the everyday—and the unexpected.</h2>
+          <p>A practical mix of common repair and maintenance service types.</p>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'>
+            <div class='card-top'><span class='card-number'>01</span><span class='card-mark' aria-hidden='true'></span></div>
+            <h3>Diagnostic checks</h3>
+            <p>Scan for warning codes and investigate common drivability concerns.</p>
+          </article>
+          <article class='service-card'>
+            <div class='card-top'><span class='card-number'>02</span><span class='card-mark' aria-hidden='true'></span></div>
+            <h3>Oil &amp; filter service</h3>
+            <p>Oil and filter changes for routine vehicle upkeep.</p>
+          </article>
+          <article class='service-card'>
+            <div class='card-top'><span class='card-number'>03</span><span class='card-mark' aria-hidden='true'></span></div>
+            <h3>Brake service</h3>
+            <p>Brake inspections and common service for pads, rotors, and related parts.</p>
+          </article>
+          <article class='service-card'>
+            <div class='card-top'><span class='card-number'>04</span><span class='card-mark' aria-hidden='true'></span></div>
+            <h3>Tire service</h3>
+            <p>Rotations, balancing, and checks for tire wear and pressure.</p>
+          </article>
+          <article class='service-card'>
+            <div class='card-top'><span class='card-number'>05</span><span class='card-mark' aria-hidden='true'></span></div>
+            <h3>Battery &amp; starting</h3>
+            <p>Battery checks and help with common starting-system concerns.</p>
+          </article>
+          <article class='service-card'>
+            <div class='card-top'><span class='card-number'>06</span><span class='card-mark' aria-hidden='true'></span></div>
+            <h3>Scheduled maintenance</h3>
+            <p>Routine maintenance based on your vehicle’s service schedule.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='trust' aria-labelledby='trust-title'>
+      <div class='wrap trust-inner'>
+        <div>
+          <p class='section-kicker'>Google review snapshot</p>
+          <h2 id='trust-title'>A rating you can check.</h2>
+        </div>
+        <div class='rating-card' aria-label='4.4 out of 5 from 571 Google reviews'>
+          <div class='stars' aria-hidden='true'>★★★★<span class='partial-star'>★</span></div>
+          <p class='rating-line'>4.4 out of 5 from 571 Google reviews</p>
+        </div>
+      </div>
+    </section>
+
+    <section class='contact' id='contact' aria-labelledby='contact-title'>
+      <div class='wrap contact-grid'>
+        <div class='contact-heading'>
+          <p class='section-kicker'>Contact &amp; location</p>
+          <h2 id='contact-title'>Find Grand Prairie Auto Care.</h2>
+          <p>Call or visit at the Grand Prairie address below.</p>
+        </div>
+        <div class='contact-details'>
+          <div class='contact-item'>
+            <span class='contact-label'>Phone</span>
+            <p class='contact-value'><a href='tel:+12142350588'>+1 214-235-0588</a></p>
+          </div>
+          <div class='contact-item'>
+            <span class='contact-label'>Address</span>
+            <address class='contact-value'>601 W Main St, Grand Prairie, TX 75050</address>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class='site-footer'>
+    <div class='wrap footer-inner'>
+      <p class='footer-name'>Grand Prairie Auto Care</p>
+      <p class='footer-note'>Concept preview — not the live site</p>
+    </div>
+  </footer>
+
+  <div class='mobile-call'>
+    <a href='tel:+12142350588'><span aria-hidden='true'>↗</span> Call +1 214-235-0588</a>
+  </div>
+</body>
+</html>
