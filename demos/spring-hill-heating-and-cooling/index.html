@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Spring Hill Heating and Cooling | HVAC</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #152b39;
+  --ink-soft: #405461;
+  --muted: #627580;
+  --paper: #f7f8f5;
+  --white: #ffffff;
+  --line: #dce5e3;
+  --teal: #17695f;
+  --teal-bright: #a9dfd1;
+  --coral: #f2a179;
+  --navy: #102431;
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --shadow-soft: 0 20px 60px rgba(16, 36, 49, .10);
+  --content-width: 1160px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: 10px;
+  left: 10px;
+  transform: translateY(-160%);
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  border-bottom: 1px solid rgba(21, 43, 57, .08);
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(16px);
+}
+
+.header-inner {
+  width: min(var(--content-width), calc(100% - 48px));
+  min-height: 82px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--teal-bright);
+}
+
+.brand-mark svg {
+  width: 26px;
+  height: 26px;
+}
+
+.brand-name {
+  color: var(--ink);
+  font-size: .91rem;
+  font-weight: 760;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.header-phone svg,
+.button svg,
+.mobile-call-bar svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: .94rem;
+  font-weight: 750;
+  line-height: 1.2;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button--small {
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--teal);
+  color: var(--white);
+}
+
+.button--small:hover,
+.button--primary:hover {
+  background: #10584f;
+  box-shadow: 0 10px 24px rgba(23, 105, 95, .2);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 86% 6%, rgba(169, 223, 209, .28), transparent 34%),
+    linear-gradient(180deg, #ffffff 0%, #f7f8f5 100%);
+}
+
+.hero-inner {
+  width: min(var(--content-width), calc(100% - 48px));
+  min-height: 610px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(360px, .97fr);
+  align-items: center;
+  gap: 54px;
+  padding: 74px 0 84px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  color: var(--teal);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 27px;
+  height: 2px;
+  background: var(--coral);
+  content: '';
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 680px;
+  margin-bottom: 22px;
+  font-size: clamp(2.7rem, 5.2vw, 4.55rem);
+  font-weight: 760;
+  letter-spacing: -.065em;
+  line-height: 1.03;
+}
+
+.hero-subline {
+  max-width: 460px;
+  margin-bottom: 30px;
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button--primary {
+  background: var(--teal);
+  color: var(--white);
+  box-shadow: 0 10px 25px rgba(23, 105, 95, .13);
+}
+
+.button--secondary {
+  border-color: #cbd8d5;
+  background: rgba(255, 255, 255, .7);
+  color: var(--ink);
+}
+
+.button--secondary:hover {
+  border-color: var(--teal);
+  background: var(--white);
+}
+
+.hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+  justify-self: end;
+}
+
+.hero-visual::before {
+  position: absolute;
+  z-index: 0;
+  top: 13%;
+  right: -3%;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 161, 121, .25), rgba(242, 161, 121, 0) 68%);
+  content: '';
+}
+
+.hero-visual svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 24px 24px rgba(16, 36, 49, .12));
+}
+
+.section-shell {
+  width: min(var(--content-width), calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.services-section {
+  padding: 102px 0 112px;
+  background: #eef3f0;
+}
+
+.section-heading {
+  max-width: 650px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 14px;
+}
+
+h2 {
+  margin-bottom: 14px;
+  font-size: clamp(2rem, 3.7vw, 3.15rem);
+  font-weight: 740;
+  letter-spacing: -.055em;
+  line-height: 1.1;
+}
+
+.section-intro {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.service-card {
+  position: relative;
+  min-height: 215px;
+  padding: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(21, 43, 57, .08);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+}
+
+.service-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.service-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 17px;
+  background: #e8f4ef;
+  color: var(--teal);
+}
+
+.service-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.service-index {
+  color: #9aabae;
+  font-size: .74rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+
+.service-card h3 {
+  max-width: 260px;
+  margin-bottom: 0;
+  font-size: 1.18rem;
+  font-weight: 720;
+  letter-spacing: -.03em;
+  line-height: 1.3;
+}
+
+.trust-section {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0;
+  background:
+    radial-gradient(circle at 18% 30%, rgba(49, 113, 103, .28), transparent 29%),
+    var(--navy);
+  color: var(--white);
+}
+
+.trust-section::after {
+  position: absolute;
+  top: -210px;
+  right: -80px;
+  width: 480px;
+  height: 480px;
+  border: 1px solid rgba(169, 223, 209, .15);
+  border-radius: 50%;
+  box-shadow: 0 0 0 40px rgba(169, 223, 209, .035), 0 0 0 90px rgba(169, 223, 209, .025);
+  content: '';
+}
+
+.trust-inner {
+  position: relative;
+  z-index: 1;
+  width: min(900px, calc(100% - 48px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 46px;
+}
+
+.trust-copy .eyebrow {
+  color: var(--teal-bright);
+}
+
+.trust-copy h2 {
+  max-width: 520px;
+  margin-bottom: 0;
+}
+
+.trust-rating {
+  min-width: 250px;
+  padding: 30px 34px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, .07);
+  text-align: center;
+}
+
+.trust-score {
+  display: block;
+  color: var(--white);
+  font-size: clamp(3.8rem, 7vw, 5.2rem);
+  font-weight: 780;
+  letter-spacing: -.08em;
+  line-height: 1;
+}
+
+.trust-out-of {
+  display: block;
+  margin-top: 7px;
+  color: #d3e2df;
+  font-size: .94rem;
+  font-weight: 650;
+}
+
+.trust-count {
+  display: block;
+  margin-top: 13px;
+  color: var(--teal-bright);
+  font-size: .87rem;
+  font-weight: 700;
+}
+
+.contact-section {
+  padding: 104px 0 110px;
+  background: var(--paper);
+}
+
+.contact-card {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(320px, 1.08fr);
+  gap: 56px;
+  padding: clamp(30px, 6vw, 68px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-copy h2 {
+  max-width: 440px;
+  margin-bottom: 20px;
+}
+
+.contact-copy p:not(.eyebrow) {
+  max-width: 390px;
+  margin-bottom: 26px;
+  color: var(--muted);
+}
+
+.contact-details {
+  display: grid;
+  align-content: center;
+  gap: 0;
+}
+
+.contact-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-item:first-child {
+  padding-top: 0;
+}
+
+.contact-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.contact-label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.contact-value,
+.contact-item address {
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.contact-value:hover {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-footer {
+  padding: 28px 0;
+  background: var(--navy);
+  color: #e7efed;
+}
+
+.footer-inner {
+  width: min(var(--content-width), calc(100% - 48px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.footer-name,
+.footer-note {
+  margin: 0;
+  font-size: .87rem;
+}
+
+.footer-name {
+  font-weight: 750;
+}
+
+.footer-note {
+  color: #c1d0ce;
+}
+
+.mobile-call-bar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .hero-inner {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr);
+    gap: 28px;
+    padding: 74px 0;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-card {
+    gap: 34px;
+  }
+}
+
+@media (max-width: 680px) {
+  html {
+    scroll-padding-top: 130px;
+  }
+
+  .header-inner {
+    width: min(var(--content-width), calc(100% - 36px));
+    min-height: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .brand {
+    width: 100%;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .header-phone {
+    font-size: .85rem;
+  }
+
+  .button--small {
+    min-height: 40px;
+    padding: 0 15px;
+    font-size: .84rem;
+  }
+
+  .hero-inner,
+  .section-shell {
+    width: min(var(--content-width), calc(100% - 36px));
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 62px 0 52px;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+  }
+
+  h1 {
+    max-width: 590px;
+    font-size: clamp(2.65rem, 12vw, 4rem);
+  }
+
+  .hero-subline {
+    font-size: 1rem;
+  }
+
+  .hero-visual {
+    width: min(100%, 440px);
+    justify-self: center;
+  }
+
+  .services-section,
+  .contact-section {
+    padding: 74px 0;
+  }
+
+  .section-heading {
+    margin-bottom: 32px;
+  }
+
+  .service-grid {
+    gap: 12px;
+  }
+
+  .service-card {
+    min-height: 190px;
+    padding: 20px;
+  }
+
+  .service-card-top {
+    margin-bottom: 22px;
+  }
+
+  .trust-section {
+    padding: 74px 0;
+  }
+
+  .trust-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .trust-rating {
+    width: min(100%, 320px);
+    justify-self: start;
+  }
+
+  .contact-card {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 30px 24px;
+  }
+
+  .footer-inner {
+    width: calc(100% - 36px);
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .mobile-call-bar {
+    position: fixed;
+    z-index: 40;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    min-height: 70px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    background: var(--navy);
+    color: var(--white);
+    box-shadow: 0 -8px 28px rgba(16, 36, 49, .16);
+  }
+
+  .mobile-call-label {
+    display: block;
+    color: #c1d0ce;
+    font-size: .68rem;
+    font-weight: 750;
+    letter-spacing: .1em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .mobile-call-number {
+    display: block;
+    margin-top: 4px;
+    font-size: .95rem;
+    font-weight: 750;
+    line-height: 1.25;
+  }
+
+  .mobile-call-action {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 17px;
+    border-radius: 999px;
+    background: var(--teal-bright);
+    color: var(--navy);
+    font-size: .88rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-actions .button {
+    min-height: 49px;
+    padding: 0 16px;
+    font-size: .87rem;
+  }
+
+  .service-card {
+    min-height: 180px;
+    padding: 16px;
+  }
+
+  .service-card h3 {
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class='skip-link' href='#main'>Skip to content</a>
+<header class='site-header'>
+  <div class='header-inner'>
+    <a class='brand' href='#top' aria-label='Spring Hill Heating and Cooling home'>
+      <span class='brand-mark' aria-hidden='true'>
+        <svg viewBox='0 0 32 32' fill='none'>
+          <path d='M16 4v24M5.6 10l20.8 12M26.4 10 5.6 22M11 5.5l5 4.5 5-4.5M11 26.5l5-4.5 5 4.5' stroke='currentColor' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/>
+        </svg>
+      </span>
+      <span class='brand-name'>Spring Hill<br>Heating and Cooling</span>
+    </a>
+    <div class='header-actions'>
+      <a class='header-phone' href='tel:+19313812255' aria-label='Call Spring Hill Heating and Cooling at (931) 381-2255'>
+        <svg viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+          <path d='M6.7 3.5h3l1.5 4.1-2 1.7a15.6 15.6 0 0 0 5.5 5.5l1.7-2 4.1 1.5v3c0 1-.8 1.8-1.8 1.8A15.7 15.7 0 0 1 4.9 5.3c0-1 .8-1.8 1.8-1.8Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/>
+        </svg>
+        <span>(931) 381-2255</span>
+      </a>
+      <a class='button button--small' href='tel:+19313812255' aria-label='Call now at (931) 381-2255'>
+        <span>Call now</span>
+        <svg viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+          <path d='M5 12h14m-6-6 6 6-6 6' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+<main id='main'>
+  <section class='hero' id='top' aria-labelledby='hero-title'>
+    <div class='hero-inner'>
+      <div class='hero-copy'>
+        <p class='eyebrow'>Heating + cooling</p>
+        <h1 id='hero-title'>Heating and cooling, made more comfortable.</h1>
+        <p class='hero-subline'>Rated 4.9 out of 5 from 877 Google reviews.</p>
+        <div class='hero-actions' aria-label='Contact options'>
+          <a class='button button--primary' href='tel:+19313812255'>
+            <svg viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+              <path d='M6.7 3.5h3l1.5 4.1-2 1.7a15.6 15.6 0 0 0 5.5 5.5l1.7-2 4.1 1.5v3c0 1-.8 1.8-1.8 1.8A15.7 15.7 0 0 1 4.9 5.3c0-1 .8-1.8 1.8-1.8Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/>
+            </svg>
+            <span>Call</span>
+          </a>
+          <a class='button button--secondary' href='#contact'>Request a quote</a>
+        </div>
+      </div>
+      <div class='hero-visual' aria-hidden='true'>
+        <svg viewBox='0 0 600 520' fill='none' focusable='false'>
+          <circle cx='454' cy='115' r='83' fill='#F2A179' fill-opacity='.27'/>
+          <circle cx='108' cy='390' r='70' fill='#A9DFD1' fill-opacity='.48'/>
+          <rect x='63' y='47' width='474' height='418' rx='80' fill='#DCEFE9'/>
+          <path d='M88 316c70-35 115 29 188-2 66-28 106-22 236 17v104H88V316Z' fill='#C5E4DB'/>
+          <rect x='205' y='70' width='196' height='365' rx='42' fill='#152B39'/>
+          <rect x='220' y='86' width='166' height='333' rx='31' fill='#F8FAF7'/>
+          <rect x='242' y='108' width='122' height='190' rx='24' fill='#E6F1EC'/>
+          <circle cx='303' cy='203' r='52' stroke='#17695F' stroke-width='5'/>
+          <circle cx='303' cy='203' r='38' fill='#D4EBE2'/>
+          <path d='M303 173v30l20 13' stroke='#17695F' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/>
+          <circle cx='303' cy='203' r='5' fill='#F2A179'/>
+          <path d='M265 329h76M265 348h76M265 367h54' stroke='#B9CBC7' stroke-width='7' stroke-linecap='round'/>
+          <circle cx='422' cy='337' r='51' fill='#17695F'/>
+          <path d='M422 308v58M397 322l50 29M447 322l-50 29M412 311l10 10 10-10M412 361l10-10 10 10' stroke='#D8F1E8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/>
+          <path d='M111 174h45M111 191h31M111 208h38' stroke='#7EBBAA' stroke-width='7' stroke-linecap='round'/>
+          <circle cx='474' cy='179' r='9' fill='#F2A179'/>
+          <circle cx='146' cy='284' r='7' fill='#17695F' fill-opacity='.65'/>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <section class='services-section' id='services' aria-labelledby='services-title'>
+    <div class='section-shell'>
+      <div class='section-heading'>
+        <p class='eyebrow'>HVAC services</p>
+        <h2 id='services-title'>Heating and cooling services</h2>
+        <p class='section-intro'>Explore the services.</p>
+      </div>
+      <div class='service-grid'>
+        <article class='service-card'>
+          <div class='service-card-top'>
+            <span class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 48 48' fill='none'>
+                <path d='M24 7v34M9.3 15.5l29.4 17M38.7 15.5l-29.4 17M18 9l6 6 6-6M18 39l6-6 6 6M11 21l8-1-2-8M37 21l-8-1 2-8M11 27l8 1-2 8M37 27l-8 1 2 8' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/>
+              </svg>
+            </span>
+            <span class='service-index' aria-hidden='true'>01</span>
+          </div>
+          <h3>AC repair</h3>
+        </article>
+        <article class='service-card'>
+          <div class='service-card-top'>
+            <span class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 48 48' fill='none'>
+                <path d='M24 6c4 7 11 12 11 22a11 11 0 0 1-22 0c0-5 2-9 6-13 0 5 2 7 4 8 3-5 3-10 1-17Z' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/>
+                <path d='M21 31c0 2 1.3 3.5 3 3.5s3-1.5 3-3.5' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'/>
+              </svg>
+            </span>
+            <span class='service-index' aria-hidden='true'>02</span>
+          </div>
+          <h3>Heating repair</h3>
+        </article>
+        <article class='service-card'>
+          <div class='service-card-top'>
+            <span class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 48 48' fill='none'>
+                <rect x='8' y='11' width='32' height='26' rx='5' stroke='currentColor' stroke-width='2.2'/>
+                <path d='M24 17v14M17 24h14M19 19l10 10M29 19 19 29' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'/>
+              </svg>
+            </span>
+            <span class='service-index' aria-hidden='true'>03</span>
+          </div>
+          <h3>System installation and replacement</h3>
+        </article>
+        <article class='service-card'>
+          <div class='service-card-top'>
+            <span class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 48 48' fill='none'>
+                <circle cx='24' cy='24' r='16' stroke='currentColor' stroke-width='2.2'/>
+                <path d='m16.5 24 5 5 10-11' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/>
+              </svg>
+            </span>
+            <span class='service-index' aria-hidden='true'>04</span>
+          </div>
+          <h3>Seasonal maintenance</h3>
+        </article>
+        <article class='service-card'>
+          <div class='service-card-top'>
+            <span class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 48 48' fill='none'>
+                <path d='M8 17h17c5 0 5-7 0-7M8 24h27c5 0 5 7 0 7M8 31h12c5 0 5 7 0 7' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'/>
+                <circle cx='38' cy='13' r='2' fill='currentColor'/>
+                <circle cx='10' cy='38' r='2' fill='currentColor'/>
+              </svg>
+            </span>
+            <span class='service-index' aria-hidden='true'>05</span>
+          </div>
+          <h3>Indoor air quality</h3>
+        </article>
+        <article class='service-card'>
+          <div class='service-card-top'>
+            <span class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 48 48' fill='none'>
+                <rect x='11' y='7' width='26' height='34' rx='7' stroke='currentColor' stroke-width='2.2'/>
+                <circle cx='24' cy='21' r='6' stroke='currentColor' stroke-width='2.2'/>
+                <path d='M19 32h10' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'/>
+              </svg>
+            </span>
+            <span class='service-index' aria-hidden='true'>06</span>
+          </div>
+          <h3>Thermostat installation</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class='trust-section' aria-labelledby='trust-title'>
+    <div class='trust-inner'>
+      <div class='trust-copy'>
+        <p class='eyebrow'>Google rating</p>
+        <h2 id='trust-title'>Rated by Google reviewers.</h2>
+      </div>
+      <div class='trust-rating' aria-label='Google rating: 4.9 out of 5 from 877 Google reviews'>
+        <span class='trust-score'>4.9</span>
+        <span class='trust-out-of'>out of 5</span>
+        <span class='trust-count'>877 Google reviews</span>
+      </div>
+    </div>
+  </section>
+  <section class='contact-section' id='contact' aria-labelledby='contact-title'>
+    <div class='section-shell'>
+      <div class='contact-card'>
+        <div class='contact-copy'>
+          <p class='eyebrow'>Contact</p>
+          <h2 id='contact-title'>Connect with Spring Hill Heating and Cooling.</h2>
+          <p>Call or request a quote.</p>
+          <a class='button button--primary' href='tel:+19313812255'>
+            <svg viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+              <path d='M6.7 3.5h3l1.5 4.1-2 1.7a15.6 15.6 0 0 0 5.5 5.5l1.7-2 4.1 1.5v3c0 1-.8 1.8-1.8 1.8A15.7 15.7 0 0 1 4.9 5.3c0-1 .8-1.8 1.8-1.8Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/>
+            </svg>
+            <span>Call (931) 381-2255</span>
+          </a>
+        </div>
+        <div class='contact-details'>
+          <div class='contact-item'>
+            <span class='contact-label'>Phone</span>
+            <a class='contact-value' href='tel:+19313812255'>(931) 381-2255</a>
+          </div>
+          <div class='contact-item'>
+            <span class='contact-label'>Address</span>
+            <address>115 Penny Ave<br>Columbia, TN 38401</address>
+          </div>
+          <div class='contact-item'>
+            <span class='contact-label'>Google rating</span>
+            <span class='contact-value'>4.9 out of 5 from 877 Google reviews</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class='site-footer'>
+  <div class='footer-inner'>
+    <p class='footer-name'>Spring Hill Heating and Cooling</p>
+    <p class='footer-note'>Concept preview — not the live site</p>
+  </div>
+</footer>
+<a class='mobile-call-bar' href='tel:+19313812255' aria-label='Call Spring Hill Heating and Cooling at (931) 381-2255'>
+  <span>
+    <span class='mobile-call-label'>Call Spring Hill Heating and Cooling</span>
+    <span class='mobile-call-number'>(931) 381-2255</span>
+  </span>
+  <span class='mobile-call-action'>
+    <span>Call now</span>
+    <svg viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+      <path d='M5 12h14m-6-6 6 6-6 6' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/>
+    </svg>
+  </span>
+</a>
+</body>
+</html>
