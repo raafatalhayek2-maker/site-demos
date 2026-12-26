@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jackie's Auto Clinic | auto repair shop</title>
+  <meta name="description" content="Jackie's Auto Clinic is an auto repair shop at 410 W Norwood Ct, San Antonio, TX. Call (210) 737-1277.">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182120;
+      --muted: #5d6865;
+      --teal: #0f6d68;
+      --teal-dark: #0b5652;
+      --paper: #f6f7f4;
+      --white: #fff;
+      --line: #dce3df;
+      --soft-teal: #e8f1ee;
+      --shadow: 0 20px 60px rgba(24, 33, 32, .09);
+      --container: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #e19b43; outline-offset: 4px; }
+    .container { width: min(var(--container), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 247, 244, .94);
+      border-bottom: 1px solid rgba(220, 227, 223, .8);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--ink); font-size: 1.04rem; font-weight: 760; letter-spacing: -.035em; text-decoration: none; }
+    .header-call { display: inline-flex; align-items: center; gap: 10px; color: var(--teal-dark); font-weight: 700; text-decoration: none; }
+    .header-call svg { width: 18px; height: 18px; }
+    .hero { padding: 76px 0 92px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; gap: clamp(42px, 7vw, 96px); align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; color: var(--teal); font-size: .75rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: currentColor; }
+    h1 { max-width: 650px; margin: 0; font-size: clamp(2.8rem, 5.8vw, 5.25rem); line-height: .99; letter-spacing: -.065em; font-weight: 760; }
+    .hero-copy { max-width: 495px; margin: 25px 0 0; color: var(--muted); font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 32px; }
+    .button { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; border: 1px solid transparent; border-radius: 6px; font-size: .95rem; font-weight: 750; text-decoration: none; transition: background .2s ease, transform .2s ease, border-color .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: var(--white); background: var(--teal); }
+    .button-primary:hover { background: var(--teal-dark); }
+    .button-secondary { color: var(--ink); border-color: var(--line); background: rgba(255,255,255,.45); }
+    .button-secondary:hover { border-color: var(--teal); }
+    .hero-art { position: relative; min-height: 415px; display: grid; place-items: center; border: 1px solid #dce7e2; border-radius: 10px; background: linear-gradient(145deg, #edf4f0 0%, #e3eeea 100%); overflow: hidden; }
+    .hero-art::before, .hero-art::after { content: ""; position: absolute; border: 1px solid rgba(15, 109, 104, .12); border-radius: 50%; }
+    .hero-art::before { width: 340px; height: 340px; }
+    .hero-art::after { width: 445px; height: 445px; }
+    .hero-art svg { position: relative; z-index: 1; width: min(82%, 430px); height: auto; }
+    .art-tag { position: absolute; z-index: 2; right: 25px; bottom: 24px; padding: 9px 13px; border: 1px solid rgba(15,109,104,.18); border-radius: 4px; color: var(--teal-dark); background: rgba(255,255,255,.76); font-size: .71rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .section { padding: 88px 0; }
+    .section-heading { max-width: 600px; margin-bottom: 38px; }
+    .section-heading .eyebrow { margin-bottom: 14px; }
+    h2 { margin: 0; font-size: clamp(2rem, 3.7vw, 3.25rem); line-height: 1.05; letter-spacing: -.05em; }
+    .section-intro { margin: 15px 0 0; color: var(--muted); }
+    .services { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .service-card { min-height: 190px; padding: 24px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+    .service-icon { width: 39px; height: 39px; display: grid; place-items: center; margin-bottom: 21px; border-radius: 50%; color: var(--teal); background: var(--soft-teal); }
+    .service-icon svg { width: 21px; height: 21px; }
+    .service-card h3 { margin: 0; font-size: 1.03rem; letter-spacing: -.025em; }
+    .service-card p { margin: 8px 0 0; color: var(--muted); font-size: .91rem; }
+    .trust { padding: 74px 0; color: var(--white); background: var(--ink); }
+    .trust-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .trust-copy .eyebrow { color: #91c7bd; margin-bottom: 14px; }
+    .trust-copy h2 { max-width: 520px; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+    .rating-panel { min-width: 330px; padding: 25px 29px; border: 1px solid rgba(255,255,255,.2); border-radius: 7px; background: rgba(255,255,255,.045); }
+    .rating-number { font-size: clamp(2.6rem, 4vw, 3.8rem); line-height: 1; font-weight: 760; letter-spacing: -.06em; }
+    .rating-number span { margin-left: 5px; color: #c5d1cd; font-size: 1.02rem; font-weight: 550; letter-spacing: 0; }
+    .rating-reviews { margin-top: 9px; color: #d4dfdb; font-weight: 650; }
+    .rating-note { margin: 15px 0 0; color: #c5d1cd; font-size: .87rem; }
+    .contact { padding: 88px 0 96px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr .8fr; gap: 55px; align-items: end; }
+    .contact-details { display: grid; gap: 20px; margin-top: 29px; }
+    .detail-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .detail-value { font-size: 1.12rem; font-weight: 650; text-decoration: none; }
+    address { font-style: normal; }
+    .contact-action { display: flex; justify-content: flex-end; }
+    .contact-action .button { min-height: 62px; padding-inline: 30px; font-size: 1.04rem; }
+    .contact-action svg { width: 19px; height: 19px; }
+    footer { padding: 23px 0; border-top: 1px solid var(--line); background: #f0f2ef; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--muted); font-size: .86rem; }
+    .footer-brand { color: var(--ink); font-weight: 750; }
+    .mobile-call { display: none; }
+    @media (max-width: 900px) {
+      .hero { padding-top: 58px; }
+      .hero-grid { grid-template-columns: 1fr  .85fr; gap: 35px; }
+      .hero-art { min-height: 350px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-inner { align-items: flex-start; }
+      .rating-panel { min-width: 285px; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(var(--container), calc(100% - 36px)); }
+      .header-inner { min-height: 66px; }
+      .brand { font-size: .96rem; }
+      .header-call { gap: 7px; font-size: .89rem; }
+      .hero { padding: 52px 0 66px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      h1 { font-size: clamp(2.75rem, 11vw, 4.2rem); }
+      .hero-copy { font-size: 1.02rem; }
+      .hero-art { min-height: 300px; }
+      .hero-art svg { width: min(78%, 350px); }
+      .section { padding: 67px 0; }
+      .section-heading { margin-bottom: 27px; }
+      .service-grid { grid-template-columns: 1fr; gap: 12px; }
+      .service-card { min-height: auto; padding: 20px; }
+      .service-icon { margin-bottom: 15px; }
+      .trust { padding: 64px 0; }
+      .trust-inner { flex-direction: column; gap: 28px; }
+      .rating-panel { width: 100%; min-width: 0; }
+      .contact { padding: 68px 0 78px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .contact-action { justify-content: stretch; }
+      .contact-action .button { width: 100%; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 5px; }
+      body { padding-bottom: 76px; }
+      .mobile-call { position: fixed; z-index: 20; right: 0; bottom: 0; left: 0; display: block; padding: 10px 16px max(10px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.22); background: var(--ink); }
+      .mobile-call a { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 5px; color: var(--white); background: var(--teal); font-weight: 760; text-decoration: none; }
+      .mobile-call a:hover { background: var(--teal-dark); }
+    }
+    @media (max-width: 380px) {
+      .header-call { font-size: .82rem; }
+      .actions { align-items: stretch; flex-direction: column; }
+      .actions .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Jackie's Auto Clinic</a>
+      <a class="header-call" href="tel:+12107371277" aria-label="Call Jackie's Auto Clinic at (210) 737-1277">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.8h3l1.4 4-2 1.6a15 15 0 0 0 5.2 5.2l1.6-2 4 1.4v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 5 6a2 2 0 0 1 2-2.2Z"/></svg>
+        (210) 737-1277
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Auto repair · San Antonio</p>
+          <h1 id="hero-title">A neighborhood auto clinic in San Antonio.</h1>
+          <p class="hero-copy">Jackie's Auto Clinic is an auto repair shop in San Antonio.</p>
+          <div class="actions">
+            <a class="button button-primary" href="tel:+12107371277" aria-label="Call Jackie's Auto Clinic at (210) 737-1277">Call (210) 737-1277</a>
+            <a class="button button-secondary" href="#contact">Contact details</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Abstract automotive line illustration">
+          <svg viewBox="0 0 480 330" fill="none" role="img" aria-labelledby="auto-art-title">
+            <title id="auto-art-title">Abstract automotive line art</title>
+            <path d="M72 219h34l22-63c5-14 16-23 31-25l48-8 38-43c8-9 18-14 30-14h50c13 0 23 5 31 16l37 51 31 15c13 6 21 18 21 32v39h-28" stroke="#0f6d68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M106 219h216m44 0h58M128 158h260M179 127l-26 31m93-75-17 75m103-75 34 75" stroke="#0f6d68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M91 220a30 30 0 1 0 60 0m194 0a30 30 0 1 0 60 0" stroke="#182120" stroke-width="5"/>
+            <circle cx="121" cy="220" r="10" stroke="#182120" stroke-width="4"/>
+            <circle cx="315" cy="220" r="10" stroke="#182120" stroke-width="4"/>
+            <path d="M191 242h43m-21-22v43m-15-7 15-15 15 15" stroke="#0f6d68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M235 28v23m-11-11h23M395 84v16m-8-8h16M79 103v14m-7-7h14" stroke="#7ca99e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M60 274h354" stroke="#c7d9d2" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="art-tag">Auto repair shop</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">Auto repair services</h2>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v5m8.5 3.5h-5M12 20.5v-5m-8.5-3.5h5"/></svg></span>
+            <h3>Brake repair</h3>
+            <p>Inspection and repair of brake components.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1 13H6L5 7Z"/><path d="M8 7V4h8v3m-5 4v5m2-3h-4"/></svg></span>
+            <h3>Oil changes and tune-ups</h3>
+            <p>Routine oil service and tune-up work.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V8l8-4 8 4v10l-8 3-8-3Z"/><path d="m9 14 2-4 2 4 2-4m-7 6h8"/></svg></span>
+            <h3>Engine diagnostics</h3>
+            <p>Testing to help identify engine-related issues.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="1.5"/><path d="M9 7V5h6v2m-7 6h3m-1.5-1.5v3m5-1.5h2"/></svg></span>
+            <h3>Battery and electrical work</h3>
+            <p>Battery, wiring, and electrical system work.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.3"/><path d="M12 3.5v5m8.5 3.5h-5M12 20.5v-5m-8.5-3.5h5"/></svg></span>
+            <h3>Tire service</h3>
+            <p>Tire inspection and related service work.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14v9H5zM8 5v3m8-3v3M8 17v2m8-2v2M8 12h.01M12 12h.01M16 12h.01"/><path d="M9 15h6"/></svg></span>
+            <h3>Air conditioning repair</h3>
+            <p>Inspection and repair of vehicle A/C systems.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" aria-labelledby="trust-title">
+      <div class="container trust-inner">
+        <div class="trust-copy">
+          <p class="eyebrow">Google rating</p>
+          <h2 id="trust-title">A clear look at the customer rating.</h2>
+        </div>
+        <div class="rating-panel">
+          <div class="rating-number">4.8 <span>out of 5</span></div>
+          <div class="rating-reviews">159 Google reviews</div>
+          <p class="rating-note">Rated 4.8 out of 5 from 159 Google reviews.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Contact Jackie's Auto Clinic</h2>
+          <div class="contact-details">
+            <div>
+              <span class="detail-label">Phone</span>
+              <a class="detail-value" href="tel:+12107371277" aria-label="Call Jackie's Auto Clinic at (210) 737-1277">(210) 737-1277</a>
+            </div>
+            <div>
+              <span class="detail-label">Address</span>
+              <address class="detail-value">410 W Norwood Ct, San Antonio, TX</address>
+            </div>
+          </div>
+        </div>
+        <div class="contact-action">
+          <a class="button button-primary" href="tel:+12107371277" aria-label="Call Jackie's Auto Clinic at (210) 737-1277">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.8h3l1.4 4-2 1.6a15 15 0 0 0 5.2 5.2l1.6-2 4 1.4v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 5 6a2 2 0 0 1 2-2.2Z"/></svg>
+            Call (210) 737-1277
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-brand">Jackie's Auto Clinic</span>
+      <span>Concept preview — not the live site</span>
+    </div>
+  </footer>
+
+  <div class="mobile-call">
+    <a href="tel:+12107371277" aria-label="Call Jackie's Auto Clinic at (210) 737-1277">Call (210) 737-1277</a>
+  </div>
+</body>
+</html>
