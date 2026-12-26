@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>The Busted Knuckle auto repair | auto repair shop</title>
+  <meta name='description' content='The Busted Knuckle auto repair is an auto repair shop in San Antonio. Call (210) 680-0404 or visit 7120 Bandera Rd, San Antonio, TX.'>
+  <style>
+    :root {
+      --red: #b3202a;
+      --ink: #1b1d22;
+      --paper: #f7f5f2;
+      --white: #fff;
+      --muted: #666970;
+      --line: #e5e1dc;
+      --container: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    a:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin-inline: auto;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247, 245, 242, .96);
+      border-bottom: 1px solid rgba(27, 29, 34, .09);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 11px;
+      background: var(--red);
+      color: var(--white);
+    }
+    .header-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .header-call svg { color: var(--red); }
+    .hero { padding: clamp(64px, 8vw, 108px) 0 88px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      align-items: center;
+      gap: clamp(40px, 7vw, 90px);
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 680px;
+      margin: 0;
+      font-size: clamp(42px, 6vw, 70px);
+      letter-spacing: -.065em;
+      line-height: 1.03;
+    }
+    .hero-copy {
+      max-width: 490px;
+      margin: 23px 0 0;
+      color: #55585e;
+      font-size: 17px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 13px;
+      margin-top: 30px;
+    }
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--red); color: var(--white); }
+    .button-primary:hover { background: #941923; }
+    .button-secondary { border-color: #d6d1cb; background: transparent; color: var(--ink); }
+    .button-secondary:hover { background: var(--white); }
+    .hero-art {
+      position: relative;
+      min-height: 405px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #22252b;
+      color: var(--white);
+      isolation: isolate;
+    }
+    .hero-art::before,
+    .hero-art::after {
+      position: absolute;
+      z-index: -1;
+      content: '';
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 50%;
+    }
+    .hero-art::before { width: 340px; height: 340px; }
+    .hero-art::after { width: 430px; height: 430px; }
+    .art-grid {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .23;
+      background-image: linear-gradient(rgba(255,255,255,.11) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.11) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(135deg, transparent 6%, black 48%, transparent 100%);
+    }
+    .hero-art svg { width: min(86%, 430px); height: auto; }
+    .art-caption {
+      position: absolute;
+      right: 24px;
+      bottom: 21px;
+      color: rgba(255,255,255,.62);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .18em;
+    }
+    .services { padding: 84px 0 94px; background: var(--white); }
+    .section-intro { max-width: 620px; margin-bottom: 34px; }
+    .section-kicker {
+      margin: 0 0 10px;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 42px);
+      letter-spacing: -.045em;
+      line-height: 1.12;
+    }
+    .section-copy { margin: 12px 0 0; color: var(--muted); }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      min-height: 188px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--white);
+    }
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 19px;
+      border-radius: 10px;
+      background: #f8e9e9;
+      color: var(--red);
+    }
+    .service-card h3 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: -.025em;
+      line-height: 1.3;
+    }
+    .service-card p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .trust {
+      padding: 76px 0;
+      background: var(--ink);
+      color: var(--white);
+    }
+    .trust-inner {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .trust .section-kicker { color: #f17a80; }
+    .trust h2 { max-width: 420px; }
+    .trust-stats {
+      display: flex;
+      align-items: center;
+      gap: clamp(28px, 6vw, 70px);
+      padding: 27px 0 27px 42px;
+      border-left: 1px solid rgba(255,255,255,.2);
+    }
+    .stat-value {
+      display: block;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .stat-label { display: block; margin-top: 10px; color: #c7c8cb; font-size: 14px; }
+    .trust-line { margin: 24px 0 0; color: #d1d2d4; font-size: 14px; }
+    .contact { padding: 88px 0; }
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 32px;
+      padding: clamp(30px, 6vw, 64px);
+      border-radius: 20px;
+      background: var(--red);
+      color: var(--white);
+    }
+    .contact-panel .section-kicker { color: #ffdadd; }
+    .contact-panel h2 { max-width: 510px; }
+    .contact-details { margin: 21px 0 0; color: rgba(255,255,255,.9); font-size: 16px; }
+    .contact-details a { color: var(--white); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .contact-address { display: block; margin-top: 5px; }
+    .button-light { min-height: 58px; padding-inline: 25px; background: var(--white); color: var(--ink); white-space: nowrap; }
+    .button-light:hover { background: #f0ece8; }
+    .site-footer { padding: 25px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-name { font-size: 13px; font-weight: 800; }
+    .footer-note { color: var(--muted); font-size: 12px; }
+    .mobile-call { display: none; }
+
+    @media (max-width: 900px) {
+      .hero-grid { gap: 38px; }
+      .hero-art { min-height: 350px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-inner { grid-template-columns: 1fr; gap: 25px; }
+      .trust-stats { padding-left: 0; border-left: 0; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(var(--container), calc(100% - 36px)); }
+      body { padding-bottom: 78px; }
+      .header-inner { min-height: 68px; }
+      .brand { font-size: 13px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .header-call { font-size: 0; gap: 0; }
+      .hero { padding: 58px 0 68px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      h1 { max-width: 590px; font-size: clamp(42px, 12vw, 58px); }
+      .hero-copy { font-size: 16px; }
+      .hero-art { min-height: 300px; }
+      .services { padding: 66px 0 72px; }
+      .service-grid { grid-template-columns: 1fr; gap: 12px; }
+      .service-card { min-height: auto; padding: 21px; }
+      .service-icon { margin-bottom: 14px; }
+      .trust { padding: 62px 0; }
+      .trust-stats { gap: 30px; }
+      .stat-value { font-size: clamp(30px, 9vw, 42px); }
+      .contact { padding: 64px 0; }
+      .contact-panel { grid-template-columns: 1fr; gap: 25px; padding: 30px 24px; }
+      .button-light { justify-self: start; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .mobile-call {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 20;
+        display: block;
+        padding: 11px 18px calc(11px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(27,29,34,.12);
+        background: var(--paper);
+      }
+      .mobile-call a {
+        width: 100%;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border-radius: 8px;
+        background: var(--red);
+        color: var(--white);
+        font-size: 15px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+    }
+    @media (max-width: 390px) {
+      .trust-stats { gap: 20px; }
+      .stat-label { font-size: 12px; }
+      .actions { align-items: stretch; flex-direction: column; }
+      .actions .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class='site-header'>
+    <div class='container header-inner'>
+      <a class='brand' href='#top' aria-label='The Busted Knuckle auto repair, home'>
+        <span class='brand-mark' aria-hidden='true'>
+          <svg viewBox='0 0 24 24' width='22' height='22' fill='none' focusable='false'>
+            <path d='M14.7 6.2a5.1 5.1 0 0 0-6.5 6.5l-4.7 4.7a2 2 0 0 0 2.8 2.8l4.7-4.7a5.1 5.1 0 0 0 6.5-6.5l-3.1 3.1-2.8-2.8 3.1-3.1Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/>
+          </svg>
+        </span>
+        <span>The Busted Knuckle<br>auto repair</span>
+      </a>
+      <a class='header-call' href='tel:+12106800404' aria-label='Call The Busted Knuckle auto repair at (210) 680-0404'>
+        <svg viewBox='0 0 24 24' width='19' height='19' fill='none' aria-hidden='true' focusable='false'>
+          <path d='M7 3.8h3l1.5 4.1-2 1.5a15 15 0 0 0 5.1 5.1l1.5-2 4.1 1.5v3c0 1.1-.9 2-2 2A15.5 15.5 0 0 1 5 5.8c0-1.1.9-2 2-2Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/>
+        </svg>
+        (210) 680-0404
+      </a>
+    </div>
+  </header>
+
+  <main id='top'>
+    <section class='hero' aria-labelledby='hero-title'>
+      <div class='container hero-grid'>
+        <div>
+          <p class='eyebrow'>Auto repair · San Antonio</p>
+          <h1 id='hero-title'>Straight-talking auto repair in San Antonio.</h1>
+          <p class='hero-copy'>The Busted Knuckle auto repair is an auto repair shop in San Antonio.</p>
+          <div class='actions'>
+            <a class='button button-primary' href='tel:+12106800404' aria-label='Call The Busted Knuckle auto repair at (210) 680-0404'>
+              <svg viewBox='0 0 24 24' width='18' height='18' fill='none' aria-hidden='true' focusable='false'>
+                <path d='M7 3.8h3l1.5 4.1-2 1.5a15 15 0 0 0 5.1 5.1l1.5-2 4.1 1.5v3c0 1.1-.9 2-2 2A15.5 15.5 0 0 1 5 5.8c0-1.1.9-2 2-2Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/>
+              </svg>
+              Call (210) 680-0404
+            </a>
+            <a class='button button-secondary' href='#contact'>Contact details</a>
+          </div>
+        </div>
+        <div class='hero-art' aria-label='Abstract auto repair line illustration' role='img'>
+          <div class='art-grid' aria-hidden='true'></div>
+          <svg viewBox='0 0 460 360' fill='none' aria-hidden='true' focusable='false'>
+            <circle cx='230' cy='180' r='119' stroke='#d5d4d1' stroke-width='2'/>
+            <circle cx='230' cy='180' r='88' stroke='#b3202a' stroke-width='8'/>
+            <circle cx='230' cy='180' r='56' stroke='#d5d4d1' stroke-width='2'/>
+            <circle cx='230' cy='180' r='21' stroke='#b3202a' stroke-width='5'/>
+            <path d='M230 124v35M230 201v35M174 180h35M251 180h35M190 140l25 25M245 195l25 25M270 140l-25 25M215 195l-25 25' stroke='#d5d4d1' stroke-width='3' stroke-linecap='round'/>
+            <path d='M355 71a48 48 0 0 1-57 61L177 253l-30-30 121-121a48 48 0 0 1 61-57l-28 28 26 26 28-28Z' fill='#22252b' stroke='#f7f5f2' stroke-width='3' stroke-linejoin='round'/>
+            <path d='m163 239 20 20M302 132l19 19' stroke='#b3202a' stroke-width='5' stroke-linecap='round'/>
+            <circle cx='93' cy='85' r='4' fill='#b3202a'/>
+            <circle cx='369' cy='270' r='4' fill='#b3202a'/>
+            <path d='M61 286h62M337 75h45' stroke='#d5d4d1' stroke-width='2' stroke-linecap='round' opacity='.6'/>
+          </svg>
+          <span class='art-caption'>AUTO REPAIR</span>
+        </div>
+      </div>
+    </section>
+
+    <section class='services' aria-labelledby='services-title'>
+      <div class='container'>
+        <div class='section-intro'>
+          <p class='section-kicker'>Services</p>
+          <h2 id='services-title'>Auto repair services</h2>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'>
+            <div class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 24 24' width='23' height='23' fill='none' focusable='false'><circle cx='12' cy='12' r='8.5' stroke='currentColor' stroke-width='1.7'/><circle cx='12' cy='12' r='3' stroke='currentColor' stroke-width='1.7'/><path d='M12 3.5v5M20.5 12h-5M12 20.5v-5M3.5 12h5' stroke='currentColor' stroke-width='1.5'/></svg>
+            </div>
+            <h3>Brake repair and inspection</h3>
+            <p>Brake component repair and inspection.</p>
+          </article>
+          <article class='service-card'>
+            <div class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 24 24' width='23' height='23' fill='none' focusable='false'><path d='M12 3.5c-2.1 3.2-6 7.3-6 11a6 6 0 0 0 12 0c0-3.7-3.9-7.8-6-11Z' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round'/><path d='M9 15.2a3.1 3.1 0 0 0 3.1 3.1' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/></svg>
+            </div>
+            <h3>Oil changes and routine maintenance</h3>
+            <p>Oil changes and routine maintenance tasks.</p>
+          </article>
+          <article class='service-card'>
+            <div class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 24 24' width='23' height='23' fill='none' focusable='false'><path d='M5 8.5h14v10H5zM8 8.5V5h8v3.5M8 12h2M14 12h2M8 15.5h2M14 15.5h2' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/><path d='M3 11H5M19 11h2' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/></svg>
+            </div>
+            <h3>Engine diagnostics and check-engine lights</h3>
+            <p>Engine diagnostics and check-engine lights.</p>
+          </article>
+          <article class='service-card'>
+            <div class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 24 24' width='23' height='23' fill='none' focusable='false'><circle cx='12' cy='12' r='8.5' stroke='currentColor' stroke-width='1.7'/><circle cx='12' cy='12' r='4' stroke='currentColor' stroke-width='1.7'/><path d='M12 3.5v2M20.5 12h-2M12 20.5v-2M3.5 12h2' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/></svg>
+            </div>
+            <h3>Tire rotation and alignment checks</h3>
+            <p>Tire rotation and alignment checks.</p>
+          </article>
+          <article class='service-card'>
+            <div class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 24 24' width='23' height='23' fill='none' focusable='false'><rect x='4' y='6' width='16' height='14' rx='2' stroke='currentColor' stroke-width='1.7'/><path d='M8 6V4h8v2M12 9v5M9.5 11.5h5' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>
+            </div>
+            <h3>Battery and electrical testing</h3>
+            <p>Battery and vehicle electrical testing.</p>
+          </article>
+          <article class='service-card'>
+            <div class='service-icon' aria-hidden='true'>
+              <svg viewBox='0 0 24 24' width='23' height='23' fill='none' focusable='false'><path d='M4 8h3M4 12h5M4 16h3M20 8h-3M20 12h-5M20 16h-3' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/><path d='M11 7.5c-2 1-2 2.5 0 3.5s2 2.5 0 3.5-2 2.5 0 3.5M14 7.5c-2 1-2 2.5 0 3.5s2 2.5 0 3.5-2 2.5 0 3.5' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'/></svg>
+            </div>
+            <h3>Air conditioning service</h3>
+            <p>Vehicle air conditioning systems.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='trust' aria-labelledby='trust-title'>
+      <div class='container trust-inner'>
+        <div>
+          <p class='section-kicker'>Google rating</p>
+          <h2 id='trust-title'>A customer rating at a glance.</h2>
+        </div>
+        <div>
+          <div class='trust-stats' aria-label='Google rating and review count'>
+            <div>
+              <span class='stat-value'>4.8 out of 5</span>
+              <span class='stat-label'>Google rating</span>
+            </div>
+            <div>
+              <span class='stat-value'>236</span>
+              <span class='stat-label'>Google reviews</span>
+            </div>
+          </div>
+          <p class='trust-line'>Rated 4.8 out of 5 from 236 Google reviews.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class='contact' id='contact' aria-labelledby='contact-title'>
+      <div class='container contact-panel'>
+        <div>
+          <p class='section-kicker'>Contact</p>
+          <h2 id='contact-title'>The Busted Knuckle auto repair</h2>
+          <p class='contact-details'>
+            <a href='tel:+12106800404' aria-label='Call The Busted Knuckle auto repair at (210) 680-0404'>(210) 680-0404</a>
+            <span class='contact-address'>7120 Bandera Rd, San Antonio, TX</span>
+          </p>
+        </div>
+        <a class='button button-light' href='tel:+12106800404' aria-label='Call The Busted Knuckle auto repair at (210) 680-0404'>
+          <svg viewBox='0 0 24 24' width='19' height='19' fill='none' aria-hidden='true' focusable='false'><path d='M7 3.8h3l1.5 4.1-2 1.5a15 15 0 0 0 5.1 5.1l1.5-2 4.1 1.5v3c0 1.1-.9 2-2 2A15.5 15.5 0 0 1 5 5.8c0-1.1.9-2 2-2Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>
+          Call (210) 680-0404
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class='site-footer'>
+    <div class='container footer-inner'>
+      <span class='footer-name'>The Busted Knuckle auto repair</span>
+      <span class='footer-note'>Concept preview — not the live site</span>
+    </div>
+  </footer>
+
+  <div class='mobile-call'>
+    <a href='tel:+12106800404' aria-label='Call The Busted Knuckle auto repair at (210) 680-0404'>
+      <svg viewBox='0 0 24 24' width='18' height='18' fill='none' aria-hidden='true' focusable='false'><path d='M7 3.8h3l1.5 4.1-2 1.5a15 15 0 0 0 5.1 5.1l1.5-2 4.1 1.5v3c0 1.1-.9 2-2 2A15.5 15.5 0 0 1 5 5.8c0-1.1.9-2 2-2Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>
+      Call (210) 680-0404
+    </a>
+  </div>
+</body>
+</html>
