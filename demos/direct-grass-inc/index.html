@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153b32">
+  <title>Direct Grass, Inc | Landscaping in Humble, TX</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pine: #153b32;
+      --pine-deep: #102f29;
+      --leaf: #b9d779;
+      --leaf-bright: #d9edaa;
+      --cream: #f6f5ed;
+      --paper: #fffef9;
+      --ink: #18352d;
+      --muted: #64756d;
+      --line: #dfe5d9;
+      --clay: #eaa76f;
+      --shadow: 0 18px 50px rgba(24, 53, 45, .09);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #e39a58; outline-offset: 4px; border-radius: 6px; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; background: rgba(255, 254, 249, .94);
+      border-bottom: 1px solid rgba(21, 59, 50, .09); backdrop-filter: blur(14px);
+    }
+    .header-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 760; letter-spacing: -.035em; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--pine); color: var(--leaf-bright); font-size: 14px; letter-spacing: -.06em;
+    }
+    .brand-name { font-size: 17px; }
+    .header-actions { display: flex; align-items: center; gap: 25px; }
+    .header-phone { color: var(--pine); font-weight: 730; text-decoration: none; white-space: nowrap; }
+    .header-quote, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px;
+      padding: 0 20px; border-radius: 999px; background: var(--pine); color: #fffef8; text-decoration: none;
+      font-weight: 700; border: 1px solid var(--pine); transition: transform .18s ease, background .18s ease;
+    }
+    .header-quote:hover, .button:hover { background: #205345; transform: translateY(-2px); }
+    .hero { overflow: hidden; position: relative; padding: 76px 0 82px; background: var(--cream); }
+    .hero::before { content: ""; position: absolute; width: 540px; height: 540px; border-radius: 50%; right: -145px; top: -295px; background: radial-gradient(circle, rgba(217, 237, 170, .65), rgba(217, 237, 170, 0) 69%); pointer-events: none; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: 55px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 21px; color: #52704e; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 27px; height: 2px; background: #8da95c; }
+    h1 { max-width: 590px; margin: 0; color: var(--pine); font-size: clamp(42px, 5.8vw, 72px); line-height: 1.02; letter-spacing: -.065em; }
+    .hero-copy { max-width: 480px; margin: 22px 0 29px; color: #50645a; font-size: 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button-secondary { color: var(--pine); background: transparent; border-color: #bdc9b7; }
+    .button-secondary:hover { background: #fffef9; }
+    .hero-art { position: relative; min-width: 0; }
+    .hero-art svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 28px rgba(27, 55, 40, .11)); }
+    .art-note { position: absolute; bottom: 19px; left: 18px; padding: 11px 16px; border: 1px solid rgba(21, 59, 50, .08); border-radius: 14px; background: rgba(255, 254, 249, .9); color: var(--pine); font-size: 12px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+    .section { padding: 88px 0; }
+    .section-heading { max-width: 660px; margin-bottom: 35px; }
+    .section-kicker { margin: 0 0 11px; color: #71894e; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 0; color: var(--pine); font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -.05em; }
+    .section-intro { margin: 14px 0 0; color: var(--muted); font-size: 16px; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .service-card { min-height: 220px; padding: 25px 25px 23px; border: 1px solid var(--line); border-radius: 19px; background: #fff; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #c8d5ba; }
+    .service-icon { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 19px; border-radius: 15px; background: #edf3e2; color: var(--pine); }
+    .service-icon svg { width: 25px; height: 25px; }
+    .service-card h3 { margin: 0 0 8px; color: var(--pine); font-size: 17px; letter-spacing: -.025em; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .trust { padding: 58px 0; background: var(--pine); color: var(--paper); }
+    .trust-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .trust h2 { max-width: 440px; color: var(--paper); font-size: clamp(30px, 4vw, 42px); }
+    .trust-label { margin: 12px 0 0; color: #c9d6cb; font-size: 14px; }
+    .rating-card { display: flex; align-items: center; gap: 24px; padding: 23px 28px; border: 1px solid rgba(255,255,255,.2); border-radius: 19px; background: rgba(255,255,255,.07); }
+    .rating-number { color: var(--leaf-bright); font-size: 40px; font-weight: 780; line-height: 1; letter-spacing: -.06em; white-space: nowrap; }
+    .rating-details { padding-left: 23px; border-left: 1px solid rgba(255,255,255,.25); }
+    .rating-details strong { display: block; font-size: 15px; }
+    .rating-details span { display: block; margin-top: 4px; color: #c9d6cb; font-size: 13px; }
+    .contact { padding: 88px 0 94px; background: linear-gradient(135deg, #f3f4e9 0%, #f8f5eb 56%, #eeeedd 100%); }
+    .contact-panel { display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: 54px; padding: clamp(28px, 5vw, 56px); border: 1px solid rgba(21, 59, 50, .1); border-radius: 25px; background: rgba(255, 254, 249, .8); box-shadow: 0 18px 55px rgba(34, 54, 38, .06); }
+    .contact-copy h2 { max-width: 500px; }
+    .contact-copy > p { margin: 15px 0 0; color: var(--muted); }
+    .contact-details { display: grid; gap: 17px; margin: 25px 0 0; }
+    .contact-line { display: flex; align-items: flex-start; gap: 12px; color: var(--pine); }
+    .contact-line svg { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 2px; color: #75944d; }
+    .contact-line a { text-decoration-thickness: 1px; text-underline-offset: 3px; font-weight: 680; }
+    .contact-action { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+    .call-button { min-height: 66px; font-size: 18px; border-radius: 16px; }
+    .call-button svg { width: 21px; height: 21px; }
+    .contact-hint { margin: 0; color: var(--muted); text-align: center; font-size: 13px; }
+    footer { padding: 25px 0 30px; background: var(--paper); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { color: var(--pine); font-size: 14px; font-weight: 760; }
+    .footer-note { margin: 0; color: #718078; font-size: 12px; }
+    .mobile-callbar { display: none; }
+    @media (max-width: 820px) {
+      .hero { padding: 61px 0 65px; }
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: 25px; }
+      .hero-copy { font-size: 16px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-panel { gap: 30px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 36px, 500px); }
+      .header-inner { min-height: 68px; gap: 10px; }
+      .brand { gap: 9px; }
+      .brand-mark { width: 36px; height: 36px; border-radius: 12px; font-size: 12px; }
+      .brand-name { font-size: 15px; }
+      .header-actions { gap: 12px; }
+      .header-phone { font-size: 0; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
+      .header-phone::before { content: ""; width: 17px; height: 17px; display: block; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.92a16 16 0 0 0 6 6l1.29-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.57 2.8.69A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E") center / contain no-repeat; }
+      .header-quote { min-height: 40px; padding: 0 13px; font-size: 12px; }
+      .hero { padding: 49px 0 50px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 25px; }
+      .eyebrow { margin-bottom: 16px; }
+      h1 { font-size: clamp(42px, 12vw, 57px); }
+      .hero-copy { margin: 16px 0 22px; font-size: 16px; }
+      .hero-actions { gap: 10px; }
+      .hero-actions .button { min-height: 46px; padding: 0 15px; font-size: 13px; }
+      .hero-art { width: min(100%, 470px); margin: 0 auto; }
+      .art-note { bottom: 12px; left: 12px; padding: 8px 11px; font-size: 10px; }
+      .section { padding: 65px 0; }
+      .section-heading { margin-bottom: 24px; }
+      .service-grid { grid-template-columns: 1fr; gap: 12px; }
+      .service-card { min-height: 0; padding: 20px; }
+      .service-icon { margin-bottom: 13px; }
+      .trust { padding: 44px 0; }
+      .trust-inner { flex-direction: column; align-items: flex-start; gap: 23px; }
+      .rating-card { width: 100%; justify-content: flex-start; padding: 19px; gap: 18px; }
+      .rating-number { font-size: 34px; }
+      .rating-details { padding-left: 17px; }
+      .contact { padding: 62px 0 72px; }
+      .contact-panel { grid-template-columns: 1fr; gap: 26px; padding: 26px 21px; border-radius: 20px; }
+      .contact-details { margin-top: 21px; }
+      .call-button { min-height: 60px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .mobile-callbar { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: flex; justify-content: center; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 254, 249, .96); border-top: 1px solid rgba(21, 59, 50, .12); box-shadow: 0 -8px 24px rgba(20, 45, 35, .08); backdrop-filter: blur(12px); }
+      .mobile-callbar a { display: flex; align-items: center; justify-content: center; gap: 10px; width: min(100%, 500px); min-height: 49px; border-radius: 14px; background: var(--pine); color: #fffef8; text-decoration: none; font-size: 15px; font-weight: 760; }
+      .mobile-callbar svg { width: 19px; height: 19px; }
+      body { padding-bottom: 74px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Direct Grass, Inc home">
+        <span class="brand-mark" aria-hidden="true">DG</span>
+        <span class="brand-name">Direct Grass, Inc</span>
+      </a>
+      <nav class="header-actions" aria-label="Main navigation">
+        <a class="header-phone" href="tel:+12815489990" aria-label="Call Direct Grass, Inc at (281) 548-9990">(281) 548-9990</a>
+        <a class="header-quote" href="#contact">Request a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Humble, TX</p>
+          <h1 id="hero-title">Landscaping service in Humble, TX</h1>
+          <p class="hero-copy">Landscaping in Humble, TX.</p>
+          <div class="hero-actions">
+            <a class="button" href="tel:+12815489990">Call (281) 548-9990</a>
+            <a class="button button-secondary" href="#contact">Request a quote</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 620 480" role="img" aria-labelledby="yard-title yard-desc">
+            <title id="yard-title">Illustrated landscape</title>
+            <desc id="yard-desc">A stylized garden scene with layered green lawn, a curved path, shrubs, and a bright sun.</desc>
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7edcf"/><stop offset="1" stop-color="#d8e9c8"/></linearGradient>
+              <linearGradient id="lawn" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#9ebd67"/><stop offset="1" stop-color="#537e4e"/></linearGradient>
+              <linearGradient id="path" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d4aa"/><stop offset="1" stop-color="#d6aa78"/></linearGradient>
+              <clipPath id="art-clip"><rect x="8" y="8" width="604" height="464" rx="30"/></clipPath>
+            </defs>
+            <g clip-path="url(#art-clip)">
+              <rect x="8" y="8" width="604" height="464" fill="url(#sky)"/>
+              <circle cx="500" cy="91" r="38" fill="#efb775" opacity=".9"/>
+              <path d="M8 219c73-47 140-44 203-16 61 28 114 25 169-1 81-39 156-30 232 12v258H8z" fill="#b9d18a"/>
+              <path d="M8 278c93-45 172-40 249-6 73 33 126 25 190-10 57-31 111-32 165-6v216H8z" fill="url(#lawn)"/>
+              <path d="M292 472c39-60 60-105 42-147-14-34-38-57-32-92 4-23 22-45 57-65-4 34 5 57 31 82 41 41 62 84 57 129-4 36-22 67-42 93z" fill="url(#path)"/>
+              <path d="M310 472c28-54 42-92 27-129-12-28-29-45-25-76" fill="none" stroke="#f6e3c5" stroke-width="4" opacity=".72"/>
+              <g fill="#376949">
+                <circle cx="102" cy="286" r="39"/><circle cx="145" cy="277" r="49"/><circle cx="192" cy="294" r="36"/>
+                <circle cx="415" cy="282" r="31"/><circle cx="454" cy="266" r="42"/><circle cx="494" cy="286" r="34"/>
+              </g>
+              <g fill="#789c56">
+                <circle cx="102" cy="276" r="29"/><circle cx="143" cy="265" r="35"/><circle cx="185" cy="283" r="26"/>
+                <circle cx="417" cy="275" r="23"/><circle cx="453" cy="255" r="30"/><circle cx="490" cy="278" r="24"/>
+              </g>
+              <g fill="#d9e9a9">
+                <circle cx="90" cy="268" r="4"/><circle cx="129" cy="252" r="4"/><circle cx="169" cy="275" r="4"/><circle cx="441" cy="246" r="4"/><circle cx="480" cy="269" r="4"/>
+              </g>
+              <path d="M8 410c91-30 166-25 235 3 65 26 132 29 208 2 65-23 117-20 161-8v65H8z" fill="#426b45" opacity=".72"/>
+              <g fill="#d2e29c" opacity=".9">
+                <path d="M66 420c8-20 14-20 19 0-5-4-12-4-19 0z"/><path d="M213 440c8-20 14-20 19 0-5-4-12-4-19 0z"/><path d="M542 418c8-20 14-20 19 0-5-4-12-4-19 0z"/>
+              </g>
+            </g>
+            <rect x="8" y="8" width="604" height="464" rx="30" fill="none" stroke="#fffef9" stroke-width="7"/>
+          </svg>
+          <span class="art-note">Landscaping · Humble, TX</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">Services</p>
+          <h2 id="services-title">Care for every corner of the landscape.</h2>
+          <p class="section-intro">Explore common landscaping services for lawns, planting beds, and outdoor spaces.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 14l2-3 2 3m2 0 2-5 2 5m2 0 2-3 2 3"/><path d="M5 21h14"/></svg></span>
+            <h3>Lawn care &amp; maintenance</h3>
+            <p>Regular mowing, edging, and cleanup help lawns look tidy.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6M4 10h16"/></svg></span>
+            <h3>Landscape design</h3>
+            <p>A design plan can bring structure and flow to an outdoor space.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9m0 0-4-3m4 3 4-3"/><path d="M5 14a7 7 0 1 0 14 0M3 20h18"/></svg></span>
+            <h3>Irrigation &amp; sprinkler repair</h3>
+            <p>Sprinkler checks and repairs help water reach the right areas.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></svg></span>
+            <h3>Stone &amp; masonry work</h3>
+            <p>Stonework can define paths, borders, and gathering spaces.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8m0 5-5-4m5 1 5-5"/><path d="M12 8c-3-1-5-3-5-5 3 0 5 1 5 5Zm0 2c0-4 2-6 5-7 0 3-2 6-5 7Z"/><path d="M8 21h8"/></svg></span>
+            <h3>Tree trimming &amp; pruning</h3>
+            <p>Selective trimming supports a clear, balanced canopy.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19c2-2 3-2 5 0s3 2 5 0 3-2 6 0"/><path d="M4 14c2-2 3-2 5 0s3 2 5 0 3-2 6 0"/><path d="M7 9l2-4m6 4 2-4"/></svg></span>
+            <h3>Mulch &amp; bed maintenance</h3>
+            <p>A fresh layer of mulch can frame beds and help retain soil moisture.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" aria-labelledby="trust-title">
+      <div class="wrap trust-inner">
+        <div>
+          <h2 id="trust-title">A Google rating at a glance.</h2>
+          <p class="trust-label">Direct Grass, Inc on Google</p>
+        </div>
+        <div class="rating-card" aria-label="Google rating: 4.3 out of 5, 220 Google reviews">
+          <span class="rating-number">4.3 <span style="font-size:17px;letter-spacing:0">out of 5</span></span>
+          <span class="rating-details"><strong>220 Google reviews</strong><span>Google rating</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <p class="section-kicker">Contact</p>
+            <h2 id="contact-title">Get in touch with Direct Grass, Inc.</h2>
+            <div class="contact-details">
+              <div class="contact-line">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.92a16 16 0 0 0 6 6l1.29-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.57 2.8.69A2 2 0 0 1 22 16.92z"/></svg>
+                <a href="tel:+12815489990">(281) 548-9990</a>
+              </div>
+              <div class="contact-line">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span>17130 US-59, Humble, TX 77396</span>
+              </div>
+            </div>
+          </div>
+          <div class="contact-action">
+            <a class="button call-button" href="tel:+12815489990">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.92a16 16 0 0 0 6 6l1.29-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.57 2.8.69A2 2 0 0 1 22 16.92z"/></svg>
+              Call (281) 548-9990
+            </a>
+            <p class="contact-hint">Direct Grass, Inc · Humble, TX</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span class="footer-brand">Direct Grass, Inc</span>
+      <p class="footer-note">Concept preview — not the live site</p>
+    </div>
+  </footer>
+
+  <div class="mobile-callbar">
+    <a href="tel:+12815489990" aria-label="Call Direct Grass, Inc at (281) 548-9990">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.92a16 16 0 0 0 6 6l1.29-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.57 2.8.69A2 2 0 0 1 22 16.92z"/></svg>
+      (281) 548-9990
+    </a>
+  </div>
+</body>
+</html>
