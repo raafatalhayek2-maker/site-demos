@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='theme-color' content='#f6f4ee'>
+  <meta name='description' content='Heating and air conditioning service in Houston, TX. Just-N-Time AC and Heating.'>
+  <title>Just-N-Time AC and Heating | Houston, TX</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #193432;
+      --ink-soft: #405653;
+      --deep: #142c2b;
+      --paper: #f6f4ee;
+      --white: #fffefa;
+      --line: #dce3dc;
+      --orange: #e98e57;
+      --orange-dark: #b95f2c;
+      --mint: #dce9df;
+      --shadow: 0 18px 48px rgba(18, 42, 40, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute;
+      z-index: 30;
+      top: 8px;
+      left: 8px;
+      transform: translateY(-160%);
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 750;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(25, 52, 50, .09);
+      background: rgba(246, 244, 238, .94);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--deep);
+      color: #f6b47f;
+    }
+    .brand-mark svg { width: 23px; height: 23px; }
+    .brand-name {
+      max-width: 180px;
+      font-size: .93rem;
+      font-weight: 780;
+      letter-spacing: -.035em;
+      line-height: 1.15;
+    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .header-call, .header-quote {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-size: .88rem;
+      font-weight: 760;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform .18s ease, background-color .18s ease;
+    }
+    .header-call { padding: 0 14px; color: var(--ink); }
+    .header-call:hover { background: #e9e8df; }
+    .call-short { display: none; }
+    .header-quote {
+      padding: 0 17px;
+      background: var(--ink);
+      color: var(--white);
+    }
+    .header-quote:hover { background: #294744; transform: translateY(-1px); }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      color: #f8f6ef;
+      background-color: var(--deep);
+      background-image: radial-gradient(ellipse at 81% 25%, rgba(83, 134, 120, .33), transparent 34%), radial-gradient(ellipse at 12% 100%, rgba(228, 139, 83, .13), transparent 36%);
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      right: -105px;
+      bottom: -240px;
+      width: 480px;
+      height: 480px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 50%;
+      content: '';
+    }
+    .hero-grid {
+      min-height: 580px;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      align-items: center;
+      gap: clamp(36px, 6vw, 82px);
+      padding-top: 62px;
+      padding-bottom: 68px;
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: #f1ad78;
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 5px rgba(233, 142, 87, .13);
+    }
+    h1 {
+      max-width: 11ch;
+      margin: 0;
+      font-size: clamp(3rem, 5.5vw, 5.05rem);
+      font-weight: 760;
+      letter-spacing: -.075em;
+      line-height: .99;
+    }
+    .hero-copy > p {
+      max-width: 450px;
+      margin: 23px 0 0;
+      color: #c8d4ce;
+      font-size: clamp(1rem, 1.3vw, 1.12rem);
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: .94rem;
+      font-weight: 780;
+      text-decoration: none;
+      transition: transform .18s ease, background-color .18s ease, border-color .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--orange); color: #1b2e2b; }
+    .button-primary:hover { background: #f2a16b; }
+    .button-outline { border-color: rgba(255, 255, 255, .35); color: #fffefa; }
+    .button-outline:hover { border-color: rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .07); }
+    .button svg { width: 18px; height: 18px; }
+    .hero-art {
+      position: relative;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .095), rgba(255, 255, 255, .025));
+      box-shadow: 0 30px 80px rgba(3, 15, 14, .2);
+    }
+    .hero-art svg { width: 100%; height: auto; display: block; }
+    .services-section { padding: 94px 0 102px; }
+    .section-heading { margin-bottom: 34px; }
+    .section-kicker {
+      margin: 0 0 10px;
+      color: var(--orange-dark);
+      font-size: .73rem;
+      font-weight: 820;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .section-heading h2, .contact-copy h2 {
+      margin: 0;
+      font-size: clamp(2rem, 3.5vw, 3.15rem);
+      font-weight: 760;
+      letter-spacing: -.06em;
+      line-height: 1.05;
+    }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .service-card {
+      min-height: 212px;
+      padding: 24px 24px 23px;
+      border: 1px solid #e3e7df;
+      border-radius: 20px;
+      background: var(--white);
+      box-shadow: 0 7px 22px rgba(25, 52, 50, .035);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .service-card:hover { transform: translateY(-4px); border-color: #c6d6cc; box-shadow: var(--shadow); }
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 21px;
+      border-radius: 15px;
+      background: #e7eee7;
+      color: #2f6258;
+    }
+    .service-icon svg { width: 25px; height: 25px; }
+    .service-card h3 {
+      margin: 0;
+      font-size: 1.09rem;
+      font-weight: 770;
+      letter-spacing: -.035em;
+      line-height: 1.25;
+    }
+    .service-card p { margin: 9px 0 0; color: #667570; font-size: .91rem; line-height: 1.55; }
+    .trust-section { padding: 0 0 96px; }
+    .trust-panel {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      align-items: center;
+      gap: 30px;
+      padding: clamp(28px, 5vw, 58px);
+      border: 1px solid #dce5dc;
+      border-radius: 30px;
+      background: linear-gradient(120deg, #e7eee5, #f0eee2);
+    }
+    .trust-panel::after {
+      position: absolute;
+      right: -82px;
+      bottom: -175px;
+      width: 310px;
+      height: 310px;
+      border: 1px solid rgba(42, 88, 77, .12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(42, 88, 77, .025), 0 0 0 58px rgba(42, 88, 77, .025);
+      content: '';
+    }
+    .trust-panel h2 { position: relative; z-index: 1; max-width: 8ch; margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.065em; line-height: 1.02; }
+    .trust-stats { position: relative; z-index: 1; display: flex; align-items: center; gap: clamp(25px, 5vw, 68px); }
+    .trust-stat { min-width: 0; }
+    .trust-stat strong { display: block; color: var(--ink); font-size: clamp(2.3rem, 4.6vw, 4rem); font-weight: 790; letter-spacing: -.075em; line-height: 1; white-space: nowrap; }
+    .trust-stat span { display: block; margin-top: 10px; color: #52645d; font-size: .93rem; font-weight: 690; }
+    .trust-divider { width: 1px; height: 66px; flex: 0 0 1px; background: rgba(25, 52, 50, .18); }
+    .contact-section {
+      scroll-margin-top: 94px;
+      padding: 88px 0 92px;
+      color: #f8f6ef;
+      background: var(--deep);
+    }
+    .contact-grid { display: grid; grid-template-columns: 1fr .82fr; align-items: center; gap: clamp(42px, 9vw, 120px); }
+    .contact-copy .section-kicker { color: #f1ad78; }
+    .contact-copy h2 { max-width: 10ch; }
+    .contact-copy > p:not(.section-kicker) { max-width: 450px; margin: 18px 0 0; color: #c8d4ce; line-height: 1.7; }
+    .contact-card {
+      padding: clamp(23px, 3vw, 34px);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 25px;
+      background: rgba(255, 255, 255, .055);
+    }
+    .contact-item + .contact-item { margin-top: 22px; }
+    .contact-label { display: block; margin-bottom: 6px; color: #aebdb6; font-size: .73rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .contact-detail { color: #fffefa; font-size: 1.02rem; font-weight: 650; line-height: 1.55; text-decoration: none; }
+    .contact-detail:hover { color: #f5b181; }
+    address.contact-detail { font-style: normal; }
+    .contact-button { width: 100%; min-height: 60px; margin-top: 28px; font-size: 1rem; }
+    .contact-button svg { width: 20px; height: 20px; }
+    .site-footer { padding: 24px 0; background: #102522; color: #dce5dc; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; font-size: .83rem; }
+    .footer-inner strong { color: #fffefa; font-weight: 730; }
+    .footer-note { color: #b4c2ba; }
+    .mobile-call-bar { display: none; }
+    @media (max-width: 850px) {
+      .hero-grid { min-height: 0; grid-template-columns: 1fr .86fr; gap: 34px; }
+      h1 { font-size: clamp(2.8rem, 6.4vw, 4.25rem); }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-panel { grid-template-columns: .7fr 1.3fr; }
+      .trust-stats { gap: 25px; }
+      .contact-grid { gap: 46px; }
+    }
+    @media (max-width: 680px) {
+      .header-inner { min-height: 66px; gap: 8px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 36px; height: 36px; flex-basis: 36px; border-radius: 12px; }
+      .brand-mark svg { width: 21px; height: 21px; }
+      .brand-name { max-width: 132px; font-size: .79rem; }
+      .header-actions { gap: 5px; }
+      .header-call, .header-quote { min-height: 37px; font-size: .76rem; }
+      .header-call { padding: 0 9px; }
+      .call-number { display: none; }
+      .call-short { display: inline; }
+      .header-quote { padding: 0 11px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; padding-top: 57px; padding-bottom: 60px; }
+      .hero-copy { max-width: 590px; }
+      h1 { max-width: 12ch; font-size: clamp(2.9rem, 11vw, 4.2rem); }
+      .hero-art { width: min(100%, 540px); margin-inline: auto; border-radius: 26px; }
+      .services-section { padding: 70px 0 76px; }
+      .service-grid { gap: 12px; }
+      .service-card { min-height: 202px; padding: 20px; }
+      .trust-section { padding-bottom: 72px; }
+      .trust-panel { grid-template-columns: 1fr; gap: 28px; padding: 30px 25px; border-radius: 24px; }
+      .trust-panel h2 { max-width: none; }
+      .trust-stats { justify-content: flex-start; gap: 20px; }
+      .trust-stat strong { font-size: clamp(2.1rem, 8vw, 3rem); }
+      .trust-stat span { font-size: .82rem; }
+      .trust-divider { height: 52px; }
+      .contact-section { padding: 68px 0 72px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .contact-copy h2 { max-width: 12ch; }
+      .contact-card { max-width: 500px; }
+      .site-footer { padding-bottom: 94px; }
+      .mobile-call-bar {
+        position: fixed;
+        z-index: 25;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: block;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(25, 52, 50, .1);
+        background: rgba(246, 244, 238, .96);
+        box-shadow: 0 -8px 24px rgba(18, 42, 40, .09);
+        backdrop-filter: blur(14px);
+      }
+      .mobile-call-link {
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 15px;
+        background: var(--orange);
+        color: #1b2e2b;
+        font-size: 1rem;
+        font-weight: 820;
+        text-decoration: none;
+      }
+      .mobile-call-link svg { width: 19px; height: 19px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 32px); }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 0; }
+      .service-icon { margin-bottom: 16px; }
+      .trust-stats { gap: 14px; }
+      .trust-stat strong { font-size: clamp(1.95rem, 8vw, 2.55rem); }
+      .trust-stat span { max-width: 10ch; line-height: 1.35; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class='skip-link' href='#main'>Skip to content</a>
+  <header class='site-header'>
+    <div class='wrap header-inner'>
+      <a class='brand' href='#top' aria-label='Just-N-Time AC and Heating home'>
+        <span class='brand-mark' aria-hidden='true'>
+          <svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg' focusable='false'>
+            <path d='M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M8.4 5.4 12 7.5l3.6-2.1M8.4 18.6 12 16.5l3.6 2.1' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/>
+          </svg>
+        </span>
+        <span class='brand-name'>Just-N-Time AC and Heating</span>
+      </a>
+      <nav class='header-actions' aria-label='Primary actions'>
+        <a class='header-call' href='tel:+12819084602' aria-label='Call (281) 908-4602'><span class='call-number'>(281) 908-4602</span><span class='call-short'>Call</span></a>
+        <a class='header-quote' href='#contact'>Request a quote</a>
+      </nav>
+    </div>
+  </header>
+  <main id='main'>
+    <section class='hero' id='top' aria-labelledby='hero-title'>
+      <div class='wrap hero-grid'>
+        <div class='hero-copy'>
+          <p class='eyebrow'><span class='eyebrow-dot' aria-hidden='true'></span>Heating &amp; air conditioning · Houston, TX</p>
+          <h1 id='hero-title'>Heating and cooling service in Houston, TX</h1>
+          <p>Heating and air conditioning service in Houston, TX.</p>
+          <div class='hero-actions'>
+            <a class='button button-primary' href='tel:+12819084602'>
+              <svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg' aria-hidden='true' focusable='false'><path d='M7.1 3.7 9.5 7.8 7.8 9.5c1 2.1 2.7 3.8 4.8 4.8l1.7-1.7 4.1 2.4-.5 3.2c-.1.6-.6 1-1.2 1C9.1 19.2 4.8 14.9 4.8 7.3c0-.6.4-1.1 1-1.2l1.3-2.4Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>
+              Call (281) 908-4602
+            </a>
+            <a class='button button-outline' href='#contact'>Request a quote</a>
+          </div>
+        </div>
+        <div class='hero-art' aria-hidden='true'>
+          <svg viewBox='0 0 560 440' fill='none' xmlns='http://www.w3.org/2000/svg' focusable='false'>
+            <circle cx='282' cy='218' r='186' fill='#193936'/>
+            <circle cx='282' cy='218' r='151' stroke='#5A8175' stroke-opacity='.25'/>
+            <path d='M57 175c39-28 70-28 108 0m-108 43c39-28 70-28 108 0m-108 43c39-28 70-28 108 0' stroke='#8CC0AA' stroke-opacity='.72' stroke-width='4' stroke-linecap='round'/>
+            <path d='M397 151c30-21 57-21 86 0m-86 42c30-21 57-21 86 0m-86 42c30-21 57-21 86 0' stroke='#E99A68' stroke-opacity='.86' stroke-width='4' stroke-linecap='round'/>
+            <rect x='174' y='62' width='219' height='316' rx='26' fill='#E8E9DE'/>
+            <rect x='190' y='78' width='187' height='284' rx='19' fill='#D5DDD3'/>
+            <rect x='208' y='98' width='151' height='42' rx='10' fill='#294744'/>
+            <circle cx='224' cy='119' r='5' fill='#E98E57'/>
+            <path d='M240 119h100' stroke='#A9C2B3' stroke-width='4' stroke-linecap='round'/>
+            <circle cx='283.5' cy='248.5' r='80.5' fill='#F4F2E9' stroke='#B8C6B9' stroke-width='3'/>
+            <circle cx='283.5' cy='248.5' r='58.5' stroke='#315F55' stroke-width='2' stroke-dasharray='3 8'/>
+            <path d='M283 248c-8-28 3-48 20-48 12 0 18 13 10 25-7 10-17 15-30 23Zm0 0c28-8 48 3 48 20 0 12-13 18-25 10-10-7-15-17-23-30Zm0 0c8 28-3 48-20 48-12 0-18-13-10-25 7-10 17-15 30-23Zm0 0c-28 8-48-3-48-20 0-12 13-18 25-10 10 7 15 17 23 30Z' fill='#E98E57'/>
+            <circle cx='283.5' cy='248.5' r='8.5' fill='#294744'/>
+            <path d='M220 326h127' stroke='#A9B8AA' stroke-width='4' stroke-linecap='round'/>
+            <path d='M236 340h95' stroke='#A9B8AA' stroke-width='4' stroke-linecap='round'/>
+            <circle cx='442' cy='82' r='23' fill='#E98E57' fill-opacity='.94'/>
+            <path d='M442 48v-9m0 86v-9m34-34h9m-86 0h9m58-24 7-7m-61 61 7-7m47 0 7 7m-61-61 7 7' stroke='#F1B787' stroke-width='3' stroke-linecap='round'/>
+            <circle cx='118' cy='347' r='5' fill='#E98E57'/>
+            <circle cx='142' cy='347' r='5' fill='#7CB39C'/>
+            <circle cx='166' cy='347' r='5' fill='#E7D7B8'/>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section class='services-section' aria-labelledby='services-title'>
+      <div class='wrap'>
+        <div class='section-heading'>
+          <p class='section-kicker'>Heating &amp; air conditioning</p>
+          <h2 id='services-title'>Services</h2>
+        </div>
+        <div class='service-grid'>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg' focusable='false'><path d='M24 7v34M9.3 15.5l29.4 17M9.3 32.5l29.4-17M17 11l7 4 7-4M17 37l7-4 7 4M12 20l.2-8 7 4M36 28l-.2 8-7-4M12 28l.2 8 7-4M36 20l-.2-8-7 4' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+            <h3>AC repair</h3>
+            <p>Troubleshooting and repair for air conditioning equipment.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg' focusable='false'><rect x='8' y='8' width='32' height='32' rx='7' stroke='currentColor' stroke-width='2.2'/><path d='M24 16v16M16 24h16M13 13h.1M35 35h.1' stroke='currentColor' stroke-width='2.5' stroke-linecap='round'/></svg></span>
+            <h3>AC installation &amp; replacement</h3>
+            <p>Setting up a new system or replacing an existing one.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg' focusable='false'><path d='M26.1 7.5c1.4 7-4.4 9.4-3.3 14.1.5 2.2 2.2 3.4 4.4 3.4 3.8 0 6.2-3.4 5.6-7.3 4.5 4 7 8.4 7 13.1A15.8 15.8 0 0 1 24 46.5 15.8 15.8 0 0 1 8.2 30.8c0-6.3 3.4-11.5 9.5-16.4-.4 5.4 1.4 7 3.1 7.2 1.3-5.2-.7-9.3 5.3-14.1Z' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+            <h3>Furnace &amp; heating repair</h3>
+            <p>Repair for furnaces and other heating equipment.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg' focusable='false'><path d='M37.2 18.5A15 15 0 0 0 11 15l-3 4m2.8 10.5A15 15 0 0 0 37 33l3-4' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/><path d='M8 12v7h7m25 17v-7h-7M24 17v14m-6-7h12' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+            <h3>Heat pump service</h3>
+            <p>Service for heat pumps used for heating and cooling.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg' focusable='false'><path d='M8 10h32v8H8zm5 8v20h22V18M18 18v8h12v-8M18 32h12' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/><path d='M20 37h8' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'/></svg></span>
+            <h3>Air duct cleaning</h3>
+            <p>Cleaning that addresses dust and debris in air ducts.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg' focusable='false'><path d='M12 9v30m12-30v30m12-30v30M7 16h10m2 16h10m2-12h10' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'/><circle cx='12' cy='16' r='3.5' fill='#E7EEE7' stroke='currentColor' stroke-width='2.2'/><circle cx='24' cy='32' r='3.5' fill='#E7EEE7' stroke='currentColor' stroke-width='2.2'/><circle cx='36' cy='20' r='3.5' fill='#E7EEE7' stroke='currentColor' stroke-width='2.2'/></svg></span>
+            <h3>Indoor air quality &amp; thermostats</h3>
+            <p>Support for indoor air quality equipment and thermostat controls.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class='trust-section' aria-labelledby='trust-title'>
+      <div class='wrap'>
+        <div class='trust-panel'>
+          <h2 id='trust-title'>Google rating</h2>
+          <div class='trust-stats'>
+            <div class='trust-stat'><strong>4.9</strong><span>4.9 out of 5</span></div>
+            <span class='trust-divider' aria-hidden='true'></span>
+            <div class='trust-stat'><strong>431</strong><span>431 Google reviews</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class='contact-section' id='contact' aria-labelledby='contact-title'>
+      <div class='wrap contact-grid'>
+        <div class='contact-copy'>
+          <p class='section-kicker'>Contact</p>
+          <h2 id='contact-title'>Let’s talk heating &amp; cooling.</h2>
+          <p>Heating and air conditioning service in Houston, TX.</p>
+        </div>
+        <div class='contact-card'>
+          <div class='contact-item'>
+            <span class='contact-label'>Phone</span>
+            <a class='contact-detail' href='tel:+12819084602' aria-label='Call (281) 908-4602'>(281) 908-4602</a>
+          </div>
+          <div class='contact-item'>
+            <span class='contact-label'>Address</span>
+            <address class='contact-detail'>2219 W 34th St # A1, Houston, TX 77018</address>
+          </div>
+          <a class='button button-primary contact-button' href='tel:+12819084602'>
+            <svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg' aria-hidden='true' focusable='false'><path d='M7.1 3.7 9.5 7.8 7.8 9.5c1 2.1 2.7 3.8 4.8 4.8l1.7-1.7 4.1 2.4-.5 3.2c-.1.6-.6 1-1.2 1C9.1 19.2 4.8 14.9 4.8 7.3c0-.6.4-1.1 1-1.2l1.3-2.4Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>
+            Call (281) 908-4602
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class='site-footer'>
+    <div class='wrap footer-inner'>
+      <strong>Just-N-Time AC and Heating</strong>
+      <span class='footer-note'>Concept preview — not the live site</span>
+    </div>
+  </footer>
+  <div class='mobile-call-bar'>
+    <a class='mobile-call-link' href='tel:+12819084602' aria-label='Call (281) 908-4602'>
+      <svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg' aria-hidden='true' focusable='false'><path d='M7.1 3.7 9.5 7.8 7.8 9.5c1 2.1 2.7 3.8 4.8 4.8l1.7-1.7 4.1 2.4-.5 3.2c-.1.6-.6 1-1.2 1C9.1 19.2 4.8 14.9 4.8 7.3c0-.6.4-1.1 1-1.2l1.3-2.4Z' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>
+      (281) 908-4602
+    </a>
+  </div>
+</body>
+</html>
