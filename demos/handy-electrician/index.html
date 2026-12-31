@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <title>Handy Electrician | Electrical services in Atlanta, GA</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14202b;
+      --muted: #5c6875;
+      --paper: #f4f7fa;
+      --white: #fff;
+      --blue: #2878f0;
+      --blue-bright: #4b91ff;
+      --line: #e1e7ed;
+      --dark: #101923;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #75aaff; outline-offset: 4px; border-radius: 5px; }
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      padding: 12px 16px; border-radius: 8px; background: var(--white); color: var(--ink);
+    }
+    .skip-link:focus { top: 12px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid rgba(20,32,43,.08);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 760; letter-spacing: -.035em; white-space: nowrap; }
+    .brand-mark {
+      width: 37px; height: 37px; display: grid; place-items: center;
+      color: var(--white); background: var(--blue); border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(40,120,240,.2);
+    }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .header-actions { display: flex; align-items: center; gap: 22px; }
+    .header-call { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: .94rem; font-weight: 680; }
+    .header-call svg { width: 17px; height: 17px; color: var(--blue); }
+    .header-quote {
+      display: inline-flex; min-height: 42px; align-items: center; justify-content: center;
+      padding: 0 17px; background: var(--ink); color: var(--white); border-radius: 9px;
+      text-decoration: none; font-size: .9rem; font-weight: 680; transition: background .2s ease, transform .2s ease;
+    }
+    .header-quote:hover { background: var(--blue); transform: translateY(-1px); }
+    .hero {
+      position: relative; overflow: hidden; isolation: isolate;
+      background: radial-gradient(ellipse at 78% 45%, rgba(32,94,173,.34), transparent 36%),
+                  linear-gradient(115deg, #101923 0%, #111d2a 58%, #101923 100%);
+      color: var(--white);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: .17;
+      background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 64px 64px; mask-image: linear-gradient(90deg, transparent 20%, #000 100%);
+    }
+    .hero-inner { min-height: 590px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 34px; padding-block: 72px 78px; }
+    .hero-copy { position: relative; z-index: 2; max-width: 620px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 23px; color: #a9c8f4; font-size: .75rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--blue-bright); }
+    h1 { max-width: 650px; margin: 0; font-size: clamp(3.35rem, 6.4vw, 5.65rem); line-height: .99; letter-spacing: -.065em; font-weight: 760; }
+    h1 span { color: #73a9ff; }
+    .hero-description { max-width: 420px; margin: 25px 0 0; color: #c4ced8; font-size: 1.08rem; line-height: 1.65; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 31px; }
+    .button {
+      min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 21px; border: 1px solid transparent; border-radius: 10px; text-decoration: none;
+      font-size: .95rem; font-weight: 720; transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: var(--white); background: var(--blue); box-shadow: 0 10px 24px rgba(40,120,240,.23); }
+    .button-primary:hover { background: #1769df; }
+    .button-outline { color: var(--white); border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.04); }
+    .button-outline:hover { border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.1); }
+    .button svg { width: 18px; height: 18px; }
+    .hero-art { position: relative; display: grid; place-items: center; min-height: 410px; }
+    .hero-art::after {
+      content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%;
+      background: rgba(40,120,240,.12); filter: blur(35px);
+    }
+    .hero-art svg { position: relative; z-index: 1; width: min(100%, 500px); height: auto; overflow: visible; }
+    .section { padding-block: 96px; }
+    .section-heading { margin: 0; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.08; letter-spacing: -.052em; }
+    .section-kicker { margin: 0 0 12px; color: var(--blue); font-size: .74rem; font-weight: 760; letter-spacing: .15em; text-transform: uppercase; }
+    .services { background: var(--paper); }
+    .services-head { margin-bottom: 35px; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .service-card {
+      min-height: 207px; padding: 25px 25px 23px; border: 1px solid var(--line); border-radius: 16px;
+      background: var(--white); box-shadow: 0 5px 18px rgba(16,25,35,.025);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .service-card:hover { transform: translateY(-3px); border-color: #c5d8f4; box-shadow: 0 12px 28px rgba(16,25,35,.07); }
+    .service-icon { width: 43px; height: 43px; display: grid; place-items: center; margin-bottom: 20px; color: var(--blue); border-radius: 12px; background: #edf4ff; }
+    .service-icon svg { width: 23px; height: 23px; }
+    .service-card h3 { margin: 0; font-size: 1.08rem; line-height: 1.3; letter-spacing: -.025em; }
+    .service-card p { margin: 9px 0 0; color: var(--muted); font-size: .91rem; line-height: 1.55; }
+    .trust { padding-block: 8px 92px; }
+    .trust-panel {
+      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px;
+      overflow: hidden; padding: 36px 44px; border-radius: 19px; background: #eaf2fd;
+    }
+    .trust-panel::after { content: ""; position: absolute; width: 260px; height: 260px; right: 20%; top: -170px; border: 1px solid rgba(40,120,240,.15); border-radius: 50%; box-shadow: 0 0 0 28px rgba(40,120,240,.035), 0 0 0 56px rgba(40,120,240,.025); }
+    .trust-title { position: relative; z-index: 1; margin: 0; font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.14; letter-spacing: -.045em; }
+    .trust-metrics { position: relative; z-index: 1; display: flex; align-items: center; gap: 40px; }
+    .metric { min-width: 142px; }
+    .metric-number { display: block; color: var(--ink); font-size: 2.55rem; font-weight: 780; line-height: 1; letter-spacing: -.06em; }
+    .metric-caption { display: block; margin-top: 8px; color: #506071; font-size: .91rem; }
+    .metric-divider { width: 1px; height: 55px; background: #c8d8ec; }
+    .contact { padding-block: 79px 84px; color: var(--white); background: var(--dark); }
+    .contact-inner { display: grid; grid-template-columns: 1fr .78fr; align-items: center; gap: 55px; }
+    .contact .section-kicker { color: #82b2ff; }
+    .contact .section-heading { max-width: 520px; }
+    .contact-details { display: grid; gap: 20px; margin-top: 28px; }
+    .detail { display: flex; align-items: flex-start; gap: 13px; color: #d5dde6; line-height: 1.5; }
+    .detail svg { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 2px; color: #72a9ff; }
+    .detail a { text-decoration: none; }
+    .detail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .contact-call { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; padding: 29px; border: 1px solid rgba(255,255,255,.12); border-radius: 17px; background: rgba(255,255,255,.045); }
+    .contact-call-label { color: #aebac7; font-size: .88rem; }
+    .contact-phone { color: var(--white); font-size: clamp(1.65rem, 3vw, 2.25rem); font-weight: 760; letter-spacing: -.045em; text-decoration: none; }
+    .contact-phone:hover { color: #9bc1ff; }
+    .contact-button { width: 100%; min-height: 58px; margin-top: 4px; }
+    .site-footer { padding-block: 25px; background: #0b121a; color: #dce3eb; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-name { margin: 0; font-size: .92rem; font-weight: 700; }
+    .footer-note { margin: 0; color: #aab5c1; font-size: .86rem; }
+    .mobile-callbar { display: none; }
+    @media (max-width: 800px) {
+      .hero-inner { min-height: unset; grid-template-columns: 1fr; gap: 12px; padding-block: 68px 50px; }
+      .hero-copy { max-width: 670px; }
+      .hero-art { min-height: 290px; margin-top: -8px; }
+      .hero-art svg { width: min(84%, 420px); }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-panel { align-items: flex-start; flex-direction: column; }
+      .trust-metrics { width: 100%; }
+      .contact-inner { grid-template-columns: 1fr; gap: 34px; }
+      .contact-call { max-width: 540px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(var(--max), calc(100% - 40px)); }
+      .header-inner { min-height: 68px; gap: 12px; }
+      .brand { gap: 8px; font-size: .93rem; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .header-actions { gap: 11px; }
+      .header-call { width: 38px; height: 38px; justify-content: center; border: 1px solid var(--line); border-radius: 10px; }
+      .header-call svg { width: 18px; height: 18px; }
+      .header-call-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+      .header-quote { min-height: 39px; padding-inline: 12px; font-size: .82rem; }
+      .hero-inner { padding-block: 55px 34px; }
+      .eyebrow { margin-bottom: 19px; font-size: .68rem; }
+      h1 { font-size: clamp(3rem, 13.2vw, 4.5rem); }
+      .hero-description { margin-top: 20px; font-size: 1rem; }
+      .hero-actions { gap: 10px; margin-top: 25px; }
+      .hero-actions .button { width: 100%; }
+      .hero-art { min-height: 240px; }
+      .hero-art svg { width: min(100%, 340px); }
+      .section { padding-block: 70px; }
+      .services-head { margin-bottom: 25px; }
+      .service-grid { grid-template-columns: 1fr; gap: 11px; }
+      .service-card { min-height: 0; padding: 21px; }
+      .service-icon { margin-bottom: 14px; }
+      .trust { padding-block: 0 68px; }
+      .trust-panel { gap: 27px; padding: 27px 23px; }
+      .trust-metrics { gap: 19px; }
+      .metric { min-width: 0; }
+      .metric-number { font-size: 2.1rem; }
+      .metric-caption { font-size: .82rem; }
+      .metric-divider { height: 48px; }
+      .contact { padding-block: 66px 70px; }
+      .contact-call { padding: 23px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .mobile-callbar {
+        position: fixed; inset: auto 0 0; z-index: 60; display: block;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(20,32,43,.1); background: rgba(255,255,255,.96); backdrop-filter: blur(14px);
+      }
+      .mobile-callbar a { min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 10px; background: var(--blue); color: var(--white); font-weight: 740; text-decoration: none; box-shadow: 0 7px 18px rgba(40,120,240,.2); }
+      .mobile-callbar a:hover { background: #1769df; }
+      .mobile-callbar svg { width: 18px; height: 18px; }
+      body { padding-bottom: 76px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Handy Electrician home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2.5 5.7 13h5.1l-.8 8.5L18.3 11h-5.2l.1-8.5Z" fill="currentColor"/></svg>
+        </span>
+        <span>Handy Electrician</span>
+      </a>
+      <nav class="header-actions" aria-label="Main navigation">
+        <a class="header-call" href="tel:+16788735674" aria-label="Call Handy Electrician at (678) 873-5674">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.2 3.5h2.5l1.2 4.2-1.8 1.7a15.3 15.3 0 0 0 5.5 5.5l1.7-1.8 4.2 1.2v2.5c0 1.1-.9 2-2 2C10 18.8 5.2 14 5.2 7.5c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="header-call-text">(678) 873-5674</span>
+        </a>
+        <a class="header-quote" href="#contact">Request a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Handy Electrician <span aria-hidden="true">/</span> Atlanta, GA</p>
+          <h1 id="hero-title">Electrical service in <span>Atlanta, GA</span></h1>
+          <p class="hero-description">Electrical services in Atlanta, GA.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="tel:+16788735674">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.2 3.5h2.5l1.2 4.2-1.8 1.7a15.3 15.3 0 0 0 5.5 5.5l1.7-1.8 4.2 1.2v2.5c0 1.1-.9 2-2 2C10 18.8 5.2 14 5.2 7.5c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Call (678) 873-5674
+            </a>
+            <a class="button button-outline" href="#contact">Request a quote</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 520 430" role="img" aria-label="Abstract electric blue circuit and lightning illustration">
+            <defs>
+              <linearGradient id="boltGradient" x1="176" y1="76" x2="342" y2="342" gradientUnits="userSpaceOnUse"><stop stop-color="#9BC5FF"/><stop offset="1" stop-color="#2878F0"/></linearGradient>
+              <radialGradient id="orbGradient"><stop stop-color="#357FE4" stop-opacity=".36"/><stop offset="1" stop-color="#357FE4" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="263" cy="212" r="185" fill="url(#orbGradient)"/>
+            <circle cx="263" cy="212" r="152" stroke="#6FA8FF" stroke-opacity=".18" stroke-width="1.5"/>
+            <circle cx="263" cy="212" r="120" stroke="#6FA8FF" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="4 10"/>
+            <path d="M29 213h89l35-35h42m167 0h44l34 35h48M77 326h93l32-32h38m90 0h40l38 32h35M92 99h56l29 29h35m102 0h41l26-29h49" stroke="#69A5FF" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M263 74c-76 0-138 62-138 138s62 138 138 138 138-62 138-138S339 74 263 74Z" fill="#12243A" fill-opacity=".83" stroke="#73A9FF" stroke-opacity=".55" stroke-width="1.5"/>
+            <path d="m282 108-82 115h60l-19 97 82-131h-60l19-81Z" fill="url(#boltGradient)" stroke="#B5D3FF" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="29" cy="213" r="5" fill="#8BB9FF"/><circle cx="526" cy="213" r="5" fill="#8BB9FF"/>
+            <circle cx="77" cy="326" r="5" fill="#8BB9FF"/><circle cx="441" cy="326" r="5" fill="#8BB9FF"/>
+            <circle cx="92" cy="99" r="5" fill="#8BB9FF"/><circle cx="479" cy="99" r="5" fill="#8BB9FF"/>
+            <path d="M118 213h26m235 0h25M170 326h25m155 0h22M148 99h16m196 0h18" stroke="#D3E4FF" stroke-opacity=".7" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="services-head">
+          <p class="section-kicker">Electrical services</p>
+          <h2 class="section-heading" id="services-title">Wiring for your next project.</h2>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V6.5L12 3l8 3.5V20M8 20v-5h8v5M8 9h.01M12 9h.01M16 9h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>New home wiring</h3>
+            <p>Planning a dedicated wiring layout for a new home.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V5l8-2 8 2v15M8 20v-5h8v5M8 8h.01M12 8h.01M16 8h.01M8 11h.01M12 11h.01M16 11h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Whole-house rewiring</h3>
+            <p>Replacing existing wiring throughout a home.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 20V9l7-3v14m0-9h11v9M6 12h.01M6 16h.01M14 14h.01M18 14h.01M14 17h.01M18 17h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Addition &amp; build-out wiring</h3>
+            <p>Extending electrical wiring into an addition or build-out.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V5h16v15M8 9h3v3H8zm5 0h3v3h-3zm-5 6h3v5H8zm5 0h3v2h-3zm5-6h.01M17 15h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Commercial wiring</h3>
+            <p>Installing wiring for commercial spaces.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M8 10h.01M16 10h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>New construction wiring</h3>
+            <p>Laying out wiring for a new construction project.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V5h16v15M8 9h8M8 13h3m2 0h3m-8 4h8M3 3l18 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Renovation wiring</h3>
+            <p>Updating wiring as part of a renovation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" aria-labelledby="trust-title">
+      <div class="wrap trust-panel">
+        <div>
+          <p class="section-kicker">Google rating</p>
+          <h2 class="trust-title" id="trust-title">Rated by customers.</h2>
+        </div>
+        <div class="trust-metrics" aria-label="Google rating: 4.9 out of 5, 245 Google reviews">
+          <div class="metric"><span class="metric-number">4.9</span><span class="metric-caption">out of 5</span></div>
+          <span class="metric-divider" aria-hidden="true"></span>
+          <div class="metric"><span class="metric-number">245</span><span class="metric-caption">Google reviews</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="section-kicker">Contact</p>
+          <h2 class="section-heading" id="contact-title">Get in touch.</h2>
+          <div class="contact-details">
+            <div class="detail">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.2 3.5h2.5l1.2 4.2-1.8 1.7a15.3 15.3 0 0 0 5.5 5.5l1.7-1.8 4.2 1.2v2.5c0 1.1-.9 2-2 2C10 18.8 5.2 14 5.2 7.5c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <a href="tel:+16788735674">(678) 873-5674</a>
+            </div>
+            <div class="detail">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>881 Memorial Dr SE, Atlanta, GA 30316</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-call">
+          <span class="contact-call-label">Handy Electrician</span>
+          <a class="contact-phone" href="tel:+16788735674">(678) 873-5674</a>
+          <a class="button button-primary contact-button" href="tel:+16788735674">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.2 3.5h2.5l1.2 4.2-1.8 1.7a15.3 15.3 0 0 0 5.5 5.5l1.7-1.8 4.2 1.2v2.5c0 1.1-.9 2-2 2C10 18.8 5.2 14 5.2 7.5c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Call (678) 873-5674
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-name">Handy Electrician</p>
+      <p class="footer-note">Concept preview — not the live site</p>
+    </div>
+  </footer>
+
+  <div class="mobile-callbar">
+    <a href="tel:+16788735674" aria-label="Call Handy Electrician at (678) 873-5674">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.2 3.5h2.5l1.2 4.2-1.8 1.7a15.3 15.3 0 0 0 5.5 5.5l1.7-1.8 4.2 1.2v2.5c0 1.1-.9 2-2 2C10 18.8 5.2 14 5.2 7.5c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Call (678) 873-5674
+    </a>
+  </div>
+</body>
+</html>
