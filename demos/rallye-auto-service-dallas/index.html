@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='theme-color' content='#191b1d'>
+  <meta name='description' content='Rallye Auto Service offers auto repair in Dallas, TX.'>
+  <title>Rallye Auto Service | Auto repair in Dallas, TX</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202326;
+      --muted: #687078;
+      --charcoal: #191b1d;
+      --charcoal-soft: #24272a;
+      --amber: #f5a623;
+      --amber-light: #ffc45c;
+      --paper: #f7f6f2;
+      --white: #fff;
+      --line: #e4e2dc;
+      --content: 1160px;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; border-radius: 6px; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, .94);
+      border-bottom: 1px solid rgba(32, 35, 38, .08);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      flex: 0 0 39px;
+      width: 39px;
+      height: 39px;
+      border-radius: 12px;
+      color: var(--charcoal);
+      background: var(--amber);
+    }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-name { font-size: 15px; line-height: 1.1; font-weight: 800; letter-spacing: -.035em; }
+    .brand-name span { display: block; color: #71767a; font-size: 11px; line-height: 1.35; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .header-call, .header-quote {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 750;
+      white-space: nowrap;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .header-call { color: var(--ink); background: #f0efeb; }
+    .header-call:hover { background: #e6e4de; }
+    .header-quote { color: var(--charcoal); background: var(--amber); }
+    .header-quote:hover { background: var(--amber-light); transform: translateY(-1px); }
+    .header-call svg { width: 16px; height: 16px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--white);
+      background: radial-gradient(ellipse at 83% 13%, rgba(245, 166, 35, .15), transparent 33%), linear-gradient(120deg, #17191b 0%, #202326 58%, #24272a 100%);
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      content: '';
+      width: 550px;
+      height: 550px;
+      right: -270px;
+      bottom: -360px;
+      border: 1px solid rgba(245, 166, 35, .16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px rgba(245, 166, 35, .025), 0 0 0 72px rgba(245, 166, 35, .02);
+    }
+    .hero-inner {
+      min-height: 586px;
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      align-items: center;
+      gap: 48px;
+      padding-block: 74px 82px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 21px;
+      color: var(--amber-light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--amber); }
+    h1 {
+      max-width: 660px;
+      margin: 0;
+      font-size: clamp(3.2rem, 6.3vw, 5.65rem);
+      line-height: .99;
+      letter-spacing: -.075em;
+      font-weight: 800;
+    }
+    .hero-copy {
+      max-width: 490px;
+      margin: 25px 0 0;
+      color: #c9cacc;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button {
+      min-height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .button-primary { color: #201a10; background: var(--amber); }
+    .button-primary:hover { background: var(--amber-light); }
+    .button-ghost { color: var(--white); border-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .035); }
+    .button-ghost:hover { border-color: rgba(255, 255, 255, .62); background: rgba(255, 255, 255, .08); }
+    .hero-art {
+      position: relative;
+      min-height: 396px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .012));
+      box-shadow: inset 0 1px rgba(255, 255, 255, .05);
+    }
+    .hero-art::before, .hero-art::after {
+      position: absolute;
+      content: '';
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-art::before { width: 270px; height: 270px; border: 1px solid rgba(245, 166, 35, .2); }
+    .hero-art::after { width: 215px; height: 215px; border: 1px dashed rgba(255, 255, 255, .12); }
+    .hero-art svg { position: relative; z-index: 1; width: 100%; max-width: 590px; height: auto; overflow: visible; }
+    .art-label {
+      position: absolute;
+      z-index: 2;
+      right: 20px;
+      bottom: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 13px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 999px;
+      color: #e2e1df;
+      background: rgba(24, 26, 28, .78);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .art-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+    .section { padding-block: 92px; }
+    .section-heading { max-width: 650px; margin-bottom: 34px; }
+    .section-kicker {
+      margin: 0 0 12px;
+      color: #a36b12;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .section-heading h2, .contact-copy h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -.06em;
+    }
+    .section-heading p:last-child { margin: 14px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .service-card {
+      min-height: 218px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .78);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .service-card:hover { transform: translateY(-4px); border-color: #d6c7a9; box-shadow: 0 14px 35px rgba(32, 35, 38, .07); }
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      color: #8a5a0c;
+      background: #fff0d5;
+    }
+    .service-icon svg { width: 25px; height: 25px; }
+    .service-card h3 { margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: -.025em; }
+    .service-card p { margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .trust {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--charcoal);
+    }
+    .trust::after {
+      position: absolute;
+      content: '';
+      width: 340px;
+      height: 340px;
+      right: -130px;
+      top: -210px;
+      border: 1px solid rgba(245, 166, 35, .24);
+      border-radius: 50%;
+      box-shadow: 0 0 0 30px rgba(245, 166, 35, .035), 0 0 0 65px rgba(245, 166, 35, .025);
+      pointer-events: none;
+    }
+    .trust-inner { position: relative; z-index: 1; padding-block: 74px; }
+    .trust h2 { margin: 0 0 28px; font-size: clamp(1.8rem, 3.4vw, 2.5rem); letter-spacing: -.055em; }
+    .trust-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 790px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 20px; background: rgba(255, 255, 255, .035); }
+    .trust-item { padding: 26px 30px; }
+    .trust-item + .trust-item { border-left: 1px solid rgba(255, 255, 255, .14); }
+    .trust-label { margin: 0 0 10px; color: #c1c2c2; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+    .trust-value { margin: 0; color: var(--amber-light); font-size: clamp(2.25rem, 5vw, 3.4rem); line-height: 1; font-weight: 800; letter-spacing: -.065em; }
+    .trust-value span { color: #f2f0eb; font-size: .42em; font-weight: 650; letter-spacing: -.015em; }
+    .contact { padding-block: 88px; }
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1fr .82fr;
+      gap: 56px;
+      align-items: center;
+      padding: clamp(28px, 5vw, 58px);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: #fff;
+      box-shadow: 0 16px 55px rgba(32, 35, 38, .055);
+    }
+    .contact-copy h2 { max-width: 530px; }
+    .contact-copy > p { max-width: 470px; margin: 15px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .contact-details { display: grid; gap: 19px; margin: 27px 0 0; }
+    .detail-row { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 12px; }
+    .detail-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; color: #87590d; background: #fff0d5; }
+    .detail-icon svg { width: 19px; height: 19px; }
+    .detail-label { display: block; margin-bottom: 3px; color: #82878b; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .detail-value, address.detail-value { color: var(--ink); font-size: 14px; line-height: 1.55; font-style: normal; font-weight: 650; }
+    .detail-value:hover { color: #98600a; }
+    .contact-callout {
+      display: flex;
+      min-height: 200px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 27px;
+      border-radius: 21px;
+      color: #fff;
+      background: radial-gradient(circle at 100% 0%, rgba(245, 166, 35, .18), transparent 44%), linear-gradient(145deg, #25282b, #191b1d);
+    }
+    .contact-callout p { margin: 0 0 18px; color: #d0d0ce; font-size: 14px; line-height: 1.6; }
+    .contact-callout .button { width: 100%; }
+    .site-footer { padding-block: 25px; border-top: 1px solid var(--line); background: #fff; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-name { margin: 0; color: var(--ink); font-size: 13px; font-weight: 800; letter-spacing: -.02em; }
+    .footer-note { margin: 0; color: #777c80; font-size: 12px; }
+    .mobile-callbar { display: none; }
+    @media (max-width: 860px) {
+      .hero-inner { min-height: 0; grid-template-columns: 1fr .88fr; gap: 28px; padding-block: 68px; }
+      h1 { font-size: clamp(3rem, 7vw, 4.4rem); }
+      .hero-art { min-height: 330px; }
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-panel { gap: 30px; }
+    }
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 76px; }
+      .wrap { width: min(var(--content), calc(100% - 36px)); }
+      .header-inner { min-height: 66px; gap: 8px; }
+      .brand { gap: 8px; }
+      .brand-mark { flex-basis: 34px; width: 34px; height: 34px; border-radius: 10px; }
+      .brand-mark svg { width: 22px; height: 22px; }
+      .brand-name { font-size: 13px; }
+      .brand-name span { font-size: 9px; }
+      .header-actions { gap: 6px; }
+      .header-call, .header-quote { min-height: 37px; padding-inline: 10px; gap: 5px; font-size: 11px; }
+      .header-call svg { width: 14px; height: 14px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 36px; padding-block: 57px 48px; }
+      .eyebrow { margin-bottom: 16px; }
+      h1 { max-width: 560px; font-size: clamp(3rem, 13vw, 4.3rem); }
+      .hero-copy { margin-top: 17px; font-size: 15px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 24px; }
+      .hero-actions .button { width: 100%; }
+      .hero-art { min-height: 260px; border-radius: 22px; }
+      .hero-art::before { width: 200px; height: 200px; }
+      .hero-art::after { width: 158px; height: 158px; }
+      .art-label { right: 12px; bottom: 12px; padding: 8px 10px; font-size: 9px; }
+      .section { padding-block: 62px; }
+      .section-heading { margin-bottom: 25px; }
+      .section-heading h2, .contact-copy h2 { font-size: clamp(2rem, 9vw, 2.65rem); }
+      .services-grid { grid-template-columns: 1fr; gap: 12px; }
+      .service-card { min-height: 0; padding: 20px; }
+      .service-icon { margin-bottom: 14px; }
+      .trust-inner { padding-block: 56px; }
+      .trust h2 { margin-bottom: 21px; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .trust-item { padding: 22px; }
+      .trust-item + .trust-item { border-top: 1px solid rgba(255, 255, 255, .14); border-left: 0; }
+      .contact { padding-block: 58px; }
+      .contact-panel { grid-template-columns: 1fr; gap: 28px; padding: 25px 20px; border-radius: 22px; }
+      .contact-details { margin-top: 22px; }
+      .contact-callout { min-height: 0; padding: 22px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .site-footer { padding-block: 22px; }
+      .mobile-callbar {
+        position: fixed;
+        z-index: 30;
+        inset-inline: 0;
+        bottom: 0;
+        display: block;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(255, 255, 255, .1);
+        background: rgba(25, 27, 29, .97);
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, .16);
+      }
+      .mobile-callbar a { width: min(100%, 520px); min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 10px; margin-inline: auto; border-radius: 999px; color: #201a10; background: var(--amber); font-size: 14px; font-weight: 850; }
+      .mobile-callbar a:hover { background: var(--amber-light); }
+      .mobile-callbar svg { width: 18px; height: 18px; }
+      body { padding-bottom: 78px; }
+    }
+    @media (max-width: 370px) {
+      .wrap { width: calc(100% - 30px); }
+      .brand-name { font-size: 12px; }
+      .header-call, .header-quote { padding-inline: 8px; font-size: 10px; }
+      .header-actions { gap: 5px; }
+      h1 { font-size: 2.9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class='site-header'>
+    <div class='wrap header-inner'>
+      <a class='brand' href='#top' aria-label='Rallye Auto Service home'>
+        <span class='brand-mark' aria-hidden='true'>
+          <svg viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <path d='M13 6 10 34M27 6l3 28M20 8v6m0 6v6m0 6v2' stroke='currentColor' stroke-width='2.6' stroke-linecap='round'/>
+          </svg>
+        </span>
+        <span class='brand-name'>Rallye Auto<span>Service</span></span>
+      </a>
+      <nav class='header-actions' aria-label='Main navigation'>
+        <a class='header-call' href='tel:+19727690820' aria-label='Call (972) 769-0820'>
+          <svg viewBox='0 0 24 24' fill='none' aria-hidden='true' xmlns='http://www.w3.org/2000/svg'><path d='M7.2 3.8h2.3l1.1 4.1-1.8 1.6a15 15 0 0 0 5.7 5.7l1.6-1.8 4.1 1.1v2.3c0 1.2-1 2.2-2.2 2.2C10 19 5 14 5 6c0-1.2 1-2.2 2.2-2.2Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>
+          <span>Call</span>
+        </a>
+        <a class='header-quote' href='#contact'>Request a quote</a>
+      </nav>
+    </div>
+  </header>
+  <main id='top'>
+    <section class='hero' aria-labelledby='hero-title'>
+      <div class='wrap hero-inner'>
+        <div class='hero-content'>
+          <p class='eyebrow'>Auto repair · Dallas, TX</p>
+          <h1 id='hero-title'>Auto repair in Dallas, TX.</h1>
+          <p class='hero-copy'>Rallye Auto Service offers auto repair in Dallas, TX.</p>
+          <div class='hero-actions'>
+            <a class='button button-primary' href='tel:+19727690820'>
+              <svg viewBox='0 0 24 24' fill='none' aria-hidden='true' xmlns='http://www.w3.org/2000/svg'><path d='M7.2 3.8h2.3l1.1 4.1-1.8 1.6a15 15 0 0 0 5.7 5.7l1.6-1.8 4.1 1.1v2.3c0 1.2-1 2.2-2.2 2.2C10 19 5 14 5 6c0-1.2 1-2.2 2.2-2.2Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>
+              Call (972) 769-0820
+            </a>
+            <a class='button button-ghost' href='#contact'>Request a quote</a>
+          </div>
+        </div>
+        <div class='hero-art' aria-hidden='true'>
+          <svg viewBox='0 0 640 460' fill='none' xmlns='http://www.w3.org/2000/svg' focusable='false'>
+            <defs>
+              <linearGradient id='car-fill' x1='320' y1='184' x2='320' y2='342' gradientUnits='userSpaceOnUse'><stop stop-color='#F5A623' stop-opacity='.2'/><stop offset='1' stop-color='#F5A623' stop-opacity='.015'/></linearGradient>
+              <linearGradient id='road-fade' x1='77' y1='365' x2='558' y2='365' gradientUnits='userSpaceOnUse'><stop stop-color='#F5A623' stop-opacity='0'/><stop offset='.5' stop-color='#F5A623' stop-opacity='.55'/><stop offset='1' stop-color='#F5A623' stop-opacity='0'/></linearGradient>
+            </defs>
+            <circle cx='320' cy='225' r='132' stroke='#F5A623' stroke-opacity='.16'/>
+            <circle cx='320' cy='225' r='105' stroke='#FFFFFF' stroke-opacity='.1' stroke-dasharray='3 9'/>
+            <path d='M91 365h458' stroke='url(#road-fade)' stroke-width='2'/>
+            <path d='M143 382h101m151 0h101' stroke='#FFFFFF' stroke-opacity='.11' stroke-width='2' stroke-linecap='round'/>
+            <path d='m111 328 22-16 30-58c9-17 25-29 44-32l85-14c23-4 47 4 63 21l42 44 82 12c18 3 31 18 31 36v28H111v-21Z' fill='url(#car-fill)' stroke='#F5A623' stroke-width='3' stroke-linejoin='round'/>
+            <path d='m178 253 19-35c5-9 14-15 24-17l68-11c17-3 34 3 46 16l37 40-194 7Z' fill='#F5A623' fill-opacity='.11' stroke='#F7C674' stroke-opacity='.83' stroke-width='2' stroke-linejoin='round'/>
+            <path d='m283 201 1 48m76-3-38 3' stroke='#F7C674' stroke-opacity='.72' stroke-width='2'/>
+            <path d='m133 312 36-3m273-20 48 8' stroke='#F5A623' stroke-width='3' stroke-linecap='round'/>
+            <path d='M201 339a34 34 0 1 0 68 0 34 34 0 0 0-68 0Zm169 0a34 34 0 1 0 68 0 34 34 0 0 0-68 0Z' fill='#1B1D1F' stroke='#F5A623' stroke-width='3'/>
+            <circle cx='235' cy='339' r='14' stroke='#F7C674' stroke-opacity='.82' stroke-width='2'/>
+            <circle cx='404' cy='339' r='14' stroke='#F7C674' stroke-opacity='.82' stroke-width='2'/>
+            <path d='M82 290h28m-43 14h35m400 45h54' stroke='#FFFFFF' stroke-opacity='.22' stroke-width='2' stroke-linecap='round'/>
+            <circle cx='468' cy='112' r='4' fill='#F5A623'/><circle cx='145' cy='137' r='3' fill='#F5A623' fill-opacity='.65'/>
+          </svg>
+          <span class='art-label'><i></i> DALLAS, TX</span>
+        </div>
+      </div>
+    </section>
+
+    <section class='section' id='services' aria-labelledby='services-title'>
+      <div class='wrap'>
+        <div class='section-heading'>
+          <p class='section-kicker'>Services</p>
+          <h2 id='services-title'>Auto repair services</h2>
+          <p>Explore common repair and maintenance needs.</p>
+        </div>
+        <div class='services-grid'>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M12 3.5c-2.4 3.5-5.6 7-5.6 10.3a5.6 5.6 0 1 0 11.2 0C17.6 10.5 14.4 7 12 3.5Z' stroke='currentColor' stroke-width='1.8' stroke-linejoin='round'/><path d='M9.2 14.2a2.8 2.8 0 0 0 2.8 2.8' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'/></svg></span>
+            <h3>Oil changes and routine maintenance</h3>
+            <p>Regular oil and filter service is one part of a vehicle's maintenance schedule.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='8.5' stroke='currentColor' stroke-width='1.8'/><circle cx='12' cy='12' r='3' stroke='currentColor' stroke-width='1.8'/><path d='M12 3.5v2m8.5 6.5h-2M12 20.5v-2M3.5 12h2m2.5-6.5 1.2 1.7m8.6 9.6-1.2-1.7' stroke='currentColor' stroke-width='1.6' stroke-linecap='round'/></svg></span>
+            <h3>Brake repair</h3>
+            <p>Brake components can be inspected and repaired when wear or performance concerns appear.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M4 9h3l2-3h6l2 3h3v8h-2v2h-3v-2H9v2H6v-2H4V9Z' stroke='currentColor' stroke-width='1.8' stroke-linejoin='round'/><path d='M8 9h8m-4-3v3m-5 4h2m6 0h2' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'/><circle cx='12' cy='13' r='1.7' stroke='currentColor' stroke-width='1.6'/></svg></span>
+            <h3>Engine diagnostics</h3>
+            <p>Diagnostic checks can help locate the source of a warning light or drivability concern.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='4.5' y='7' width='15' height='13' rx='2' stroke='currentColor' stroke-width='1.8'/><path d='M9 7V4h6v3m-3 3v7m-3.5-3.5h7' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+            <h3>Battery and electrical repair</h3>
+            <p>Battery and electrical service covers starting, charging, and circuit concerns.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M12 3.5v17m-7.36-12.75 14.72 8.5m0-8.5-14.72 8.5M9 5.1l3 2.2 3-2.2M9 18.9l3-2.2 3 2.2M5.2 10l3.5.1-.5 3.4m10.6-3.5-3.5.1.5 3.4' stroke='currentColor' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+            <h3>Air conditioning repair</h3>
+            <p>Air-conditioning diagnosis can help address reduced cooling or system issues.</p>
+          </article>
+          <article class='service-card'>
+            <span class='service-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='8.5' stroke='currentColor' stroke-width='1.8'/><circle cx='12' cy='12' r='4.4' stroke='currentColor' stroke-width='1.8'/><path d='M3.5 12h2m13 0h2M12 3.5v2m0 13v2' stroke='currentColor' stroke-width='1.6' stroke-linecap='round'/></svg></span>
+            <h3>Tires and alignment</h3>
+            <p>Tire service and alignment address wear patterns and wheel positioning.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class='trust' aria-labelledby='trust-title'>
+      <div class='wrap trust-inner'>
+        <p class='section-kicker'>Google</p>
+        <h2 id='trust-title'>Google rating &amp; reviews</h2>
+        <div class='trust-grid'>
+          <div class='trust-item'>
+            <p class='trust-label'>Google rating</p>
+            <p class='trust-value'>4.9 <span>out of 5</span></p>
+          </div>
+          <div class='trust-item'>
+            <p class='trust-label'>Reviews</p>
+            <p class='trust-value'>1,200 <span>Google reviews</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='contact' id='contact' aria-labelledby='contact-title'>
+      <div class='wrap contact-panel'>
+        <div class='contact-copy'>
+          <p class='section-kicker'>Contact</p>
+          <h2 id='contact-title'>Contact Rallye Auto Service</h2>
+          <div class='contact-details'>
+            <div class='detail-row'>
+              <span class='detail-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M7.2 3.8h2.3l1.1 4.1-1.8 1.6a15 15 0 0 0 5.7 5.7l1.6-1.8 4.1 1.1v2.3c0 1.2-1 2.2-2.2 2.2C10 19 5 14 5 6c0-1.2 1-2.2 2.2-2.2Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
+              <div><span class='detail-label'>Phone</span><a class='detail-value' href='tel:+19727690820' aria-label='Call (972) 769-0820'>(972) 769-0820</a></div>
+            </div>
+            <div class='detail-row'>
+              <span class='detail-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z' stroke='currentColor' stroke-width='1.8' stroke-linejoin='round'/><circle cx='12' cy='10' r='2.3' stroke='currentColor' stroke-width='1.8'/></svg></span>
+              <div><span class='detail-label'>Address</span><address class='detail-value'>18181 Hillcrest Rd,<br>Dallas, TX 75252</address></div>
+            </div>
+          </div>
+        </div>
+        <div class='contact-callout'>
+          <p>Rallye Auto Service<br>Dallas, TX</p>
+          <a class='button button-primary' href='tel:+19727690820'>
+            <svg viewBox='0 0 24 24' fill='none' aria-hidden='true' xmlns='http://www.w3.org/2000/svg'><path d='M7.2 3.8h2.3l1.1 4.1-1.8 1.6a15 15 0 0 0 5.7 5.7l1.6-1.8 4.1 1.1v2.3c0 1.2-1 2.2-2.2 2.2C10 19 5 14 5 6c0-1.2 1-2.2 2.2-2.2Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>
+            Call (972) 769-0820
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class='site-footer'>
+    <div class='wrap footer-inner'>
+      <p class='footer-name'>Rallye Auto Service</p>
+      <p class='footer-note'>Concept preview — not the live site</p>
+    </div>
+  </footer>
+  <div class='mobile-callbar'>
+    <a href='tel:+19727690820' aria-label='Call Rallye Auto Service at (972) 769-0820'>
+      <svg viewBox='0 0 24 24' fill='none' aria-hidden='true' xmlns='http://www.w3.org/2000/svg'><path d='M7.2 3.8h2.3l1.1 4.1-1.8 1.6a15 15 0 0 0 5.7 5.7l1.6-1.8 4.1 1.1v2.3c0 1.2-1 2.2-2.2 2.2C10 19 5 14 5 6c0-1.2 1-2.2 2.2-2.2Z' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>
+      Call (972) 769-0820
+    </a>
+  </div>
+</body>
+</html>
